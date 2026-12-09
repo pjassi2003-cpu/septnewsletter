@@ -34,6 +34,9 @@ html body .new-basic-search-results-widget img{border-radius:22px}
 html body .body-content a.btn,html body .body-content button.btn{border-radius:999px !important}
 html body .cl-k-formslot{margin:22px 0 28px}
 html body .cl-k-formslot .sidebar-contact-form-widget{width:100% !important;float:none !important;padding:0 !important}
+html body .cl-k-title{background:transparent !important;border:0 !important;box-shadow:none !important;padding:8px 0 4px !important;color:#141414 !important}
+html body .cl-k-title h1,html body .cl-k-title h2,html body .cl-k-title p,html body .cl-k-title span:not(.cl-k-label),html body .cl-k-title div{color:#141414 !important;background:transparent !important}
+html body .cl-k-title .cl-k-byline.cl-k-byline.cl-k-byline{color:#6B6357 !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -62,7 +65,9 @@ html body .cl-k-formslot .sidebar-contact-form-widget{width:100% !important;floa
     // gold outlined boxes -> cream tile
     var bw=parseFloat(cs.borderTopWidth)||0;if(bw>=1&&isGold(cs.borderTopColor)&&e.querySelector('p,h2,h3,a')&&e.offsetHeight>60){e.classList.add('cl-k-tile')}
     // dark boxes -> rounded, no border
-    if(isDark(cs.backgroundColor)&&e.offsetHeight>80&&e.tagName==='DIV')e.classList.add('cl-k-dark');
+    if(isDark(cs.backgroundColor)&&e.offsetHeight>80&&e.tagName==='DIV'){
+     if(cs.backgroundImage==='none'&&e.querySelector('h1')&&!e.querySelector('img,iframe,form')){e.classList.add('cl-k-title');[].forEach.call(e.querySelectorAll('.cl-k-label.on-dark'),function(l){l.classList.remove('on-dark')})}
+     else e.classList.add('cl-k-dark')}
     // gold headings on light backgrounds -> ink
     if(/^H[1-4]$/.test(e.tagName)&&isGold(cs.color)){var bg=null,q=e;for(var j=0;j<5&&q;j++){var b=getComputedStyle(q).backgroundColor;if(rgb(b)&&!/,\s*0\)$/.test(b)){bg=b;break}q=q.parentElement}if(!bg||!isDark(bg))e.classList.add('cl-k-ink')}
     // long centred paragraphs and lists -> left aligned

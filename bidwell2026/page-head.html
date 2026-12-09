@@ -1,0 +1,121 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@1888e69/bidwell2026/poster-v.jpg" media="(max-width:767px)">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@1888e69/bidwell2026/poster-h.jpg" media="(min-width:768px)">
+<style>
+/* cl-bw-oh: 6050 Bidwell open house ad page (Dec 2026) */
+.bw{--ink:#141414;--gold:#C9A35B;--dgold:#8A6420;--cream:#F2ECE1;--paper:#FBF8F3;--stone:#6B6357;--red:#C8102E;font-family:"Schibsted Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);max-width:1080px;margin:0 auto;padding:0 16px;-webkit-font-smoothing:antialiased}
+.bw *{box-sizing:border-box}
+.bw h1,.bw h2,.bw h3{font-family:inherit;text-transform:none;letter-spacing:-.02em;color:var(--ink);margin:0}
+.bw p{margin:0}
+.bw a{color:inherit}
+.bw-hero{display:grid;gap:22px;padding:18px 0 8px}
+.bw-media{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:100%;box-shadow:0 18px 40px rgba(20,20,20,.18)}
+.bw-media img,.bw-media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.bw-media .h{display:none}
+.bw-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:2}
+.bw-play:before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--ink)}
+.bw-tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;line-height:1.3;padding:8px 14px;border-radius:999px;letter-spacing:.01em}
+.bw-h1{font-size:clamp(38px,9vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:14px 0 10px !important}
+.bw-h1 sup{font-size:.45em;color:var(--dgold);top:-1em}
+.bw-sub{font-size:17px;line-height:1.5;color:var(--stone)}
+.bw-sub b{color:var(--ink)}
+.bw-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none !important;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bw-btn:active{transform:scale(.98)}
+.bw-btn.gold{background:var(--gold);color:var(--ink) !important;box-shadow:0 8px 20px rgba(201,163,91,.35)}
+.bw-btn.dark{background:var(--ink);color:#fff !important}
+.bw-btn.line{background:#fff;color:var(--ink) !important;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bw-sec{margin:44px 0}
+.bw-sec>h2{font-size:clamp(26px,5vw,36px);font-weight:800;margin-bottom:16px !important}
+.bw-offer{background:linear-gradient(135deg,#F6EBD3,#E9D3A3);border-radius:28px;padding:26px 24px;border:1px solid rgba(138,100,32,.25)}
+.bw-offer h2{font-size:clamp(24px,5vw,32px);font-weight:800;margin-bottom:10px !important}
+.bw-offer p{font-size:17px;line-height:1.55}
+.bw-offer small{display:block;margin-top:14px;font-size:13px;color:#5b4a2a;line-height:1.5}
+.bw-days{display:grid;gap:12px}
+.bw-day{background:var(--paper);border:1px solid #ECE4D6;border-radius:24px;padding:20px 22px}
+.bw-day .d{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.bw-day .t{color:var(--stone);font-size:16px;margin:2px 0 14px}
+.bw-cal{display:flex;flex-wrap:wrap;gap:8px}
+.bw-cal a,.bw-cal button{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #DDD3C2;color:var(--ink);text-decoration:none;cursor:pointer}
+.bw-addr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 22px}
+.bw-addr b{font-size:17px}
+.bw-addr span{display:block;color:#cfc6b6;font-size:14px}
+.bw-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bw-gal button{padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--cream);aspect-ratio:3/2;display:block}
+.bw-gal button:first-child,.bw-gal button:last-child{grid-column:1/-1}
+.bw-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.bw-feat{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bw-feat li{background:var(--paper);border:1px solid #ECE4D6;border-radius:20px;padding:15px 18px 15px 46px;font-size:16px;line-height:1.45;position:relative}
+.bw-feat li:before{content:"";position:absolute;left:18px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.bw-lb{position:fixed;inset:0;background:rgba(10,10,10,.92);z-index:100000;display:none;align-items:center;justify-content:center;padding:16px}
+.bw-lb.on{display:flex}
+.bw-lb img{max-width:100%;max-height:86vh;border-radius:16px;object-fit:contain}
+.bw-lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;cursor:pointer}
+.bw-lb .x{top:16px;right:16px}.bw-lb .p{left:12px;top:50%}.bw-lb .n{right:12px;top:50%}
+.bw-lb .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+@media(min-width:768px){
+ .bw{padding:0 28px}
+ .bw-hero{grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-top:28px}
+ .bw-media{aspect-ratio:16/9;max-height:none}
+ .bw-media .v{display:none}.bw-media .h{display:block}
+ .bw-days{grid-template-columns:1fr 1fr}
+ .bw-gal{grid-template-columns:repeat(4,1fr)}
+ .bw-gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+ .bw-gal button:last-child{grid-column:1/-1;aspect-ratio:3/1}
+ .bw-feat{grid-template-columns:1fr 1fr}
+}
+/* the form widget on this page */
+.custom-form-widget{max-width:1080px;margin:0 auto !important;padding:0 16px;font-family:"Schibsted Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif}
+.custom-form-widget > div,.custom-form-widget .col-md-6,.custom-form-widget [class*=col-]{float:none !important;width:100% !important;max-width:640px;margin-left:auto;margin-right:auto}
+.custom-form-widget form,.custom-form-widget .custom-form{background:#fff !important;border:1px solid #ECE4D6 !important;border-top:4px solid #C9A35B !important;border-radius:28px !important;box-shadow:0 18px 40px rgba(20,20,20,.08) !important}
+.custom-form-widget h1,.custom-form-widget h2,.custom-form-widget h3{text-transform:none !important;letter-spacing:-.02em !important;font-family:inherit !important;font-weight:800 !important}
+.custom-form-widget label{font-weight:600 !important;text-transform:none !important}
+.custom-form-widget input[type=text],.custom-form-widget input[type=email],.custom-form-widget input[type=tel],.custom-form-widget textarea,.custom-form-widget .btn.dropdown-toggle,.custom-form-widget select{border-radius:14px !important;min-height:50px;font-size:16px !important;border:1px solid #D8CFBF !important;background:#fff !important}
+.custom-form-widget button[type=submit],.custom-form-widget input[type=submit],.custom-form-widget .submit-button,.custom-form-widget .btn-submit{background:#C9A35B !important;color:#141414 !important;border:0 !important;border-radius:999px !important;min-height:54px;font-weight:700 !important;font-size:17px !important;text-transform:none !important;letter-spacing:0 !important;width:100%}
+</style>
+<script>/* cl-bw-oh */
+
+document.addEventListener('DOMContentLoaded',function(){
+ var CDN='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@1888e69/bidwell2026/';
+ var PH=[['Front of the home','01'],['Living room','02'],['Kitchen','03'],['Kitchen','04'],['Primary bedroom','05'],['Ensuite','06'],['Basement rec room','07'],['Basement bedroom','08'],['Sauna','09'],['Backyard deck','10']];
+ var OVER=new Date('2026-12-13T17:00:00-05:00');
+ function $(s,r){return (r||document).querySelector(s)}
+ /* gallery + lightbox */
+ var gal=$('#bw-gal'),lb=$('#bw-lb'),cur=0;
+ if(gal){PH.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photo: '+p[0]);
+  b.innerHTML='<img loading="'+(i===0?'eager':'lazy')+'" decoding="async" src="'+CDN+(i===0?'g':'t')+p[1]+'.jpg" alt="'+p[0]+'">';b.onclick=function(){show(i)};gal.appendChild(b)});}
+ function show(i){cur=(i+PH.length)%PH.length;var im=$('img',lb);im.src=CDN+'g'+PH[cur][1]+'.jpg';im.alt=PH[cur][0];$('.c',lb).textContent=PH[cur][0]+'  ·  '+(cur+1)+' / '+PH.length;lb.classList.add('on')}
+ if(lb){$('.x',lb).onclick=function(){lb.classList.remove('on')};$('.p',lb).onclick=function(){show(cur-1)};$('.n',lb).onclick=function(){show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
+ /* video: poster first, then muted autoplay once the page has loaded */
+ var media=$('#bw-media'),started=false;
+ function play(withSound){if(!media)return;var wide=window.matchMedia('(min-width:768px)').matches,id=wide?'kBljtx-YlUQ':'D0rG75hxE78';
+  var f=media.querySelector('iframe');if(f&&!withSound)return;if(f)f.remove();
+  f=document.createElement('iframe');f.title='48-6050 Bidwell Trail video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(withSound?0:1)+'&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id;
+  media.appendChild(f);var b=$('.bw-play',media);if(b)b.style.display='none';started=true}
+ if(media){$('.bw-play',media).onclick=function(){play(true)};
+  window.addEventListener('load',function(){setTimeout(function(){if(!started)play(false)},1200)});}
+ /* add to calendar (.ics) */
+ document.querySelectorAll('[data-ics]').forEach(function(b){b.onclick=function(){var d=b.getAttribute('data-ics');
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pardeep Jassi//Open House//EN','BEGIN:VEVENT','UID:bidwell48-'+d+'@pardeepjassi.com','DTSTAMP:20261209T120000Z','DTSTART:'+d+'T190000Z','DTEND:'+d+'T220000Z','SUMMARY:Open house: 48-6050 Bidwell Trail\\, Mississauga','LOCATION:6050 Bidwell Trail\\, Unit 48\\, Mississauga\\, ON L5V 1V6','DESCRIPTION:Open house with Pardeep Jassi\\, 416-629-3480. https://pardeepjassi.com/bidwell-open-house','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='bidwell-open-house-'+d+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}});
+ /* form helpers */
+ function form(){return document.querySelector('.custom-form-widget')}
+ function dayQ(){var w=form();if(!w)return null;var qs=w.querySelectorAll('.question');for(var i=0;i<qs.length;i++){if(/Which day|private showing\?/i.test(qs[i].innerText))return qs[i]}return null}
+ function go(e,priv){var w=form();if(!w)return;if(e)e.preventDefault();w.scrollIntoView({behavior:'smooth',block:'start'});
+  if(priv){var q=dayQ(),s=q&&q.querySelector('select');if(s){for(var i=0;i<s.options.length;i++){if(/private/i.test(s.options[i].text)){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}));if(window.jQuery&&jQuery.fn.selectpicker)jQuery(s).selectpicker('refresh')}}}}}
+ document.querySelectorAll('[data-bw-scroll]').forEach(function(a){a.addEventListener('click',function(e){go(e,false)})});
+ var pv=$('#bw-private');if(pv)pv.addEventListener('click',function(e){go(e,true)});
+ /* submit button label */
+ (function(){var w=document.querySelector('.custom-form-widget');if(!w)return;[].forEach.call(w.querySelectorAll('button,input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){if(b.tagName==='INPUT')b.value='Save my spot';else b.textContent='Save my spot'}})})();
+ /* after Sun Dec 13, 5 PM Toronto: switch to private showings */
+ function after(){if(new Date()<OVER)return;var t=$('#bw-tag');if(t)t.textContent='Open house finished: book a private showing';
+  var q=dayQ();if(!q)return;var l=q.querySelector('label');if(l)l.firstChild.nodeValue='When would you like a private showing?';
+  var s=q.querySelector('select');if(s){for(var i=s.options.length-1;i>=0;i--){if(/Saturday|Sunday/.test(s.options[i].text))s.remove(i)}if(window.jQuery&&jQuery.fn.selectpicker)jQuery(s).selectpicker('refresh')}}
+ after();
+ window.addEventListener('load',after);
+});
+</script>

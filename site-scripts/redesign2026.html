@@ -188,6 +188,9 @@ html body .cl-bo-stats b{display:block;font-size:36px;font-weight:900;letter-spa
 html body .cl-bo-stats span{display:block;margin-top:8px;color:#4A443C;font-size:15px;line-height:1.45}
 html body .cl-bo .fine{margin:14px 0 0;font-size:13px;color:#6B6357}
 @media(max-width:991px){html body .cl-bo-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body .cl-bo-top.cl-tool{margin-bottom:14px}
+html body .cl-bo-top.cl-tool h1.cl-bo-h1{font-size:clamp(30px,3.4vw,44px) !important;margin-bottom:8px !important}
+html body .cl-bo-top.cl-tool p.lead{font-size:17px;margin-bottom:6px}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -210,6 +213,7 @@ html body .cl-bo .fine{margin:14px 0 0;font-size:13px;color:#6B6357}
   try{cityPage()}catch(e){}
   try{homeValue()}catch(e){}
   try{sellersPage()}catch(e){}
+  try{toolHeader()}catch(e){}
   try{copyfix()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content span,.body-content p,.body-content strong,.body-content h2,.body-content h3,.body-content h4,.body-content a'),function(e){if(e.closest('[data-cl-header]'))return;var v=rgb(getComputedStyle(e).color);if(v&&v[0]>165&&v[0]<225&&v[1]>140&&v[1]<200&&v[2]>90&&v[2]<160&&v[0]-v[2]>35){var bg=null;for(var x=e;x;x=x.parentElement){var c=getComputedStyle(x);if(c.backgroundImage&&/url\(/.test(c.backgroundImage)){bg='img';break}var b=rgb(c.backgroundColor);var m=(c.backgroundColor.match(/[\d.]+/g)||[]);if(b&&(m[3]===undefined||+m[3]>.5)){bg=b;break}}if(bg!=='img'&&(!bg||bg[0]+bg[1]+bg[2]>600))e.style.setProperty('color','#8A6420','important')}})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
@@ -383,6 +387,23 @@ html body .cl-bo .fine{margin:14px 0 0;font-size:13px;color:#6B6357}
    '</div><p class="fine">*Conditions apply. Seller and Pardeep agree on price and terms in writing before listing. Call for details.</p></section>');
   var faq=mk('<section class="cl-bo cl-so" style="padding-bottom:56px"><p class="k">Common question</p><div class="cl-bo-faq"><strong>What does it cost to sell with Pardeep?</strong><p>Commission is agreed with you in writing before anything is signed, and there are no hidden fees. Call or text Pardeep at 416-629-3480 for the details on your home.</p><a href="/faq">More seller questions &#8594;</a></div></section>');
   var after=host||bc.lastChild;bc.insertBefore(steps,after.nextSibling);bc.insertBefore(stats,steps.nextSibling);bc.insertBefore(progs,stats.nextSibling);bc.insertBefore(faq,progs.nextSibling);
+ }
+ // pages with no visible title: a compact title and one line on what the page is for
+ function toolHeader(){
+  var T={'/listings':['Search','Homes for sale','Every MLS&#174; listing across Mississauga, Peel and the GTA, updated daily. Search by area or address below, or switch to the map.'],
+   '/listings/all-area-listings':['Search','All area listings','Every home for sale in the areas Pardeep covers, updated daily. Narrow it down with the filters below.'],
+   '/map-search':['Search','Search homes on the map','Move the map or draw an area to see every home for sale inside it.'],
+   '/power-search':['Search','Search by area, price and features','Set the details that matter to you and see how many homes match right now.'],
+   '/buyers/calculators':['Buyer tools','Home buying calculators','Estimate your payments and costs before you book a showing.'],
+   '/buyers/mortage-calculator':['Buyer tools','Mortgage calculator','Work out a monthly payment from the price, down payment, rate and amortization.'],
+   '/sellers/streetmatch':['StreetMatch','Track home sales on your street','Get an email when a home near you lists or sells, so you always know what yours is worth.'],
+   '/listings/our-portfolio':['Pardeep&#8217;s listings','Homes listed and sold by Pardeep','Recent listings and sales by Pardeep Jassi, Century 21 People&#8217;s Choice Realty Inc., Brokerage.']};
+  var key=location.pathname.replace(/\/+$/,'').toLowerCase()||'/';var t=null;for(var k in T){if(k.toLowerCase()===key){t=T[k];break}}
+  if(!t||document.querySelector('.cl-bo-top'))return;var bc=document.querySelector('.body-content');if(!bc)return;
+  var vis=[].some.call(bc.querySelectorAll('h1'),function(h){return h.getBoundingClientRect().height>12});if(vis)return;
+  var d=document.createElement('div');d.className='cl-bo-top cl-tool';d.innerHTML='<p class="k">'+t[0]+'</p><h1 class="cl-bo-h1">'+t[1]+'</h1><p class="lead">'+t[2]+'</p>';
+  var old=bc.querySelector('h1');if(old&&old.getBoundingClientRect().height<=12)old.parentNode.removeChild(old);
+  var crumbs=bc.querySelector('.cl-crumbs');bc.insertBefore(d,crumbs?crumbs.nextSibling:bc.firstChild);
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

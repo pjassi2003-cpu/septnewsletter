@@ -261,6 +261,14 @@ html body .cl-bo-steps.cl-bo-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){html body .cl-bo-steps.cl-bo-3{grid-template-columns:minmax(0,1fr)}}
 html body .cl-sm-how{max-width:1170px;margin:8px auto 56px !important;padding:0 15px}
 html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:underline}
+html body .body-content .cl-lite.cl-lite{background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;color:#141414 !important;padding:8px 0 !important;margin-top:36px !important;margin-bottom:36px !important;border-radius:0 !important}
+html body .body-content .cl-lite.cl-lite *:not(a.cl-glow):not(a.cl-glow *):not(button):not(button *):not(.cl-k-label){color:#141414 !important;text-shadow:none !important}
+html body .body-content .cl-lite.cl-lite p:not(.cl-k-label),html body .body-content .cl-lite.cl-lite li,html body .body-content .cl-lite.cl-lite span:not(.cl-k-label){color:#4A443C !important}
+html body .body-content .cl-lite.cl-lite a:not(.cl-glow){color:#8A6420 !important}
+html body .body-content .cl-lite.cl-lite .cl-lite-card{background:#fff !important;background-image:none !important;border:1px solid #ECE4D6 !important;border-radius:22px !important;padding:22px !important;box-shadow:none !important}
+html body .body-content .cl-lite.cl-lite .cl-lite-card :is(h2,h3,h4,strong,b){color:#141414 !important}
+html body .body-content .cl-lite.cl-lite div:not(.cl-lite-card):not(.cl-lite){background-color:transparent !important;border-color:#ECE4D6 !important}
+html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -347,6 +355,7 @@ html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
+  try{liteSections()}catch(e){}
   try{readable()}catch(e){}
   try{alignPairs()}catch(e){}
  }
@@ -576,6 +585,24 @@ html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:
     var pv=h.previousElementSibling;if(pv&&pv.textContent.trim().length<40)pv.style.setProperty('text-align','center','important')}
    else if(a1==='left'&&a2==='center')nx.style.setProperty('text-align','left','important');
   }); }
+ // older custom pages stack several big black bands: turn text sections into light sections with white cards,
+ // keep dark only for short feature blocks (a single stat) and blocks with photos
+ function liteSections(){
+  if(document.documentElement.classList.contains('cl-home'))return;var bc=document.querySelector('.body-content');if(!bc)return;
+  var dk=function(el){var v=rgb(getComputedStyle(el).backgroundColor);var a=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[])[3];return v&&v[0]<60&&v[1]<60&&v[2]<60&&(a===undefined||+a>.6)};
+  var cands=[].filter.call(bc.querySelectorAll('div,section'),function(d){
+   if(d.closest('[data-cl-header],.cl-bo,.cl-hv,.cl-nn,figure,.property-card,.cl-lite,.sidebar-widget,.about-agent-widget,.cl-g-head')||d.classList.contains('cl-k-title'))return false;
+   if(!dk(d))return false;var r=d.getBoundingClientRect();if(r.height<140||r.width<500)return false;
+   if(d.querySelector('img,iframe,form,input,video,picture,h1'))return false;
+   var t=d.textContent.replace(/\s+/g,' ').trim();if(!d.querySelector('h2,h3,h4')&&t.length<260)return false;
+   return true});
+  cands=cands.filter(function(d){return !cands.some(function(o){return o!==d&&o.contains(d)})});
+  if(!cands.length)return;
+  cands.forEach(function(d){d.classList.add('cl-lite');d.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
+   [].forEach.call(d.querySelectorAll('*'),function(k){var was=k.classList.contains('cl-k-dark')||k.classList.contains('cl-k-tile')||k.classList.contains('cl-k-keepdark');k.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
+    if(k.tagName==='DIV'&&(dk(k)||(was&&k.getBoundingClientRect().height>60&&parseFloat(getComputedStyle(k).borderTopWidth)>0)))k.classList.add('cl-lite-card')});
+  });
+ }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){
   var NB={'streetsville':['Queen Street in the Streetsville village core','Mikerussell','CC BY-SA 3.0','by-sa/3.0'],'meadowvale-village':['Meadowvale Village heritage district sign','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'meadowvale':['Lake Wabukayne in Meadowvale','Mustang Joe','CC0','zero'],'churchill-meadows':['Churchill Meadows Community Centre and Mattamy Sports Park','Canmenwalker','CC BY 4.0','by/4.0'],'central-erin-mills':['Erin Mills Town Centre from above','Canmenwalker','CC BY 4.0','by/4.0'],'lisgar':['Lisgar GO station','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'creditview':['Autumn in Riverwood along the Credit River','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'hurontario':['Hurontario Street with the LRT line being built','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'east-credit-heartland':['Heartland Town Centre','Canmenwalker','CC BY 4.0','by/4.0']};

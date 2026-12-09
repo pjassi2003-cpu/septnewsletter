@@ -3596,6 +3596,8 @@ html body .cl-bo-faq p{margin:0 0 14px;color:#4A443C;line-height:1.6;font-size:1
 html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
 @media(max-width:991px){html body .cl-bo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}html body .cl-bo-tools{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){html body .cl-bo-steps{grid-template-columns:minmax(0,1fr)}html body .cl-bo-btns a{width:100%;justify-content:center}html body .cl-bo{padding-top:56px}}
+/* all sidebar and page form buttons: gold, like the homepage */
+html body .body-content .sidebar-contact-form-widget button[type=submit],html body .body-content .sidebar-contact-form-widget input[type=submit],html body .body-content .sidebar-contact-form-widget .btn,html body .body-content .row.custom-form-widget .row.submit-button button.btn{background:#C9A35B !important;background-image:none !important;color:#141414 !important;border:0 !important;border-radius:999px !important;font-weight:700 !important;text-transform:none !important;letter-spacing:0 !important;box-shadow:none !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;

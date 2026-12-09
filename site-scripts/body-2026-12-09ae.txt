@@ -3811,6 +3811,8 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   try{liteSections()}catch(e){}
   try{readable()}catch(e){}
   try{alignPairs()}catch(e){}
+  try{alignMixed()}catch(e){}
+  try{if(location.pathname.replace(/\/+$/,'').toLowerCase()==='/home-sold-guarantee'){var seenT={};[].forEach.call(document.querySelectorAll('.body-content h3,.body-content h4'),function(t){var k=t.textContent.trim();if(k==='Certainty'&&seenT[k])t.textContent='No more what-ifs';seenT[k]=1})}}catch(e){}
  }
  // guide pages on phones: bring the report form up under the title and photo
  function moveForm(){
@@ -4057,6 +4059,13 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
    var h=d.querySelector('h2,h3');if(h&&getComputedStyle(h).textAlign==='center')[].forEach.call(d.querySelectorAll('p'),function(p){if(p.closest('.cl-lite-card')||p.textContent.trim().length>320)return;p.style.setProperty('text-align','center','important');p.style.setProperty('margin-left','auto','important');p.style.setProperty('margin-right','auto','important');p.style.setProperty('max-width','720px','important')});
   });
  }
+ // article-style blocks where a few short lines are centred among left-aligned paragraphs: align them all left
+ function alignMixed(){ [].forEach.call(document.querySelectorAll('.body-content div'),function(d){
+   if(d.closest('[data-cl-header],.cl-bo,.cl-lite-card,.property-card'))return;
+   var ps=[].filter.call(d.children,function(k){return k.tagName==='P'&&k.textContent.trim().length>2&&k.getBoundingClientRect().height>0});if(ps.length<5)return;
+   var c=ps.filter(function(k){return getComputedStyle(k).textAlign==='center'});if(!c.length||c.length>=ps.length/2)return;
+   c.forEach(function(k){if(k.querySelector('a.cl-glow,button,img'))return;k.style.setProperty('text-align','left','important')});
+  }); }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){
   var NB={'streetsville':['Queen Street in the Streetsville village core','Mikerussell','CC BY-SA 3.0','by-sa/3.0'],'meadowvale-village':['Meadowvale Village heritage district sign','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'meadowvale':['Lake Wabukayne in Meadowvale','Mustang Joe','CC0','zero'],'churchill-meadows':['Churchill Meadows Community Centre and Mattamy Sports Park','Canmenwalker','CC BY 4.0','by/4.0'],'central-erin-mills':['Erin Mills Town Centre from above','Canmenwalker','CC BY 4.0','by/4.0'],'lisgar':['Lisgar GO station','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'creditview':['Autumn in Riverwood along the Credit River','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'hurontario':['Hurontario Street with the LRT line being built','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'east-credit-heartland':['Heartland Town Centre','Canmenwalker','CC BY 4.0','by/4.0']};

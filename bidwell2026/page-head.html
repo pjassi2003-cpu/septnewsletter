@@ -12,6 +12,8 @@
 .bw-hero{display:grid;gap:22px;padding:18px 0 8px}
 .bw-media{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:100%;box-shadow:0 18px 40px rgba(20,20,20,.18)}
 .bw-media img,.bw-media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.bw-media iframe{z-index:0}.bw-media img{z-index:1;transition:opacity .4s}
+.bw-media.playing img{opacity:0;pointer-events:none}.bw-media.playing .bw-play{display:none}
 .bw-media img.h{display:none !important}
 .bw-media img.v{display:block !important}
 .bw-media img{margin:0 !important;max-width:none !important}
@@ -91,15 +93,19 @@ document.addEventListener('DOMContentLoaded',function(){
  if(lb){$('.x',lb).onclick=function(){lb.classList.remove('on')};$('.p',lb).onclick=function(){show(cur-1)};$('.n',lb).onclick=function(){show(cur+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on')});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});}
- /* video: poster first, then muted autoplay once the page has loaded */
+ /* video: poster stays on top until YouTube reports it is playing */
  var media=$('#bw-media'),started=false;
- function play(withSound){if(!media)return;var wide=window.matchMedia('(min-width:768px)').matches,id=wide?'kBljtx-YlUQ':'D0rG75hxE78';
-  var f=media.querySelector('iframe');if(f&&!withSound)return;if(f)f.remove();
-  f=document.createElement('iframe');f.title='48-6050 Bidwell Trail video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
-  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(withSound?0:1)+'&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id;
-  media.appendChild(f);var b=$('.bw-play',media);if(b)b.style.display='none';started=true}
- if(media){var pb=$('.bw-play',media);if(!pb){pb=document.createElement('button');pb.type='button';pb.className='bw-play';pb.setAttribute('aria-label','Play the video');media.appendChild(pb)}pb.onclick=function(){play(true)};
-  window.addEventListener('load',function(){setTimeout(function(){if(!started)play(false)},1200)});}
+ function vid(){return window.matchMedia('(min-width:768px)').matches?'kBljtx-YlUQ':'D0rG75hxE78'}
+ function load(sound){if(!media)return;var old=media.querySelector('iframe');if(old)old.remove();var id=vid();
+  var f=document.createElement('iframe');f.title='48-6050 Bidwell Trail video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute='+(sound?0:1)+'&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id+'&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+  f.addEventListener('load',function(){try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}});
+  media.appendChild(f);started=true}
+ window.addEventListener('message',function(e){if(!/^https:\/\/(www\.)?youtube\.com$/.test(e.origin||''))return;var d;try{d=JSON.parse(e.data)}catch(x){return}
+  var st=d&&(d.event==='onStateChange'?d.info:(d.info&&d.info.playerState));if(st===1&&media)media.classList.add('playing')});
+ if(media){var pb=$('.bw-play',media);if(!pb){pb=document.createElement('button');pb.type='button';pb.className='bw-play';pb.setAttribute('aria-label','Play the video');media.appendChild(pb)}pb.style.zIndex=2;
+  pb.onclick=function(){media.classList.add('playing');load(true)};
+  window.addEventListener('load',function(){setTimeout(function(){if(!started)load(false)},1200)});}
  /* add to calendar (.ics) */
  document.querySelectorAll('[data-ics]').forEach(function(b){b.onclick=function(){var d=b.getAttribute('data-ics');
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pardeep Jassi//Open House//EN','BEGIN:VEVENT','UID:bidwell48-'+d+'@pardeepjassi.com','DTSTAMP:20261209T120000Z','DTSTART:'+d+'T190000Z','DTEND:'+d+'T220000Z','SUMMARY:Open house: 48-6050 Bidwell Trail\\, Mississauga','LOCATION:6050 Bidwell Trail\\, Unit 48\\, Mississauga\\, ON L5V 1V6','DESCRIPTION:Open house with Pardeep Jassi\\, 416-629-3480. https://pardeepjassi.com/bidwell-open-house','END:VEVENT','END:VCALENDAR'].join('\r\n');

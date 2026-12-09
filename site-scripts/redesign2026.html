@@ -72,7 +72,7 @@ html body .body-content .cl-k-tile{background:#fff !important;border:1px solid #
      e.classList.add('cl-k-label');var dark=false,p=e.parentElement;for(var i=0;i<4&&p;i++){if(isDark(getComputedStyle(p).backgroundColor)){dark=true;break}p=p.parentElement}if(dark)e.classList.add('on-dark');
      if(e.children.length===0)e.textContent=sentence(txt);return}
     // tiny spaced-out capital bylines -> normal text
-    if(leaf&&txt.length<=90&&caps(txt)&&(parseFloat(cs.letterSpacing)>=1.5||cs.textTransform==='uppercase')&&!/^h[1-3]$/i.test(e.tagName)){e.classList.add('cl-k-byline');(function walk(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3){if(caps(c.nodeValue.trim()))c.nodeValue=title(c.nodeValue)}else if(c.nodeType===1)walk(c)})})(e);return}
+    if(leaf&&txt.length<=90&&((caps(txt)&&parseFloat(cs.letterSpacing)>=1.5)||cs.textTransform==='uppercase')&&!/^h[1-6]$/i.test(e.tagName)&&!e.closest('a.btn,button,.cl-k-label')){e.classList.add('cl-k-byline');(function walk(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3){if(caps(c.nodeValue.trim()))c.nodeValue=title(c.nodeValue)}else if(c.nodeType===1)walk(c)})})(e);return}
     // bright yellow text or fills -> brand gold
     var yv=rgb(cs.color);if(yv&&yv[0]>235&&yv[1]>180&&yv[2]<90)e.classList.add('cl-k-gold');
     var yb=rgb(cs.backgroundColor);if(yb&&yb[0]>235&&yb[1]>180&&yb[2]<90&&!/,\s*0\)$/.test(cs.backgroundColor))e.classList.add('cl-k-goldbg');
@@ -87,6 +87,11 @@ html body .body-content .cl-k-tile{background:#fff !important;border:1px solid #
     // long centred paragraphs and lists -> left aligned
     if(/^(P|LI|UL|OL|DIV)$/.test(e.tagName)&&cs.textAlign==='center'&&txt.length>160&&!e.querySelector('img,iframe,a.btn,button')&&e.querySelectorAll('div').length<3)e.classList.add('cl-k-left');
    });
+  });
+  // form cards: drop the gold top edge and gold labels (site rules use ids, so set inline)
+  [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget,.custom-contact-widget,.get-in-touch-widget'),function(w){
+   var cs=getComputedStyle(w);if(parseFloat(cs.borderTopWidth)>=2){w.style.setProperty('border-top','1px solid #ECE4D6','important');w.style.setProperty('border-radius','28px','important');w.style.setProperty('box-shadow','none','important')}
+   [].forEach.call(w.querySelectorAll('label'),function(l){l.style.setProperty('color','#141414','important');l.style.setProperty('text-transform','none','important');l.style.setProperty('letter-spacing','0','important')});
   });
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));

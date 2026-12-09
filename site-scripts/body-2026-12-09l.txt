@@ -3665,10 +3665,12 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
 <!-- /cl-redesign-2026 -->
 <!-- cl-home-2026: homepage layout from the approved mockup (Dec 9 2026). Undo: remove this block. -->
 <style id="cl-home-2026">
-html.cl-home body .tagline-top h1.tagline-top-title{font-size:clamp(44px,6.2vw,92px) !important;line-height:.98 !important;font-weight:900 !important;letter-spacing:-.04em !important;text-transform:none !important;margin-bottom:0 !important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+html.cl-home body .tagline-top h1.tagline-top-title{font-size:clamp(44px,6.2vw,92px) !important;line-height:.98 !important;font-weight:900 !important;letter-spacing:-.04em !important;text-transform:none !important;margin-bottom:0 !important;text-shadow:0 2px 24px rgba(0,0,0,.35) !important}
+html.cl-home body .tagline-top h1.tagline-top-title *{text-shadow:inherit !important}
 html.cl-home body .tagline-top h1 .cl-h2l{color:#C9A35B !important;display:inline-block;padding-bottom:.08em;border-bottom:.07em solid #C9A35B}
-html.cl-home body .cl-hsub{text-transform:none !important;letter-spacing:0 !important;font-weight:400 !important;margin:22px auto 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E9E2D4;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+html.cl-home body .cl-hsub{text-transform:none !important;letter-spacing:0 !important;font-weight:400 !important;margin:22px auto 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E9E2D4;text-shadow:0 1px 12px rgba(0,0,0,.45) !important}
 html.cl-home body .cl-hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px auto 0}
+html.cl-home body .tagline-top .cl-hbtns a,html.cl-home body .tagline-top .cl-hbtns a *{text-shadow:none !important;-webkit-text-stroke:0 !important}
 html.cl-home body .tagline-top .cl-hbtns a{width:auto !important;max-width:100%;flex:0 0 auto;text-transform:none !important;letter-spacing:0 !important;border:0 !important;box-shadow:none !important;display:inline-flex !important;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none !important;transition:transform .2s}
 html.cl-home body .cl-hbtns a:hover{transform:translateY(-2px)}
 html.cl-home body .tagline-top .cl-hbtns a.g{background:#C9A35B !important;color:#141414 !important}

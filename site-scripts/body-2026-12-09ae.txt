@@ -3812,6 +3812,9 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   try{readable()}catch(e){}
   try{alignPairs()}catch(e){}
   try{alignMixed()}catch(e){}
+  try{[].forEach.call(document.querySelectorAll('.blog-content-container *'),function(e){if(e.closest('a.cl-glow,button'))return;var v=rgb(getComputedStyle(e).color);if(v&&v[2]>v[0]+40&&v[2]>v[1]+25)e.style.setProperty('color',e.tagName==='A'?'#8A6420':'#4A443C','important');
+    if(e.tagName==='P'&&!e.textContent.replace(/\u00a0/g,'').trim()&&!e.querySelector('img,iframe,video,br+br'))e.style.setProperty('display','none','important');
+    if(e.tagName==='BR'&&e.previousSibling&&e.previousSibling.nodeName==='BR')e.style.setProperty('display','none','important')})}catch(e){}
   try{if(location.pathname.replace(/\/+$/,'').toLowerCase()==='/home-sold-guarantee'){var seenT={};[].forEach.call(document.querySelectorAll('.body-content h3,.body-content h4'),function(t){var k=t.textContent.trim();if(k==='Certainty'&&seenT[k])t.textContent='No more what-ifs';seenT[k]=1})}}catch(e){}
  }
  // guide pages on phones: bring the report form up under the title and photo

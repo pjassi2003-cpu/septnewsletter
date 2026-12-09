@@ -586,7 +586,7 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
  // a centred heading followed by a left-aligned short intro (or the reverse): match the intro to the heading
  function alignPairs(){ [].forEach.call(document.querySelectorAll('.body-content h1,.body-content h2,.body-content h3'),function(h){
    if(h.closest('[data-cl-header],.property-card'))return;var r=h.getBoundingClientRect();if(r.height<5)return;
-   var nx=h.nextElementSibling;while(nx&&!nx.textContent.trim())nx=nx.nextElementSibling;if(!nx||!/^(P|DIV)$/.test(nx.tagName)||nx.querySelector('img,input,form,iframe,ul,ol,table'))return;
+   var nx=h.nextElementSibling;while(nx&&!nx.textContent.trim())nx=nx.nextElementSibling;if(!nx||!/^(P|DIV)$/.test(nx.tagName)||nx.querySelector('img,input,form,iframe,ul,ol,table,div,p,h3,h4,section'))return;
    var t=nx.textContent.trim();if(t.length>420)return;
    var n=function(a){return a==='start'||a==='left'||a==='justify'?'left':a};var a1=n(getComputedStyle(h).textAlign),a2=n(getComputedStyle(nx).textAlign);if(a1===a2)return;
    if(a1==='center'){nx.style.setProperty('text-align','center','important');nx.style.setProperty('margin-left','auto','important');nx.style.setProperty('margin-right','auto','important');if(nx.getBoundingClientRect().width>760)nx.style.setProperty('max-width','720px','important');

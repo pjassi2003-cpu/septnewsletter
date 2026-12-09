@@ -244,6 +244,7 @@ html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
   bc.insertBefore(top,crumbs?crumbs.nextSibling:bc.firstChild);
   var kids=[].slice.call(bc.children),search=null,wish=null;
   kids.forEach(function(c){if(/Can.t find it/i.test(c.textContent))wish=c;else if(c!==top&&c!==crumbs&&c.querySelector('[id^="widget-"]')&&!search)search=c});
+  if(!search&&wish&&wish.querySelector('input,select,[class*=search]'))search=wish;
   if(search){var an=document.createElement('span');an.id='cl-bo-search';an.style.cssText='display:block;position:relative;top:-90px';bc.insertBefore(an,search)}else top.querySelector('a.g').setAttribute('href','/listings');
   var steps=mk('<section class="cl-bo"><p class="k">How it works</p><h2>How Pardeep helps you buy</h2><div class="cl-bo-steps">'+
    '<div><b>1</b><strong>Set the budget</strong><span>Know what you can spend before you fall for a house. Pardeep can connect you with a mortgage professional for a pre-approval.</span></div>'+
@@ -260,9 +261,8 @@ html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
    '<a href="/market-watch"><strong>Mississauga Market Watch</strong><span>Prices, sales and days on market, updated every month from TRREB data.</span><i>See the numbers &#8594;</i></a>'+
    '</div></section>');
   var faq=mk('<section class="cl-bo" style="padding-bottom:56px"><p class="k">Common question</p><div class="cl-bo-faq"><strong>Do I pay anything to work with Pardeep as a buyer?</strong><p>Often the buyer agent&#8217;s commission is covered through the sale, but it depends on the property and on the buyer agreement you sign. Pardeep will explain exactly how it works, in writing, before you start.</p><a href="/faq">More buyer questions &#8594;</a></div></section>');
-  var after=search||top;
-  bc.insertBefore(steps,after.nextSibling);bc.insertBefore(tools,steps.nextSibling);
-  if(wish)bc.insertBefore(faq,wish.nextSibling);else bc.insertBefore(faq,tools.nextSibling);
+  var after=search||wish||top;if(search&&wish&&wish.compareDocumentPosition(search)&4)after=search;else if(search&&wish)after=wish;
+  bc.insertBefore(steps,after.nextSibling);bc.insertBefore(tools,steps.nextSibling);bc.insertBefore(faq,tools.nextSibling);
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

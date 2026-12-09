@@ -3644,7 +3644,9 @@ html body .cl-bo-top.cl-tool p.lead{font-size:17px;margin-bottom:6px}
 /* StreetMatch step 1: same dark split card as the home value block */
 html body .nosy-neighbour-widget .nn-step-1.cl-nn{background:#141414 !important;background-image:none !important;max-width:1170px;margin:24px auto 40px !important;float:none !important;border-radius:28px;overflow:hidden;display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:0 !important;min-height:0 !important;text-align:left !important}
 html body .nn-step-1.cl-nn::before,html body .nn-step-1.cl-nn::after,html body .nn-step-1.cl-nn .nn-title::before,html body .nn-step-1.cl-nn .nn-title::after{content:none !important;display:none !important}
-html body .nn-step-1.cl-nn > *{grid-column:1;margin-left:48px !important;margin-right:40px !important;text-align:left !important;max-width:600px}
+html body .nn-step-1.cl-nn > *{grid-column:1;margin-left:48px !important;margin-right:40px !important;text-align:left !important;max-width:600px;width:auto !important;justify-self:stretch}
+html body .nn-step-1.cl-nn > .nn-subtitle.nn-subtitle{margin:0 40px 22px 48px !important}
+html body .nn-step-1.cl-nn .nn-input-wrapper .address-input{flex:1 1 auto !important;width:auto !important;min-width:0}
 html body .nn-step-1.cl-nn .cl-hv-k{margin:48px 48px 10px !important;color:#C9A35B;font-weight:700;font-size:15px}
 html body .nn-step-1.cl-nn .nn-title{display:block;font-size:clamp(32px,3.6vw,50px) !important;line-height:1.05 !important;font-weight:900 !important;letter-spacing:-.035em !important;color:#FBF8F3 !important;text-transform:none !important;text-shadow:none !important;margin-bottom:14px !important}
 html body .nn-step-1.cl-nn .nn-subtitle{display:block;color:#D8D0C2 !important;font-size:18px !important;line-height:1.55 !important;text-shadow:none !important;font-weight:400 !important;margin:0 0 22px !important;order:2}

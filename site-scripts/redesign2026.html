@@ -178,6 +178,7 @@ html body .cl-city-credit{margin:18px 0 48px;font-size:12px;line-height:1.5;colo
   try{buyersPage()}catch(e){}
   try{banners()}catch(e){}
   try{cityCards()}catch(e){}
+  try{cityPage()}catch(e){}
   try{copyfix()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content span,.body-content p,.body-content strong,.body-content h2,.body-content h3,.body-content h4,.body-content a'),function(e){if(e.closest('[data-cl-header]'))return;var v=rgb(getComputedStyle(e).color);if(v&&v[0]>165&&v[0]<225&&v[1]>140&&v[1]<200&&v[2]>90&&v[2]<160&&v[0]-v[2]>35){var bg=null;for(var x=e;x;x=x.parentElement){var c=getComputedStyle(x);if(c.backgroundImage&&/url\(/.test(c.backgroundImage)){bg='img';break}var b=rgb(c.backgroundColor);var m=(c.backgroundColor.match(/[\d.]+/g)||[]);if(b&&(m[3]===undefined||+m[3]>.5)){bg=b;break}}if(bg!=='img'&&(!bg||bg[0]+bg[1]+bg[2]>600))e.style.setProperty('color','#8A6420','important')}})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
@@ -306,6 +307,17 @@ html body .cl-city-credit{margin:18px 0 48px;font-size:12px;line-height:1.5;colo
   [].forEach.call(cards,function(a){var s=(a.getAttribute('href')||'').replace(/^.*\//,'').toLowerCase();var im=a.querySelector('img');if(!im||!C[s]||im.dataset.clCity)return;im.dataset.clCity=1;im.removeAttribute('srcset');im.src='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@032c1c5/cities/'+s+'.jpg';used.push(C[s])});
   var g=document.querySelector('.comms');if(g&&used.length&&!document.querySelector('.cl-city-credit')){var p=document.createElement('p');p.className='cl-city-credit';p.textContent='City photos via Wikimedia Commons (CC BY and CC BY-SA licences): '+used.join(', ')+'.';g.appendChild(p)}
   [].forEach.call(document.querySelectorAll('.body-content p,.body-content div,.body-content span'),function(e){if(e.children.length===0&&/^Find homes for sale in these communities$/i.test(e.textContent.trim())){e.style.setProperty('text-align','left','important');e.style.setProperty('margin-left','0','important')}});
+ }
+ // /communities/<city>: short title block above the listing search
+ function cityPage(){
+  var m=location.pathname.match(/^\/communities\/([^\/]+)\/?$/i);if(!m||document.querySelector('.cl-bo-top'))return;
+  var bc=document.querySelector('.body-content');if(!bc)return;var h1=bc.querySelector('h1');if(!h1)return;
+  var city=h1.textContent.replace(/\s+Homes for Sale.*$/i,'').trim();if(!city)return;
+  var d=document.createElement('div');d.className='cl-bo-top';
+  d.innerHTML='<p class="k">'+city+' real estate</p><p class="lead">Every MLS&#174; listing in '+city+', updated daily. Filter by price, bedrooms and home type below, or tell Pardeep what you want and he will send matching homes as they list.</p><div class="cl-bo-btns"><a class="g" href="/find-my-home">Send Pardeep my wish list</a><a class="w" href="tel:4166293480">Call or text 416-629-3480</a></div>';
+  h1.classList.add('cl-bo-h1');d.insertBefore(h1,d.querySelector('.lead'));
+  var crumbs=bc.querySelector('.cl-crumbs');bc.insertBefore(d,crumbs?crumbs.nextSibling:bc.firstChild);
+  d.style.marginBottom='18px';
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

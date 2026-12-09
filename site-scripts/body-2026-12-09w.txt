@@ -3681,7 +3681,7 @@ html body .cl-k-cardrow a.cl-k-lc2,html body .cl-k-cardrow a.cl-k-lc2 span{color
 html body .cl-k-cardrow a.cl-k-lc2{border:1px solid #ECE4D6 !important}
 html body .cl-k-cardrow a.cl-k-lc2 span:first-child{color:#8A6420 !important}
 html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl-k-dark p.cl-k-byline{color:#C9A35B !important;font-weight:700 !important}
-@media(max-width:767px){html body .cl-bn-wrap,html body .cl-bn-gap{display:none !important}}
+@media(max-width:600px){html body .cl-bn-wrap,html body .cl-bn-gap{display:none !important}}
 html body .cl-k-formslot .sidebar-contact-form-widget{padding:24px 22px !important}
 </style>
 <script>(function(){

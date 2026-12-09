@@ -79,6 +79,7 @@ html body .body-content .blog-details-widget .cl-post-cta a{border-radius:999px 
 html body .body-content .blog-share-container .st-btn{background:#F2ECE1 !important;color:#141414 !important;border-radius:999px !important;border:0 !important;box-shadow:none !important}
 html body .body-content .blog-share-container .st-btn img{filter:brightness(0) !important}
 html body .body-content .blog-share-container .st-btn .st-label{color:#141414 !important}
+html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#fff !important;padding:7px 14px !important;border-radius:999px !important;font-size:13px !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -101,7 +102,7 @@ html body .body-content .blog-share-container .st-btn .st-label{color:#141414 !i
     var cs=getComputedStyle(e),txt=(e.textContent||'').trim(),leaf=e.children.length===0||(e.children.length<=2&&e.querySelectorAll('div,p,section').length===0);
     // red or gold filled badges with short capital text -> plain gold label
     if(leaf&&txt.length<=28&&caps(txt)&&(isRed(cs.backgroundColor)||isGold(cs.backgroundColor))){
-     e.classList.add('cl-k-label');var dark=false,p=e.parentElement;for(var i=0;i<4&&p;i++){if(isDark(getComputedStyle(p).backgroundColor)){dark=true;break}p=p.parentElement}if(dark)e.classList.add('on-dark');
+     e.classList.add('cl-k-label');if(cs.position==='absolute'||cs.position==='fixed')e.classList.add('on-photo');var dark=false,p=e.parentElement;for(var i=0;i<4&&p;i++){if(isDark(getComputedStyle(p).backgroundColor)){dark=true;break}p=p.parentElement}if(dark)e.classList.add('on-dark');
      if(e.children.length===0)e.textContent=sentence(txt);return}
     // tiny spaced-out capital bylines -> normal text
     if(leaf&&txt.length<=90&&((caps(txt)&&parseFloat(cs.letterSpacing)>=1.5)||cs.textTransform==='uppercase')&&!/^h[1-6]$/i.test(e.tagName)&&!e.closest('a.btn,button,.cl-k-label')){e.classList.add('cl-k-byline');(function walk(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3){if(caps(c.nodeValue.trim()))c.nodeValue=title(c.nodeValue)}else if(c.nodeType===1)walk(c)})})(e);return}
@@ -112,7 +113,8 @@ html body .body-content .blog-share-container .st-btn .st-label{color:#141414 !i
     var bw=parseFloat(cs.borderTopWidth)||0;if(bw>=1&&isGold(cs.borderTopColor)&&e.querySelector('p,h2,h3,a')&&e.offsetHeight>60){e.classList.add('cl-k-tile')}
     // dark boxes -> rounded, no border
     if(isDark(cs.backgroundColor)&&e.offsetHeight>80&&e.tagName==='DIV'){
-     if(cs.backgroundImage==='none'&&e.querySelector('h1')&&!e.querySelector('img,iframe,form')){e.classList.add('cl-k-title');[].forEach.call(e.querySelectorAll('.cl-k-label.on-dark'),function(l){l.classList.remove('on-dark')})}
+     var darkUp=false,pu=e.parentElement;for(var k=0;k<6&&pu;k++){var pb=getComputedStyle(pu).backgroundColor;if(rgb(pb)&&!/,\s*0\)$/.test(pb)){darkUp=isDark(pb);break}pu=pu.parentElement}
+     if(!darkUp&&cs.backgroundImage==='none'&&e.querySelector('h1')&&!e.querySelector('img,iframe,form')){e.classList.add('cl-k-title');[].forEach.call(e.querySelectorAll('.cl-k-label.on-dark'),function(l){l.classList.remove('on-dark')})}
      else e.classList.add('cl-k-dark')}
     // gold headings on light backgrounds -> ink
     if(/^H[1-4]$/.test(e.tagName)&&isGold(cs.color)){var bg=null,q=e;for(var j=0;j<5&&q;j++){var b=getComputedStyle(q).backgroundColor;if(rgb(b)&&!/,\s*0\)$/.test(b)){bg=b;break}q=q.parentElement}if(!bg||!isDark(bg))e.classList.add('cl-k-ink')}

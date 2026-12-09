@@ -108,8 +108,8 @@ html body .clear-filters-button-wrapper>div:not([class]){font-style:normal !impo
 html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:15px !important;font-weight:500 !important;line-height:1.5 !important;color:#141414 !important}
 @media(max-width:767px){html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:14px !important;font-weight:500 !important;line-height:1.45 !important;display:block;margin:4px 0 8px}}
 /* dark pieces inside light title blocks; quieter gold text on light */
-html body .cl-k-title .cl-k-keepdark,html body .cl-k-title .cl-k-keepdark *{color:#FBF8F3 !important}
-html body .cl-k-title .cl-k-keepdark [style*="C9A45C"],html body .cl-k-title .cl-k-keepdark [style*="c9a45c"],html body .cl-k-title .cl-k-keepdark [style*="C9A35B"]{color:#C9A35B !important}
+html body .cl-k-title .cl-k-keepdark.cl-k-keepdark,html body .cl-k-title .cl-k-keepdark.cl-k-keepdark *{color:#FBF8F3 !important}
+html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="C9A45C"],html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="c9a45c"],html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="C9A35B"]{color:#C9A35B !important}
 html body .cl-k-title .cl-k-gold{color:#8A6420 !important}
 html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important}
 </style>
@@ -121,8 +121,8 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
  function isGold(c){var v=rgb(c);return v&&v[0]>150&&v[1]>110&&v[1]<190&&v[2]<130&&v[0]-v[2]>70}
  function isDark(c){var v=rgb(c);return v&&v[0]<45&&v[1]<45&&v[2]<45}
  function caps(t){return t.length>2&&t===t.toUpperCase()&&/[A-Z]/.test(t)}
- function sentence(t){t=t.toLowerCase();t=t.charAt(0).toUpperCase()+t.slice(1);return t.replace(/\b(pardeep|jassi|mississauga|brampton|milton|oakville|burlington|georgetown|toronto|caledon|vaughan|etobicoke|century|google|realtor|heartland|streetsville|meadowvale|erin mills|lisgar|creditview|hurontario|churchill meadows|ontario)\b/g,function(m){return m.replace(/(^|\s)([a-z])/g,function(x,a,b){return a+b.toUpperCase()})}).replace(/\b(go|mls|gta|vip|faq|lrt)\b/g,function(m){return m.toUpperCase()})}
- function title(t){return t.toLowerCase().replace(/(^|[\s·\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bInc\b/g,'Inc').replace(/'S\b/g,"'s")}
+ function sentence(t){t=t.toLowerCase();t=t.charAt(0).toUpperCase()+t.slice(1);return t.replace(/\b(pardeep|jassi|mississauga|brampton|milton|oakville|burlington|georgetown|toronto|caledon|vaughan|etobicoke|century|google|realtor|heartland|streetsville|meadowvale|erin mills|lisgar|creditview|hurontario|churchill meadows|ontario)\b/g,function(m){return m.replace(/(^|\s)([a-z])/g,function(x,a,b){return a+b.toUpperCase()})}).replace(/\b(go|mls|gta|vip|faq|lrt)\b/g,function(m){return m.toUpperCase()}).replace(/(\$[\d.,]+)\s?([mk])\b/gi,function(m,a,b){return a+b.toUpperCase()})}
+ function title(t){return t.toLowerCase().replace(/(^|[\s·\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bInc\b/g,'Inc').replace(/'S\b/g,"'s").replace(/(\$[\d.,]+)\s?([mk])\b/gi,function(m,a,b){return a+b.toUpperCase()})}
  function run(){
   try{moveForm()}catch(e){}
   try{blog()}catch(e){}

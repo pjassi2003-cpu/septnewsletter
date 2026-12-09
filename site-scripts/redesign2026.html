@@ -233,6 +233,14 @@ html body .cl-k-cardrow a.cl-k-lc2 span:first-child{color:#8A6420 !important}
 html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl-k-dark p.cl-k-byline{color:#C9A35B !important;font-weight:700 !important}
 @media(max-width:600px){html body .cl-bn-wrap,html body .cl-bn-gap{display:none !important}}
 html body .cl-k-formslot .sidebar-contact-form-widget{padding:24px 22px !important}
+html body figure.cl-hl{position:relative;margin:8px 0 34px !important;border-radius:28px;overflow:hidden;background:#141414;aspect-ratio:2.4/1;max-width:100%}
+html body figure.cl-hl > img{position:absolute;inset:0;width:100% !important;height:100% !important;object-fit:cover;border-radius:0 !important;margin:0 !important;max-width:none !important}
+html body figure.cl-hl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,0) 45%,rgba(20,20,20,.35) 100%);pointer-events:none}
+html body figure.cl-hl figcaption{position:absolute;z-index:1;right:22px;top:50%;transform:translateY(-50%);width:min(380px,42%);background:rgba(20,20,20,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+html body figure.cl-hl figcaption .h{color:#C9A35B;font-weight:700;font-size:14px}
+html body figure.cl-hl figcaption .r{display:flex;align-items:center;gap:12px;color:#FBF8F3 !important;font-size:16px;font-weight:600;line-height:1.3}
+html body figure.cl-hl figcaption .r svg{flex:0 0 20px}
+@media(max-width:760px){html body figure.cl-hl{aspect-ratio:auto;border-radius:22px}html body figure.cl-hl > img{position:relative;display:block;aspect-ratio:16/10;height:auto !important}html body figure.cl-hl::after{display:none}html body figure.cl-hl figcaption{position:relative;right:auto;top:auto;transform:none;width:auto;background:#141414;border:0;border-radius:0;padding:20px}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -369,8 +377,21 @@ html body .cl-k-formslot .sidebar-contact-form-widget{padding:24px 22px !importa
  }
  // guide and hotlist pages: replace the old AI-made banner images with brand banners
  function banners(){
-  var M={'1dfde100':['fixer-upper','Fixer-upper homes hotlist'],'ff7f0be4':['affordable','Affordable homes hotlist'],'7d0c56e4':['first-time','First-time buyer homes hotlist'],'a674e0cc':['stop-rent','Stop paying rent and own your home, free report'],'4d05a2f4':['buyer-traps','9 buyer traps and how to avoid them, free report'],'2c0162f2':['financing','Best financing: a 3-point plan, free report'],'f8974c82':['distress','Distress sales and power of sale homes hotlist'],'a1644947':['pools','Homes with swimming pools hotlist']};
-  [].forEach.call(document.querySelectorAll('.body-content img'),function(i){var src=i.getAttribute('src')||'';if(!/chatgpt-image/i.test(src)||i.dataset.clBn)return;for(var k in M){if(src.indexOf(k)>-1){i.dataset.clBn=1;i.removeAttribute('srcset');i.src='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@2f3250e/hotlists/'+M[k][0]+'.jpg';i.alt=M[k][1]+' | Pardeep Jassi';i.style.setProperty('border-radius','22px','important');i.style.setProperty('height','auto','important');break}}});
+  var P='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@c2e0fa4/hotlists/photos/';
+  var M={'1dfde100':['fixer-upper','A brick house under renovation, with an extension in progress',['Listed as needs work or handyman special','Compared with recent sales on the street','Sent to you the day they list']],
+   'ff7f0be4':['affordable','A row of townhouses with driveways',['You set the price limit','Condos, towns and detached','Sent to you the day they list']],
+   '7d0c56e4':['first-time','A couple holding the keys to their first home',['Homes in your price range','Help with pre-approval and closing costs','Sent to you the day they list']],
+   'a674e0cc':['stop-rent','A couple standing in front of moving boxes',['How much you can afford','What you need for a down payment','The steps from offer to keys']],
+   '4d05a2f4':['buyer-traps','A home inspector checking a floor vent',['What to check before you offer','Conditions that protect you','Questions to ask before you sign']],
+   '2c0162f2':['financing','A couple reviewing mortgage papers with an advisor',['Get pre-approved first','Compare more than the rate','Plan for closing costs']],
+   'f8974c82':['distress','A house with a for sale sign on the lawn',['Power of sale and estate sales','Compared with recent sales nearby','Sent to you the day they list']],
+   'a1644947':['pools','A house with a backyard pool and patio',['In-ground pool listings','Your areas and price range','Sent to you the day they list']]};
+  var CK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C9A35B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  [].forEach.call(document.querySelectorAll('.body-content img'),function(i){var src=i.getAttribute('src')||'';if(!/chatgpt-image/i.test(src)||i.dataset.clBn)return;for(var k in M){if(src.indexOf(k)<0)continue;i.dataset.clBn=1;var m=M[k];
+    var fg=document.createElement('figure');fg.className='cl-hl';
+    fg.innerHTML='<img src="'+P+m[0]+'.jpg" alt="'+m[1]+'" loading="eager"><figcaption><span class="h">What you get</span>'+m[2].map(function(r){return '<span class="r">'+CK+'<span>'+r+'</span></span>'}).join('')+'</figcaption>';
+    var host=i.parentElement&&!i.parentElement.textContent.trim()&&i.parentElement.querySelectorAll('img').length===1&&i.parentElement!==document.querySelector('.body-content')?i.parentElement:i;
+    host.parentNode.insertBefore(fg,host);host.style.setProperty('display','none','important');break}});
  }
  // wording: em dashes and stock phrases that read as AI-written (client review quotes are left as written)
  function copyfix(){

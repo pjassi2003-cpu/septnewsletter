@@ -3701,7 +3701,8 @@ html body .cl-g-grid.cl-g-grid > *{width:auto !important;max-width:none !importa
 @media(max-width:860px){html body .cl-g-grid.cl-g-grid{grid-template-columns:minmax(0,1fr)}}
 html body .row.custom-contact-widget:has(.form-bg1){background:transparent !important;border:0 !important;box-shadow:none !important;margin-bottom:56px !important}
 html body .custom-contact-widget .form-bg1{margin:0 auto !important;box-shadow:0 10px 30px rgba(20,20,20,.06) !important}
-@media(min-width:992px){html body .body-content .cl-stick{position:sticky !important;top:96px}}
+html body .body-content .row > .sidebar-widget.sidebar-widget{position:relative !important;top:auto !important}
+@media(min-width:992px){html body .body-content .row > .sidebar-widget.cl-stick,html body .body-content .cl-stick.cl-stick{position:sticky !important;top:96px !important}}
 html body .body-content .sidebar-widget.cl-nomap{display:none !important}
 html body .body-content .sidebar-widget:has(> .map-widget) iframe{border-radius:22px !important}
 html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !important}

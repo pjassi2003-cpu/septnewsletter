@@ -106,6 +106,8 @@ html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#f
      if(e.children.length===0)e.textContent=sentence(txt);return}
     // tiny spaced-out capital bylines -> normal text
     if(leaf&&txt.length<=90&&((caps(txt)&&parseFloat(cs.letterSpacing)>=1.5)||cs.textTransform==='uppercase')&&!/^h[1-6]$/i.test(e.tagName)&&!e.closest('a.btn,button,.cl-k-label')){e.classList.add('cl-k-byline');(function walk(n){[].forEach.call(n.childNodes,function(c){if(c.nodeType===3){if(caps(c.nodeValue.trim()))c.nodeValue=title(c.nodeValue)}else if(c.nodeType===1)walk(c)})})(e);return}
+    // thin red accent lines under headings -> gold
+    if(e.offsetHeight>0&&e.offsetHeight<=6&&e.offsetWidth<=160&&isRed(cs.backgroundColor)){e.style.setProperty('background','#C9A35B','important');return}
     // bright yellow text or fills -> brand gold
     var yv=rgb(cs.color);if(yv&&yv[0]>235&&yv[1]>180&&yv[2]<90)e.classList.add('cl-k-gold');
     var yb=rgb(cs.backgroundColor);if(yb&&yb[0]>235&&yb[1]>180&&yb[2]<90&&!/,\s*0\)$/.test(cs.backgroundColor))e.classList.add('cl-k-goldbg');

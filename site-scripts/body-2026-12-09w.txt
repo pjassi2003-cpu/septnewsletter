@@ -3908,7 +3908,7 @@ html body .cl-next .s{display:block;color:#6B6357;font-size:14px;line-height:1.4
   var btn=[].filter.call(document.querySelectorAll('.body-content button,.body-content a'),function(b){return /send now/i.test(b.textContent)})[0];if(!btn)return;
   var card=btn;for(var i=0;i<8&&card.parentElement;i++){card=card.parentElement;if(parseFloat(getComputedStyle(card).borderTopLeftRadius)>12)break}
   var d=document.createElement('div');d.className='cl-next';
-  d.innerHTML='<a href="tel:4166293480"><span class="k">Rather talk?</span><span class="t">Call or text 416-629-3480</span><span class="s">Pardeep&#8217;s cell, for buying, selling or a quick question.</span></a>'+
+  d.innerHTML='<a href="tel:4166293480"><span class="k">Rather talk?</span><span class="t">Call or text <span style="white-space:nowrap">416-629-3480</span></span><span class="s">Pardeep&#8217;s cell, for buying, selling or a quick question.</span></a>'+
    '<a href="/sellers"><span class="k">Selling</span><span class="t">What is your home worth?</span><span class="s">Get a free evaluation based on recent sales near you.</span></a>'+
    '<a href="/book-an-appointment"><span class="k">Meet in person</span><span class="t">Book a time with Pardeep</span><span class="s">At your home, the office, or by video.</span></a>';
   card.parentNode.insertBefore(d,card.nextSibling); }

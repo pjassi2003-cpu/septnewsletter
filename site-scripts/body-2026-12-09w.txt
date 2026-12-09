@@ -3681,6 +3681,8 @@ html body .cl-k-cardrow a.cl-k-lc2,html body .cl-k-cardrow a.cl-k-lc2 span{color
 html body .cl-k-cardrow a.cl-k-lc2{border:1px solid #ECE4D6 !important}
 html body .cl-k-cardrow a.cl-k-lc2 span:first-child{color:#8A6420 !important}
 html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl-k-dark p.cl-k-byline{color:#C9A35B !important;font-weight:700 !important}
+@media(max-width:767px){html body .cl-bn-wrap,html body .cl-bn-gap{display:none !important}}
+html body .cl-k-formslot .sidebar-contact-form-widget{padding:24px 22px !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -3708,6 +3710,7 @@ html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl
   try{redPills()}catch(e){}
   try{contactNext()}catch(e){}
   try{shoutFix()}catch(e){}
+  try{[].forEach.call(document.querySelectorAll('img[data-cl-bn]'),function(im){var p=im.parentElement;if(!p||p.textContent.trim()||p.querySelectorAll('img').length>1)return;p.classList.add('cl-bn-wrap');var x=p.nextElementSibling;for(var i=0;i<4&&x;i++){if(x.textContent.trim()||x.querySelector('img,iframe,form,input'))break;x.classList.add('cl-bn-gap');x=x.nextElementSibling}})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-dark a'),function(a){var v=(getComputedStyle(a).backgroundColor||'').match(/[\d.]+/g);if(!v||(v[3]!==undefined&&+v[3]<.5))return;var r=+v[0],g=+v[1],b=+v[2];if(r+g+b>690)a.classList.add('cl-k-lightcard');else if(r>180&&g>140&&b<120)a.classList.add('cl-k-goldbtn')})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('div.cl-k-dark'),function(d){if(d.querySelectorAll(':scope > a.cl-k-lightcard, :scope > * > a.cl-k-lightcard').length<2)return;d.classList.remove('cl-k-dark');d.classList.add('cl-k-cardrow');[].forEach.call(d.querySelectorAll('a.cl-k-lightcard'),function(a){a.classList.add('cl-k-lc2')})})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.property-card .bed-bath'),function(b){var tw=document.createTreeWalker(b,4,null),n,last=null;while(n=tw.nextNode()){if(n.nodeValue.trim())last=n}if(last&&/\|\s*$/.test(last.nodeValue))last.nodeValue=last.nodeValue.replace(/\s*\|\s*$/,'')})}catch(e){}
@@ -3927,8 +3930,8 @@ html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl
    '<a href="/book-an-appointment"><span class="k">Meet in person</span><span class="t">Book a time with Pardeep</span><span class="s">At your home, the office, or by video.</span></a>';
   card.parentNode.insertBefore(d,card.nextSibling); }
  // shouted words in body copy (NOT, WILL, REAL...) read as plain emphasis
- function shoutFix(){ var W=/\b(NOT|WILL|REAL|NEVER|ALWAYS|ONLY|EVERY|MUST|ANY|BEFORE|AFTER|GUARANTEED|SOLD)\b/g;
-  [].forEach.call(document.querySelectorAll('.body-content p,.body-content li,.body-content td'),function(el){
+ function shoutFix(){ var W=/\b(NOT|WILL|REAL|NEVER|ALWAYS|ONLY|EVERY|MUST|ANY|BEFORE|AFTER|GUARANTEED|SOLD|FREE|NOW|ONE WEEK)\b/g;
+  [].forEach.call(document.querySelectorAll('.body-content p,.body-content li,.body-content td,.body-content h2,.body-content h3,.body-content h4,.body-content strong'),function(el){
    var tw=document.createTreeWalker(el,4,null),n;while(n=tw.nextNode()){var v=n.nodeValue;if(!W.test(v))continue;W.lastIndex=0;
     if(/[A-Z]{3,}\s+[A-Z]{3,}\s+[A-Z]{3,}/.test(v))continue; n.nodeValue=v.replace(W,function(w){return w.toLowerCase()});}
   }); }

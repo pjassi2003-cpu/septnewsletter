@@ -1,0 +1,76 @@
+
+<!-- cl-redesign-2026: shared style-kit layer for every page except the homepage (Dec 9 2026). Undo: remove this block. -->
+<style id="cl-redesign-2026">
+html:not(.cl-home) body .body-content .text-widget .content-container p,
+html:not(.cl-home) body .body-content .text-widget .content-container li{font-size:17px;line-height:1.6}
+html:not(.cl-home) body .body-content .text-widget .content-container h1{font-size:clamp(32px,4.6vw,54px) !important;line-height:1.08 !important;font-weight:800 !important;letter-spacing:-0.035em !important}
+html:not(.cl-home) body .body-content .text-widget .content-container h2{font-size:clamp(26px,3.4vw,38px) !important;line-height:1.15 !important;font-weight:800 !important;letter-spacing:-0.025em !important}
+html:not(.cl-home) body .body-content .text-widget .content-container h3{font-size:clamp(20px,2.4vw,26px) !important;line-height:1.25 !important;font-weight:700 !important;letter-spacing:-0.015em !important}
+html body .body-content .text-widget .content-container img{border-radius:22px}
+/* style-kit pieces added by the script below */
+html body .cl-k-label{background:transparent !important;color:#8A6420 !important;border:0 !important;padding:0 !important;font-size:14px !important;font-weight:700 !important;letter-spacing:0 !important;text-transform:none !important;box-shadow:none !important;border-radius:0 !important;display:inline-block !important}
+html body .cl-k-label.on-dark{color:#C9A35B !important}
+html body .cl-k-byline{text-transform:none !important;letter-spacing:0 !important;font-size:15px !important;font-weight:500 !important}
+html body .cl-k-tile{border:0 !important;border-radius:28px !important;background:#F2ECE1 !important;box-shadow:none !important}
+html body .cl-k-dark{border-radius:28px !important;border:0 !important;box-shadow:none !important}
+html body .cl-k-left{text-align:left !important}
+html body .cl-k-ink{color:#141414 !important}
+/* forms on content pages: sidebar form, contact block, get in touch */
+html body .sidebar-contact-form-widget > div,html body .sidebar-contact-form-widget form,
+html body .custom-contact-widget .content-container,html body .get-in-touch-widget .content-container{border-top:0 !important;border-radius:28px !important;box-shadow:none !important}
+html body .sidebar-contact-form-widget input[type=text],html body .sidebar-contact-form-widget input[type=email],html body .sidebar-contact-form-widget input[type=tel],html body .sidebar-contact-form-widget textarea,
+html body .custom-contact-widget input[type=text],html body .custom-contact-widget input[type=email],html body .custom-contact-widget input[type=tel],html body .custom-contact-widget textarea,
+html body .get-in-touch-widget input[type=text],html body .get-in-touch-widget input[type=email],html body .get-in-touch-widget input[type=tel],html body .get-in-touch-widget textarea,
+html body .custom-form-widget input[type=text],html body .custom-form-widget input[type=email],html body .custom-form-widget input[type=tel],html body .custom-form-widget textarea{min-height:52px !important;border-radius:14px !important;border:1px solid #D8CFBF !important;background:#fff !important;font-size:16px !important;box-shadow:none !important}
+html body .sidebar-contact-form-widget textarea,html body .custom-contact-widget textarea,html body .get-in-touch-widget textarea,html body .custom-form-widget textarea{min-height:110px !important}
+html body .body-content input[type=text]:focus,html body .body-content input[type=email]:focus,html body .body-content input[type=tel]:focus,html body .body-content textarea:focus{border-color:#C9A35B !important;box-shadow:0 0 0 3px rgba(201,163,91,.25) !important;outline:0 !important}
+html body .sidebar-contact-form-widget label,html body .custom-contact-widget label,html body .get-in-touch-widget label{color:#141414 !important;font-weight:600 !important;font-size:14px !important;text-transform:none !important;letter-spacing:0 !important}
+html body .sidebar-contact-form-widget button,html body .sidebar-contact-form-widget input[type=submit],
+html body .custom-contact-widget button[type=submit],html body .custom-contact-widget input[type=submit],
+html body .get-in-touch-widget button[type=submit],html body .get-in-touch-widget input[type=submit]{background:#C9A35B !important;background-image:none !important;color:#141414 !important;border:0 !important;border-radius:999px !important;min-height:52px !important;font-weight:700 !important;font-size:16px !important;text-transform:none !important;letter-spacing:0 !important;box-shadow:none !important}
+/* listing result cards */
+html body .new-basic-search-results-widget img{border-radius:22px}
+/* any leftover pill buttons */
+html body .body-content a.btn,html body .body-content button.btn{border-radius:999px !important}
+</style>
+<script>(function(){
+ if(document.documentElement.classList.contains('cl-home'))return;
+ if(/\/(bidwell-open-house|open-house-)/i.test(location.pathname))return;
+ function rgb(c){var m=(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?[+m[1],+m[2],+m[3]]:null}
+ function isRed(c){var v=rgb(c);return v&&v[0]>170&&v[1]<80&&v[2]<80}
+ function isGold(c){var v=rgb(c);return v&&v[0]>150&&v[1]>110&&v[1]<190&&v[2]<130&&v[0]-v[2]>70}
+ function isDark(c){var v=rgb(c);return v&&v[0]<45&&v[1]<45&&v[2]<45}
+ function caps(t){return t.length>2&&t===t.toUpperCase()&&/[A-Z]/.test(t)}
+ function sentence(t){t=t.toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1)}
+ function title(t){return t.toLowerCase().replace(/(^|[\s·\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bInc\b/g,'Inc').replace(/'S\b/g,"'s")}
+ function run(){
+  var roots=document.querySelectorAll('.body-content .text-widget .content-container');
+  [].forEach.call(roots,function(root){
+   if(root.closest('[data-cl-header],.bw'))return;
+   [].forEach.call(root.querySelectorAll('*'),function(e){
+    if(e.dataset.clk)return;e.dataset.clk=1;
+    var cs=getComputedStyle(e),txt=(e.textContent||'').trim(),leaf=e.children.length===0||(e.children.length<=2&&e.querySelectorAll('div,p,section').length===0);
+    // red or gold filled badges with short capital text -> plain gold label
+    if(leaf&&txt.length<=28&&caps(txt)&&(isRed(cs.backgroundColor)||isGold(cs.backgroundColor))){
+     e.classList.add('cl-k-label');var dark=false,p=e.parentElement;for(var i=0;i<4&&p;i++){if(isDark(getComputedStyle(p).backgroundColor)){dark=true;break}p=p.parentElement}if(dark)e.classList.add('on-dark');
+     if(e.children.length===0)e.textContent=sentence(txt);return}
+    // tiny spaced-out capital bylines -> normal text
+    if(leaf&&txt.length<=90&&caps(txt)&&(parseFloat(cs.letterSpacing)>=1.5||cs.textTransform==='uppercase')&&!/^h[1-3]$/i.test(e.tagName)){e.classList.add('cl-k-byline');if(e.children.length===0)e.textContent=title(txt);return}
+    // gold outlined boxes -> cream tile
+    var bw=parseFloat(cs.borderTopWidth)||0;if(bw>=1&&isGold(cs.borderTopColor)&&e.querySelector('p,h2,h3,a')&&e.offsetHeight>60){e.classList.add('cl-k-tile')}
+    // dark boxes -> rounded, no border
+    if(isDark(cs.backgroundColor)&&e.offsetHeight>80&&e.tagName==='DIV')e.classList.add('cl-k-dark');
+    // gold headings on light backgrounds -> ink
+    if(/^H[1-4]$/.test(e.tagName)&&isGold(cs.color)){var bg=null,q=e;for(var j=0;j<5&&q;j++){var b=getComputedStyle(q).backgroundColor;if(rgb(b)&&!/,\s*0\)$/.test(b)){bg=b;break}q=q.parentElement}if(!bg||!isDark(bg))e.classList.add('cl-k-ink')}
+    // long centred paragraphs and lists -> left aligned
+    if(/^(P|LI|UL|OL|DIV)$/.test(e.tagName)&&cs.textAlign==='center'&&txt.length>160&&!e.querySelector('img,iframe,a.btn,button')&&e.querySelectorAll('div').length<3)e.classList.add('cl-k-left');
+   });
+  });
+  // sidebar report forms: clearer button text
+  var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
+  [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
+ }
+ if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+ window.addEventListener('load',function(){setTimeout(run,600)});
+})();</script>
+<!-- /cl-redesign-2026 -->

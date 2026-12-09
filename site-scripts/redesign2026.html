@@ -159,6 +159,8 @@ html body .comms .community h3{z-index:2 !important}
 html body .comms .community h3::before{content:"Explore homes in" !important;text-transform:none !important;letter-spacing:0 !important;font-size:14px !important;font-weight:700 !important;color:#C9A35B !important}
 html body .comms .community img{object-fit:cover}
 html body .cl-city-credit{margin:18px 0 48px;font-size:12px;line-height:1.5;color:#6B6357}
+html body h1.cl-bo-h1{white-space:normal !important;overflow-wrap:anywhere;max-width:100% !important}
+@media(max-width:600px){html body .body-content img[data-cl-bn]{display:none !important}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -295,9 +297,9 @@ html body .cl-city-credit{margin:18px 0 48px;font-size:12px;line-height:1.5;colo
    [/To help you navigate this process,/g,'To help with this,'],[/\bnavigating\b/g,'working through'],[/\bnavigate\b/g,'work through'],[/\bNavigating\b/g,'Working through'],[/\bNavigate\b/g,'Work through'],
    [/\b[Ii]n today[’']s market\b/g,function(m){return m.charAt(0)==='I'?'In this market':'in this market'}],[/\b[Ii]n today[’']s\b/g,function(m){return m.charAt(0)==='I'?'In the current':'in the current'}],
    [/\bhassle-free\b/g,'simple'],[/\bHassle-free\b/g,'Simple'],[/\bjourney\b/g,'process'],[/\bvibrant\b/g,'lively'],[/\bseamless(ly)?\b/g,function(m,a){return a?'smoothly':'smooth'}],
-   [/\s+[—–]\s+/g,', '],[/(\w)—(\w)/g,'$1, $2'],[/\s*—\s*/g,', '],[/,\s*,/g,','],[/ {2,}/g,' ']];
+   [/Fill out the form and click the SUBMIT button to get started\./g,'Fill in the form on this page to get started.'],[/saves you Time and Money/g,'saves you time and money'],[/priority access to ALL homes/g,'priority access to all homes'],[/\s+[—–]\s+/g,', '],[/(\w)—(\w)/g,'$1, $2'],[/\s*—\s*/g,', '],[/,\s*,/g,','],[/ {2,}/g,' ']];
   var w=document.createTreeWalker(bc,NodeFilter.SHOW_TEXT,null);var n,list=[];while(n=w.nextNode())list.push(n);
-  list.forEach(function(t){var p=t.parentElement;if(!p||p.closest('script,style,textarea,[class*="review"],blockquote,.cl-js,.listing,[data-cl-header]'))return;var v=t.nodeValue,o=v;if(!/[—–]|dream home|peace of mind|navigat|today[’']s|hassle-free|journey|vibrant|seamless|Dream home|Peace of mind|Navigat|Hassle-free/.test(v))return;R.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/,\s*([.;:!?])/g,'$1').replace(/\s+,/g,',');if(v!==o)t.nodeValue=v});
+  list.forEach(function(t){var p=t.parentElement;if(!p||p.closest('script,style,textarea,[class*="review"],blockquote,.cl-js,.listing,[data-cl-header]'))return;var v=t.nodeValue,o=v;if(!/[—–]|dream home|peace of mind|navigat|today[’']s|hassle-free|journey|vibrant|seamless|Dream home|Peace of mind|Navigat|Hassle-free|SUBMIT button|Time and Money|ALL homes/.test(v))return;R.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/,\s*([.;:!?])/g,'$1').replace(/\s+,/g,',');if(v!==o)t.nodeValue=v});
   [].forEach.call(bc.querySelectorAll('p,span,div,small'),function(e){if(e.children.length>2||e.closest('[data-cl-header]'))return;[].forEach.call(e.childNodes,function(n){if(n.nodeType!==3)return;var x=n.nodeValue.trim();if(x.length>18&&x.length<180&&x===x.toUpperCase()&&/PARDEEP|CENTURY 21|BROKERAGE/.test(x))n.nodeValue=n.nodeValue.replace(x,title(x).replace(/\bInc\.?/,'Inc.').replace(/Inc\.\./,'Inc.'))})});
  }
  // /communities city cards: real photos of each place (Wikimedia Commons), credited under the grid

@@ -1,0 +1,113 @@
+<!-- cl-home-2026: homepage layout from the approved mockup (Dec 9 2026). Undo: remove this block. -->
+<style id="cl-home-2026">
+html.cl-home body .tagline-top h1.tagline-top-title{font-size:clamp(44px,6.2vw,92px) !important;line-height:.98 !important;font-weight:900 !important;letter-spacing:-.04em !important;text-transform:none !important;margin-bottom:0 !important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+html.cl-home body .tagline-top h1 .cl-h2l{color:#C9A35B !important;display:inline-block;padding-bottom:.08em;border-bottom:.07em solid #C9A35B}
+html.cl-home body .cl-hsub{margin:22px auto 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E9E2D4;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+html.cl-home body .cl-hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px auto 0}
+html.cl-home body .cl-hbtns a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none !important;transition:transform .2s}
+html.cl-home body .cl-hbtns a:hover{transform:translateY(-2px)}
+html.cl-home body .cl-hbtns a.g{background:#C9A35B;color:#141414 !important}
+html.cl-home body .cl-hbtns a.w{background:#FBF8F3;color:#141414 !important}
+html.cl-home body .cl-hold-btns{display:none !important}
+.cl-h26{max-width:1240px;margin:0 auto;padding:88px 24px;box-sizing:border-box;font-family:inherit;color:#141414}
+.cl-h26 *{box-sizing:border-box}
+.cl-h26 .k{margin:0 0 8px;color:#8A6420;font-weight:700;font-size:15px}
+.cl-h26 h2{margin:0 0 32px;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#141414}
+.cl-h26-proof{max-width:1240px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;box-sizing:border-box}
+.cl-h26-proof b{display:block;font-size:26px;font-weight:800;color:#141414;letter-spacing:-.02em}
+.cl-h26-proof span{font-size:14px;color:#6B6357}
+.cl-h26-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cl-h26-card{border-radius:28px;padding:40px}
+.cl-h26-card.dk{background:#141414;color:#FBF8F3}
+.cl-h26-card.lt{background:#fff;border:1px solid #ECE4D6}
+.cl-h26-card .t{margin:0;font-weight:700;color:#8A6420}
+.cl-h26-card.dk .t{color:#C9A35B}
+.cl-h26-card h3{margin:8px 0 12px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:inherit}
+.cl-h26-card p.d{margin:0 0 24px;font-size:17px;line-height:1.55;color:#4A443C}
+.cl-h26-card.dk p.d{color:#D8D0C2}
+.cl-h26-card a.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #ECE4D6;font-weight:600;font-size:17px;color:#141414 !important;text-decoration:none !important}
+.cl-h26-card.dk a.r{border-top-color:#34302b;color:#FBF8F3 !important}
+.cl-h26-card a.r i{font-style:normal;color:#8A6420}
+.cl-h26-card.dk a.r i{color:#C9A35B}
+.cl-h26-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.cl-h26-why p.d{margin:0 0 28px;font-size:18px;line-height:1.6;color:#4A443C}
+.cl-h26-why .fine{margin:16px 0 0;font-size:13px;color:#6B6357}
+.cl-h26-btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:#141414;color:#FBF8F3 !important;font-weight:700;text-decoration:none !important}
+.cl-h26-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cl-h26-stats div{background:#fff;border:1px solid #ECE4D6;border-radius:28px;padding:28px}
+.cl-h26-stats div.dk{background:#141414;border-color:#141414}
+.cl-h26-stats b{display:block;font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.05;color:#141414}
+.cl-h26-stats div.dk b{color:#C9A35B}
+.cl-h26-stats span{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:#4A443C}
+.cl-h26-stats div.dk span{color:#D8D0C2}
+.cl-h26-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cl-h26-guides a{display:block;background:#fff;border:1px solid #ECE4D6;border-radius:28px;padding:30px;color:#141414 !important;text-decoration:none !important;transition:transform .2s}
+.cl-h26-guides a:hover{transform:translateY(-3px)}
+.cl-h26-guides small{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:#8A6420}
+.cl-h26-guides strong{display:block;margin-bottom:10px;font-size:21px;font-weight:800;line-height:1.25}
+.cl-h26-guides span{color:#4A443C;line-height:1.55}
+/* hidden sections (widgets kept in the builder) */
+html.cl-home .cl-h26-hide{display:none !important}
+/* Mississauga area cards with photos */
+html.cl-home .cl-hn a.cl-hn-c.cl-ph{background:#fff !important;color:#141414 !important;padding:0 !important;min-height:0 !important;border:1px solid #ECE4D6;overflow:hidden;border-radius:22px !important}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph:after{display:none}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph img.cl-hn-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;margin:0}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph .cl-hn-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph *{color:#141414 !important}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph .cl-hn-tag{color:#8A6420 !important;background:transparent !important;padding:0 !important;font-size:13px !important;letter-spacing:0 !important;text-transform:none !important}
+html.cl-home .cl-hn-credit{margin:14px 0 0;font-size:12px;color:#6B6357}
+@media(max-width:991px){.cl-h26-paths,.cl-h26-why,.cl-h26-guides{grid-template-columns:minmax(0,1fr)}.cl-h26-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-h26{padding:64px 20px}}
+@media(max-width:600px){.cl-h26-card{padding:28px 22px}.cl-h26-stats b{font-size:34px}.cl-h26-stats div{padding:22px}.cl-hbtns a{width:100%}html.cl-home body .tagline-top h1.tagline-top-title{font-size:44px !important}}
+</style>
+<script>(function(){
+ if(!document.documentElement.classList.contains('cl-home'))return;
+ var CDN='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@13af5e8/neighbourhoods/';
+ function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+ function wtop(id){var w=document.getElementById(id);if(!w)return null;var bc=document.querySelector('.body-content');var n=w;while(n.parentElement&&n.parentElement!==bc)n=n.parentElement;return n.parentElement===bc?n:null}
+ function hero(){
+  var h1=document.querySelector('.tagline-top h1.tagline-top-title');if(!h1||h1.dataset.cl26)return;h1.dataset.cl26=1;
+  h1.innerHTML='Find the right home.<br><span class="cl-h2l">Sell for top dollar.</span>';
+  var sub=el('<p class="cl-hsub">Top 1% of Century 21 agents by homes sold, four years running. A clear plan, straight answers, and a team that picks up the phone.</p>');
+  var btns=el('<div class="cl-hbtns"><a class="g" href="/Sellers/HomeWorth">I\'m selling: what\'s my home worth?</a><a class="w" href="/listings">I\'m buying: search homes</a></div>');
+  h1.parentNode.insertBefore(sub,h1.nextSibling);sub.parentNode.insertBefore(btns,sub.nextSibling);
+  var W=document.getElementById('widget-f86c9b55-7b29-419a-8073-a4c631e7098c');
+  if(W){[].forEach.call(W.querySelectorAll('a'),function(a){if(a.closest('.cl-hbtns'))return;if(/Book an Appointment|^Buyer$|^Home Estimate$|^Seller$/.test(a.textContent.trim())){var c=a.closest('.p-1')||a;var row=c.parentElement;row.classList.add('cl-hold-btns');var up=row.closest('.row');}})}
+ }
+ function build(){
+  var bc=document.querySelector('.body-content');if(!bc||document.querySelector('.cl-h26'))return true;
+  var hw=document.querySelector('.cl-hwbar-sec');var hn=document.querySelector('.cl-hn');var jsS=document.querySelector('.cl-js');
+  if(!hw||!hn||!jsS)return false;
+  var services=wtop('widget-76f87ff8-4c17-4b13-ab69-2003b058efbf'),hood=wtop('widget-4077c699-7442-4ca1-9163-aac295658acb'),buyers=wtop('widget-b58d334e-d2b1-4efd-888c-e3cc21ed5d42'),listings=wtop('widget-d2dbef5f-a587-4bed-af99-4c7c73428ae6'),about=wtop('widget-f2cd9a23-a6a9-43c1-8450-1483e514b579'),reviews=wtop('widget-aa7f1ea8-316e-45f1-8f2c-e04913a9d27d'),videos=wtop('widget-d9550e4a-3e9e-46dc-88d6-4cdc91a75db0'),contact=wtop('widget-0aaae78f-fada-4c59-a7df-5166447e1fd4');
+  var proof=el('<div class="cl-h26-proofwrap" style="background:#F2ECE1;border-bottom:1px solid #ECE4D6"><div class="cl-h26-proof"><div><b>Top 1%</b><span>Century 21, four years running</span></div><div><b>Double Centurion</b><span>2023, 2024 and 2025</span></div><div><b>28 days</b><span>Average time to sell</span></div><div><b>5-star reviews</b><span>From local clients on Google</span></div></div></div>');
+  var paths=el('<section class="cl-h26"><p class="k">Start here</p><h2>What brings you in today?</h2><div class="cl-h26-paths">'+
+   '<div class="cl-h26-card dk"><p class="t">Selling</p><h3>Sell for more, with a backup plan</h3><p class="d">Pricing from recent sales on your street, full marketing, and the Home Sold Guarantee if you want certainty.</p><a class="r" href="/Sellers/HomeWorth">What\'s my home worth?<i>&#8594;</i></a><a class="r" href="/home-sold-guarantee">Home Sold Guarantee*<i>&#8594;</i></a><a class="r" href="/sell-with-certainty">How Pardeep sells your home<i>&#8594;</i></a></div>'+
+   '<div class="cl-h26-card lt"><p class="t">Buying</p><h3>See the right homes before others do</h3><p class="d">Search every MLS&#174; listing, join a private list for your budget, or get a free buyer guide.</p><a class="r" href="/listings">Search homes for sale<i>&#8594;</i></a><a class="r" href="/exclusive-lists">Exclusive lists: under $1M, $1.2M, $1.3M and off-market<i>&#8594;</i></a><a class="r" href="/buyer-guides">Free buyer guides<i>&#8594;</i></a></div>'+
+   '</div></section>');
+  var why=el('<section class="cl-h26"><div class="cl-h26-why"><div><p class="k">Why sellers pick Pardeep</p><h2>Faster sales, stronger prices, and a guarantee</h2><p class="d">Your home is prepared, photographed and marketed to more than 2,000 local buyers already in Pardeep\'s database. If it does not sell in the agreed time, Pardeep buys it at the price you both agreed to in writing.*</p><a class="cl-h26-btn" href="/home-sold-guarantee">How the guarantee works</a><p class="fine">*Conditions apply. Seller and Pardeep agree on price and terms in writing before listing. Figures supplied by Pardeep Jassi.</p></div>'+
+   '<div class="cl-h26-stats"><div><b>28 days</b><span>Average time to sell, vs 36.3 days for the Mississauga average</span></div><div><b>2% higher</b><span>Average sale price than comparable local agents</span></div><div><b>1 in 5</b><span>Sales went to a buyer Pardeep brought in himself</span></div><div class="dk"><b>30+ homes</b><span>Bought or sold in the Mississauga area in the past 8 months</span></div></div></div></section>');
+  var guides=el('<section class="cl-h26"><p class="k">Market and advice</p><h2>Plain answers to common questions</h2><div class="cl-h26-guides">'+
+   '<a href="/market-watch"><small>Updated monthly</small><strong>Mississauga Market Watch</strong><span>Prices, sales and days on market from TRREB data.</span></a>'+
+   '<a href="/how-long-does-it-take-to-sell-a-house-in-mississauga"><small>Selling</small><strong>How long does it take to sell a house in Mississauga?</strong><span>What changes the timeline, and how to shorten it.</span></a>'+
+   '<a href="/what-is-the-cost-of-selling-a-house-in-mississauga"><small>Selling</small><strong>What does it cost to sell a house in Mississauga?</strong><span>Commission, legal fees and the costs people forget.</span></a>'+
+   '</div></section>');
+  // order: hero, value bar, proof, paths, listings + just sold, why, areas, reviews, about, guides, contact
+  bc.insertBefore(proof,hw.nextSibling);
+  bc.insertBefore(paths,proof.nextSibling);
+  if(listings)bc.insertBefore(listings,paths.nextSibling);
+  bc.insertBefore(why,(listings||paths).nextSibling);
+  if(hood)bc.insertBefore(hood,why.nextSibling);
+  if(reviews)bc.insertBefore(reviews,(hood||why).nextSibling);
+  if(about)bc.insertBefore(about,(reviews||hood||why).nextSibling);
+  if(contact)bc.insertBefore(guides,contact);else bc.appendChild(guides);
+  [services,buyers,videos].forEach(function(n){if(n)n.classList.add('cl-h26-hide')});
+  var cities=document.getElementById('widget-4077c699-7442-4ca1-9163-aac295658acb');if(cities)cities.classList.add('cl-h26-hide');
+  // area photos
+  var P={'east-credit-heartland':1,'meadowvale-village':1,'meadowvale':1,'streetsville':1,'churchill-meadows':1,'central-erin-mills':1,'lisgar':1,'creditview':1,'hurontario':1};
+  [].forEach.call(hn.querySelectorAll('a.cl-hn-c'),function(a){var s=(a.getAttribute('href')||'').replace(/^.*\//,'').toLowerCase();if(!P[s]||a.classList.contains('cl-ph'))return;var body=document.createElement('span');body.className='cl-hn-body';while(a.firstChild)body.appendChild(a.firstChild);var im=document.createElement('img');im.className='cl-hn-img';im.loading='lazy';im.alt=(a.querySelector('.cl-hn-n')||a).textContent.trim();im.src=CDN+s+'-1080.jpg';a.appendChild(im);a.appendChild(body);a.classList.add('cl-ph')});
+  if(!hn.querySelector('.cl-hn-credit'))hn.appendChild(el('<p class="cl-hn-credit">Area photos via Wikimedia Commons (CC BY, CC BY-SA and CC0). Credits on each guide.</p>'));
+  return true;
+ }
+ function go(){try{hero()}catch(e){}var n=0;(function t(){var ok=false;try{ok=build()}catch(e){ok=true}if(!ok&&n++<40)setTimeout(t,250)})()}
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+})();</script>
+<!-- /cl-home-2026 -->

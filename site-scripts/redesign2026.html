@@ -32,6 +32,8 @@ html body .get-in-touch-widget button[type=submit],html body .get-in-touch-widge
 html body .new-basic-search-results-widget img{border-radius:22px}
 /* any leftover pill buttons */
 html body .body-content a.btn,html body .body-content button.btn{border-radius:999px !important}
+html body .cl-k-formslot{margin:22px 0 28px}
+html body .cl-k-formslot .sidebar-contact-form-widget{width:100% !important;float:none !important;padding:0 !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -44,6 +46,7 @@ html body .body-content a.btn,html body .body-content button.btn{border-radius:9
  function sentence(t){t=t.toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1)}
  function title(t){return t.toLowerCase().replace(/(^|[\s·\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bInc\b/g,'Inc').replace(/'S\b/g,"'s")}
  function run(){
+  try{moveForm()}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container');
   [].forEach.call(roots,function(root){
    if(root.closest('[data-cl-header],.bw'))return;
@@ -69,6 +72,15 @@ html body .body-content a.btn,html body .body-content button.btn{border-radius:9
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
+ }
+ // guide pages on phones: bring the report form up under the title and photo
+ function moveForm(){
+  if(window.innerWidth>=992)return;
+  var f=document.querySelector('.sidebar-contact-form-widget');if(!f||f.dataset.clkMoved)return;
+  var tw=[].filter.call(document.querySelectorAll('.body-content .text-widget'),function(w){return w.querySelector('h1')&&!w.closest('[data-cl-header]')})[0];if(!tw)return;
+  var img=tw.querySelector('img');var anchor=img?(img.closest('p,div')||img):tw.querySelector('h1');
+  var holder=anchor;while(holder.parentElement&&holder.parentElement!==tw.querySelector('.content-container')&&holder.parentElement!==tw)holder=holder.parentElement;
+  var box=document.createElement('div');box.className='cl-k-formslot';holder.parentNode.insertBefore(box,holder.nextSibling);box.appendChild(f);f.dataset.clkMoved=1;
  }
  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
  window.addEventListener('load',function(){setTimeout(run,600)});

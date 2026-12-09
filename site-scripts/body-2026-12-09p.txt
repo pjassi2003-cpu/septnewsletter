@@ -3735,9 +3735,10 @@ html body .cl-k-title .cl-k-dark.cl-k-dark a.cl-glow.cl-k-ghost,html body .cl-k-
    [/To help you navigate this process,/g,'To help with this,'],[/\bnavigating\b/g,'working through'],[/\bnavigate\b/g,'work through'],[/\bNavigating\b/g,'Working through'],[/\bNavigate\b/g,'Work through'],
    [/\b[Ii]n today[’']s market\b/g,function(m){return m.charAt(0)==='I'?'In this market':'in this market'}],[/\b[Ii]n today[’']s\b/g,function(m){return m.charAt(0)==='I'?'In the current':'in the current'}],
    [/\bhassle-free\b/g,'simple'],[/\bHassle-free\b/g,'Simple'],[/\bjourney\b/g,'process'],[/\bvibrant\b/g,'lively'],[/\bseamless(ly)?\b/g,function(m,a){return a?'smoothly':'smooth'}],
-   [/\s+[—–]\s+/g,', '],[/(\w)—(\w)/g,'$1, $2'],[/,\s*,/g,',']];
+   [/\s+[—–]\s+/g,', '],[/(\w)—(\w)/g,'$1, $2'],[/\s*—\s*/g,', '],[/,\s*,/g,','],[/ {2,}/g,' ']];
   var w=document.createTreeWalker(bc,NodeFilter.SHOW_TEXT,null);var n,list=[];while(n=w.nextNode())list.push(n);
-  list.forEach(function(t){var p=t.parentElement;if(!p||p.closest('script,style,textarea,[class*="review"],blockquote,.cl-js,.listing,[data-cl-header]'))return;var v=t.nodeValue,o=v;if(!/[—–]|dream home|peace of mind|navigat|today[’']s|hassle-free|journey|vibrant|seamless|Dream home|Peace of mind|Navigat|Hassle-free/.test(v))return;R.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/,\s*([.;:!?])/g,'$1');if(v!==o)t.nodeValue=v});
+  list.forEach(function(t){var p=t.parentElement;if(!p||p.closest('script,style,textarea,[class*="review"],blockquote,.cl-js,.listing,[data-cl-header]'))return;var v=t.nodeValue,o=v;if(!/[—–]|dream home|peace of mind|navigat|today[’']s|hassle-free|journey|vibrant|seamless|Dream home|Peace of mind|Navigat|Hassle-free/.test(v))return;R.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/,\s*([.;:!?])/g,'$1').replace(/\s+,/g,',');if(v!==o)t.nodeValue=v});
+  [].forEach.call(bc.querySelectorAll('p,span,div,small'),function(e){if(e.children.length>2||e.closest('[data-cl-header]'))return;[].forEach.call(e.childNodes,function(n){if(n.nodeType!==3)return;var x=n.nodeValue.trim();if(x.length>18&&x.length<180&&x===x.toUpperCase()&&/PARDEEP|CENTURY 21|BROKERAGE/.test(x))n.nodeValue=n.nodeValue.replace(x,title(x).replace(/\bInc\.?/,'Inc.').replace(/Inc\.\./,'Inc.'))})});
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

@@ -107,6 +107,11 @@ html body .cl-k-title a.cl-glow.cl-k-ghost,html body .cl-k-title a.cl-glow.cl-k-
 html body .clear-filters-button-wrapper>div:not([class]){font-style:normal !important;font-size:14px !important;color:#6B6357 !important}
 html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:15px !important;font-weight:500 !important;line-height:1.5 !important;color:#141414 !important}
 @media(max-width:767px){html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:14px !important;font-weight:500 !important;line-height:1.45 !important;display:block;margin:4px 0 8px}}
+/* dark pieces inside light title blocks; quieter gold text on light */
+html body .cl-k-title .cl-k-keepdark,html body .cl-k-title .cl-k-keepdark *{color:#FBF8F3 !important}
+html body .cl-k-title .cl-k-keepdark [style*="C9A45C"],html body .cl-k-title .cl-k-keepdark [style*="c9a45c"],html body .cl-k-title .cl-k-keepdark [style*="C9A35B"]{color:#C9A35B !important}
+html body .cl-k-title .cl-k-gold{color:#8A6420 !important}
+html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -159,7 +164,12 @@ html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:15px !imp
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget,.custom-contact-widget,.get-in-touch-widget,.row.custom-form-widget'),function(w){
    var cs=getComputedStyle(w);if(parseFloat(cs.borderTopWidth)>=2){w.style.setProperty('border-top','1px solid #ECE4D6','important');w.style.setProperty('border-radius','28px','important');w.style.setProperty('box-shadow','none','important')}
    [].forEach.call(w.querySelectorAll('label'),function(l){l.style.setProperty('color','#141414','important');l.style.setProperty('text-transform','none','important');l.style.setProperty('letter-spacing','0','important')});
+   if(isDark(cs.backgroundColor)){w.style.setProperty('background','#fff','important');w.style.setProperty('background-image','none','important');w.style.setProperty('color','#141414','important');w.style.setProperty('border','1px solid #ECE4D6','important');w.style.setProperty('border-radius','28px','important');
+    [].forEach.call(w.querySelectorAll('h1,h2,h3,h4,h5,p,span,div,.title'),function(t){if(t.closest('button,a'))return;var c=rgb(getComputedStyle(t).color);if(c&&c[0]>200&&c[1]>200&&c[2]>200)t.style.setProperty('color','#141414','important')});
+    [].forEach.call(w.querySelectorAll('button,input[type=submit]'),function(b){b.style.setProperty('background','#C9A35B','important');b.style.setProperty('color','#141414','important');b.style.setProperty('border','0','important');b.style.setProperty('border-radius','999px','important');b.style.setProperty('min-height','52px','important');b.style.setProperty('font-weight','700','important')})}
   });
+  // dark chips or cards sitting inside a light title block keep light text
+  [].forEach.call(document.querySelectorAll('.cl-k-title *'),function(e){if(e.classList.contains('cl-k-keepdark'))return;var b=getComputedStyle(e).backgroundColor;if(isDark(b))e.classList.add('cl-k-keepdark')});
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
@@ -182,8 +192,10 @@ html body .clear-filters-button-wrapper .homesForSaleMessage{font-size:15px !imp
  function eyebrows(){
   [].forEach.call(document.querySelectorAll('.body-content span,.body-content p,.body-content div,.body-content small'),function(e){
    if(e.children.length||e.closest('[data-cl-header],.bw'))return;var t=e.textContent.trim();if(t.length<2||t.length>45)return;
-   var cs=getComputedStyle(e);if(parseFloat(cs.letterSpacing)>1&&parseFloat(cs.fontSize)<=14){e.style.setProperty('letter-spacing','0','important');e.style.setProperty('font-size','14px','important');e.style.setProperty('text-transform','none','important');if(caps(t))e.textContent=sentence(t)}
+   var cs=getComputedStyle(e);if(/Oswald/i.test(cs.fontFamily)){e.style.setProperty('font-family','inherit','important');e.style.setProperty('letter-spacing','0','important');if(caps(t))e.textContent=title(t)}
+   if(parseFloat(cs.letterSpacing)>=1&&parseFloat(cs.fontSize)<=14){e.style.setProperty('letter-spacing','0','important');e.style.setProperty('font-size','14px','important');e.style.setProperty('text-transform','none','important');if(caps(t))e.textContent=sentence(t)}
   });
+  [].forEach.call(document.querySelectorAll('.body-content a,.body-content button,.body-content span,.body-content strong'),function(e){if(e.closest('[data-cl-header],.bw,header'))return;var cs=getComputedStyle(e);var t=e.children.length?'':e.textContent.trim();if(cs.textTransform==='uppercase'&&e.textContent.trim().length<40){e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important');if(t&&caps(t))e.textContent=sentence(t)}else if(t&&t.length<40&&(t.match(/[A-Z]/g)||[]).length>=6&&caps(t)){e.textContent=sentence(t)}});
   [].forEach.call(document.querySelectorAll('.cla .cla-pill'),function(p){var t=p.textContent;if(caps(t))p.textContent=title(t)});
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)

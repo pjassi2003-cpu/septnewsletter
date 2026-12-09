@@ -123,7 +123,7 @@ html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#f
    });
   });
   // form cards: drop the gold top edge and gold labels (site rules use ids, so set inline)
-  [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget,.custom-contact-widget,.get-in-touch-widget'),function(w){
+  [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget,.custom-contact-widget,.get-in-touch-widget,.row.custom-form-widget'),function(w){
    var cs=getComputedStyle(w);if(parseFloat(cs.borderTopWidth)>=2){w.style.setProperty('border-top','1px solid #ECE4D6','important');w.style.setProperty('border-radius','28px','important');w.style.setProperty('box-shadow','none','important')}
    [].forEach.call(w.querySelectorAll('label'),function(l){l.style.setProperty('color','#141414','important');l.style.setProperty('text-transform','none','important');l.style.setProperty('letter-spacing','0','important')});
   });

@@ -163,6 +163,7 @@ html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
   try{nbHero()}catch(e){}
   try{eyebrows()}catch(e){}
   try{buyersPage()}catch(e){}
+  try{banners()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content label'),function(l){if(/^\s*Working With Realtor\s*\?\s*$/i.test(l.textContent))l.textContent='Working with a Realtor?'})}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
@@ -263,6 +264,11 @@ html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
   var faq=mk('<section class="cl-bo" style="padding-bottom:56px"><p class="k">Common question</p><div class="cl-bo-faq"><strong>Do I pay anything to work with Pardeep as a buyer?</strong><p>Often the buyer agent&#8217;s commission is covered through the sale, but it depends on the property and on the buyer agreement you sign. Pardeep will explain exactly how it works, in writing, before you start.</p><a href="/faq">More buyer questions &#8594;</a></div></section>');
   var after=search||wish||top;if(search&&wish&&wish.compareDocumentPosition(search)&4)after=search;else if(search&&wish)after=wish;
   bc.insertBefore(steps,after.nextSibling);bc.insertBefore(tools,steps.nextSibling);bc.insertBefore(faq,tools.nextSibling);
+ }
+ // guide and hotlist pages: replace the old AI-made banner images with brand banners
+ function banners(){
+  var M={'1dfde100':['fixer-upper','Fixer-upper homes hotlist'],'ff7f0be4':['affordable','Affordable homes hotlist'],'7d0c56e4':['first-time','First-time buyer homes hotlist'],'a674e0cc':['stop-rent','Stop paying rent and own your home, free report'],'4d05a2f4':['buyer-traps','9 buyer traps and how to avoid them, free report'],'2c0162f2':['financing','Best financing: a 3-point plan, free report'],'f8974c82':['distress','Distress sales and power of sale homes hotlist'],'a1644947':['pools','Homes with swimming pools hotlist']};
+  [].forEach.call(document.querySelectorAll('.body-content img'),function(i){var src=i.getAttribute('src')||'';if(!/chatgpt-image/i.test(src)||i.dataset.clBn)return;for(var k in M){if(src.indexOf(k)>-1){i.dataset.clBn=1;i.removeAttribute('srcset');i.src='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@2f3250e/hotlists/'+M[k][0]+'.jpg';i.alt=M[k][1]+' | Pardeep Jassi';i.style.setProperty('border-radius','22px','important');i.style.setProperty('height','auto','important');break}}});
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

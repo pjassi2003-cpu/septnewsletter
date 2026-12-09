@@ -3719,8 +3719,8 @@ html body .body-content .cl-lite.cl-lite .cl-lite-card{background:#fff !importan
 html body .body-content .cl-lite.cl-lite .cl-lite-card :is(h2,h3,h4,strong,b){color:#141414 !important}
 html body .body-content .cl-lite.cl-lite div:not(.cl-lite-card):not(.cl-lite){background-color:transparent !important;border-color:#ECE4D6 !important}
 html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
-html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 0 !important;max-width:none !important;width:auto !important;margin:0 !important}
-html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !important;justify-content:stretch !important}
+html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 240px !important;max-width:none !important;width:auto !important;margin:0 !important}
+html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !important}
 @media(max-width:760px){html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 100% !important}}
 </style>
 <script>(function(){
@@ -4055,7 +4055,7 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   if(!cands.length)return;
   cands.forEach(function(d){d.classList.add('cl-lite');d.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
    [].forEach.call(d.querySelectorAll('*'),function(k){var was=k.classList.contains('cl-k-dark')||k.classList.contains('cl-k-tile')||k.classList.contains('cl-k-keepdark');k.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
-    if(k.tagName==='DIV'&&(dk(k)||(was&&k.getBoundingClientRect().height>60&&parseFloat(getComputedStyle(k).borderTopWidth)>0)))k.classList.add('cl-lite-card')});
+    if((k.tagName==='DIV'||(k.tagName==='A'&&!k.classList.contains('cl-glow')&&k.getBoundingClientRect().height>80))&&(dk(k)||(was&&k.getBoundingClientRect().height>60&&parseFloat(getComputedStyle(k).borderTopWidth)>0)))k.classList.add('cl-lite-card')});
    var h=d.querySelector('h2,h3');if(h&&getComputedStyle(h).textAlign==='center')[].forEach.call(d.querySelectorAll('p'),function(p){if(p.closest('.cl-lite-card')||p.textContent.trim().length>320)return;p.style.setProperty('text-align','center','important');p.style.setProperty('margin-left','auto','important');p.style.setProperty('margin-right','auto','important');p.style.setProperty('max-width','720px','important')});
   });
  }

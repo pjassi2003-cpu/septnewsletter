@@ -342,6 +342,8 @@ html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !i
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
+  try{readable()}catch(e){}
+  try{alignPairs()}catch(e){}
  }
  // guide pages on phones: bring the report form up under the title and photo
  function moveForm(){
@@ -536,6 +538,33 @@ html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !i
   var head=h.parentElement;head.classList.add('cl-g-head');var row=head.nextElementSibling;if(row&&getComputedStyle(row).display==='flex'&&row.children.length===6){row.classList.add('cl-g-grid');
    var seen={};[].forEach.call(row.children,function(c){var t=c.querySelector('h3,h4,strong,b');if(!t)return;var k=t.textContent.trim();if(seen[k]&&k==='Certainty')t.textContent='No more what-ifs';seen[k]=1})}
  }
+ // small text that is too faint for its background: darken gold to deep gold and greys to stone (skips text over photos)
+ function readable(){
+  var L=function(c){return c.map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)})};
+  var lum=function(c){var v=L(c);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+  var bc=document.querySelector('.body-content');if(!bc)return;
+  var tw=document.createTreeWalker(bc,4,null),n,done=[];
+  while(n=tw.nextNode()){var t=n.nodeValue.trim();if(t.length<2)continue;var el=n.parentElement;if(!el||done.indexOf(el)>-1)continue;done.push(el);
+   if(el.closest('[data-cl-header],script,style,a.cl-glow,button,.cl-redpill,.cl-k-label,.property-card,.listing-item,iframe,select,input'))continue;
+   var cs=getComputedStyle(el);if(parseFloat(cs.fontSize)>=24)continue;var fg=rgb(cs.color);if(!fg)continue;
+   var bg=null,e=el,photo=false;while(e&&e!==document.documentElement){var c2=getComputedStyle(e);if(/url\(/.test(c2.backgroundImage)){photo=true;break}var b=(c2.backgroundColor||'').match(/[\d.]+/g);if(b&&(b.length<4||+b[3]>.6)){bg=[+b[0],+b[1],+b[2]];break}if(e.querySelector&&e!==el&&[].some.call(e.children,function(k){return k.tagName==='IMG'||k.tagName==='PICTURE'}))break;e=e.parentElement}
+   if(photo)continue;if(!bg)bg=[251,248,243];
+   var lb=lum(bg);if(lb<.5)continue; // only fix text on light backgrounds
+   var ratio=(lb+.05)/(lum(fg)+.05);var need=(parseFloat(cs.fontSize)>=18.5&&+cs.fontWeight>=600)?3.2:4.4;if(ratio>=need)continue;
+   if(fg[0]>200&&fg[1]>200&&fg[2]>200)continue; // white text: probably over an image we could not detect
+   var gold=fg[0]-fg[2]>50&&fg[0]>120;el.style.setProperty('color',gold?'#8A6420':'#5E574D','important');
+  }
+ }
+ // a centred heading followed by a left-aligned short intro (or the reverse): match the intro to the heading
+ function alignPairs(){ [].forEach.call(document.querySelectorAll('.body-content h1,.body-content h2,.body-content h3'),function(h){
+   if(h.closest('[data-cl-header],.property-card'))return;var r=h.getBoundingClientRect();if(r.height<5)return;
+   var nx=h.nextElementSibling;while(nx&&!nx.textContent.trim())nx=nx.nextElementSibling;if(!nx||!/^(P|DIV)$/.test(nx.tagName)||nx.querySelector('img,input,form,iframe,ul,ol,table'))return;
+   var t=nx.textContent.trim();if(t.length>420)return;
+   var n=function(a){return a==='start'||a==='left'||a==='justify'?'left':a};var a1=n(getComputedStyle(h).textAlign),a2=n(getComputedStyle(nx).textAlign);if(a1===a2)return;
+   if(a1==='center'){nx.style.setProperty('text-align','center','important');nx.style.setProperty('margin-left','auto','important');nx.style.setProperty('margin-right','auto','important');if(nx.getBoundingClientRect().width>760)nx.style.setProperty('max-width','720px','important');
+    var pv=h.previousElementSibling;if(pv&&pv.textContent.trim().length<40)pv.style.setProperty('text-align','center','important')}
+   else if(a1==='left'&&a2==='center')nx.style.setProperty('text-align','left','important');
+  }); }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){
   var NB={'streetsville':['Queen Street in the Streetsville village core','Mikerussell','CC BY-SA 3.0','by-sa/3.0'],'meadowvale-village':['Meadowvale Village heritage district sign','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'meadowvale':['Lake Wabukayne in Meadowvale','Mustang Joe','CC0','zero'],'churchill-meadows':['Churchill Meadows Community Centre and Mattamy Sports Park','Canmenwalker','CC BY 4.0','by/4.0'],'central-erin-mills':['Erin Mills Town Centre from above','Canmenwalker','CC BY 4.0','by/4.0'],'lisgar':['Lisgar GO station','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'creditview':['Autumn in Riverwood along the Credit River','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'hurontario':['Hurontario Street with the LRT line being built','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'east-credit-heartland':['Heartland Town Centre','Canmenwalker','CC BY 4.0','by/4.0']};

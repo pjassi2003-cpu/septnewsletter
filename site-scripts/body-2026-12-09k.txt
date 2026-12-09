@@ -3619,7 +3619,7 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
     [].forEach.call(w.querySelectorAll('button,input[type=submit]'),function(b){b.style.setProperty('background','#C9A35B','important');b.style.setProperty('color','#141414','important');b.style.setProperty('border','0','important');b.style.setProperty('border-radius','999px','important');b.style.setProperty('min-height','52px','important');b.style.setProperty('font-weight','700','important')})}
   });
   // dark chips or cards sitting inside a light title block keep light text
-  [].forEach.call(document.querySelectorAll('.cl-k-title *'),function(e){if(e.classList.contains('cl-k-keepdark'))return;var b=getComputedStyle(e).backgroundColor;if(isDark(b))e.classList.add('cl-k-keepdark')});
+  [].forEach.call(document.querySelectorAll('.cl-k-title a,.cl-k-title li,.cl-k-title div'),function(e){if(e.classList.contains('cl-k-keepdark')||e.classList.contains('cl-k-title')||e.textContent.trim().length>120)return;var b=getComputedStyle(e).backgroundColor,m=b.match(/[\d.]+/g)||[];if(isDark(b)&&(m[3]===undefined||+m[3]>.85))e.classList.add('cl-k-keepdark')});
   // sidebar report forms: clearer button text
   var guide=/free (guide|report)/i.test((document.querySelector('.body-content')||document.body).innerText.slice(0,600));
   [].forEach.call(document.querySelectorAll('.sidebar-contact-form-widget button,.sidebar-contact-form-widget input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){var n=guide?'Send me the report':'Send';if(b.tagName==='INPUT')b.value=n;else b.textContent=n}});
@@ -3641,9 +3641,9 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
  // small spaced-out eyebrow labels: no wide tracking, no caps; pills in sentence/title case
  function eyebrows(){
   [].forEach.call(document.querySelectorAll('.body-content span,.body-content p,.body-content div,.body-content small'),function(e){
-   if(e.children.length||e.closest('[data-cl-header],.bw'))return;var t=e.textContent.trim();if(t.length<2||t.length>45)return;
-   var cs=getComputedStyle(e);if(/Oswald/i.test(cs.fontFamily)){e.style.setProperty('font-family','inherit','important');e.style.setProperty('letter-spacing','0','important');if(caps(t))e.textContent=title(t)}
-   if(parseFloat(cs.letterSpacing)>=1&&parseFloat(cs.fontSize)<=14){e.style.setProperty('letter-spacing','0','important');e.style.setProperty('font-size','14px','important');e.style.setProperty('text-transform','none','important');if(caps(t))e.textContent=sentence(t)}
+   if([].some.call(e.children,function(c){return c.tagName!=='BR'})||e.closest('[data-cl-header],.bw'))return;var t=e.textContent.trim();if(t.length<2||t.length>45)return;
+   var cs=getComputedStyle(e);if(/Oswald/i.test(cs.fontFamily)){e.style.setProperty('font-family','inherit','important');e.style.setProperty('letter-spacing','0','important');if(caps(t))[].forEach.call(e.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim())n.textContent=title(n.textContent)})}
+   if(parseFloat(cs.letterSpacing)>=1&&parseFloat(cs.fontSize)<=14){e.style.setProperty('letter-spacing','0','important');e.style.setProperty('font-size','14px','important');e.style.setProperty('text-transform','none','important');if(caps(t))[].forEach.call(e.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim())n.textContent=sentence(n.textContent.trim())})}
   });
   [].forEach.call(document.querySelectorAll('.body-content a,.body-content button,.body-content span,.body-content strong'),function(e){if(e.closest('[data-cl-header],.bw,header'))return;var cs=getComputedStyle(e);var t=e.children.length?'':e.textContent.trim();if(cs.textTransform==='uppercase'&&e.textContent.trim().length<40){e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important');if(t&&caps(t))e.textContent=sentence(t)}else if(t&&t.length<40&&(t.match(/[A-Z]/g)||[]).length>=6&&caps(t)){e.textContent=sentence(t)}});
   [].forEach.call(document.querySelectorAll('.cla .cla-pill'),function(p){var t=p.textContent;if(caps(t))p.textContent=title(t)});

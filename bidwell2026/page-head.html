@@ -12,7 +12,9 @@
 .bw-hero{display:grid;gap:22px;padding:18px 0 8px}
 .bw-media{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:100%;box-shadow:0 18px 40px rgba(20,20,20,.18)}
 .bw-media img,.bw-media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
-.bw-media .h{display:none}
+.bw-media img.h{display:none !important}
+.bw-media img.v{display:block !important}
+.bw-media img{margin:0 !important;max-width:none !important}
 .bw-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:2}
 .bw-play:before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--ink)}
 .bw-tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;line-height:1.3;padding:8px 14px;border-radius:999px;letter-spacing:.01em}
@@ -37,14 +39,14 @@
 .bw-day .d{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .bw-day .t{color:var(--stone);font-size:16px;margin:2px 0 14px}
 .bw-cal{display:flex;flex-wrap:wrap;gap:8px}
-.bw-cal a,.bw-cal button{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #DDD3C2;color:var(--ink);text-decoration:none;cursor:pointer}
+.bw-cal a,.bw-cal button{font:inherit !important;font-size:14px !important;font-weight:600 !important;line-height:1.2 !important;padding:9px 15px !important;border-radius:999px !important;background:#fff !important;border:1px solid #DDD3C2 !important;color:var(--ink) !important;text-decoration:none !important;cursor:pointer;text-transform:none !important}
 .bw-addr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 22px}
 .bw-addr b{font-size:17px}
 .bw-addr span{display:block;color:#cfc6b6;font-size:14px}
 .bw-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .bw-gal button{padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--cream);aspect-ratio:3/2;display:block}
 .bw-gal button:first-child,.bw-gal button:last-child{grid-column:1/-1}
-.bw-gal img{width:100%;height:100%;object-fit:cover;display:block}
+.bw-gal img{width:100% !important;height:100% !important;object-fit:cover;display:block !important;margin:0 !important;max-width:none !important}
 .bw-feat{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .bw-feat li{background:var(--paper);border:1px solid #ECE4D6;border-radius:20px;padding:15px 18px 15px 46px;font-size:16px;line-height:1.45;position:relative}
 .bw-feat li:before{content:"";position:absolute;left:18px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
@@ -58,7 +60,7 @@
  .bw{padding:0 28px}
  .bw-hero{grid-template-columns:1.25fr 1fr;align-items:center;gap:40px;padding-top:28px}
  .bw-media{aspect-ratio:16/9;max-height:none}
- .bw-media .v{display:none}.bw-media .h{display:block}
+ .bw-media img.v{display:none !important}.bw-media img.h{display:block !important}
  .bw-days{grid-template-columns:1fr 1fr}
  .bw-gal{grid-template-columns:repeat(4,1fr)}
  .bw-gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
@@ -96,7 +98,7 @@ document.addEventListener('DOMContentLoaded',function(){
   f=document.createElement('iframe');f.title='48-6050 Bidwell Trail video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+(withSound?0:1)+'&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id;
   media.appendChild(f);var b=$('.bw-play',media);if(b)b.style.display='none';started=true}
- if(media){$('.bw-play',media).onclick=function(){play(true)};
+ if(media){var pb=$('.bw-play',media);if(!pb){pb=document.createElement('button');pb.type='button';pb.className='bw-play';pb.setAttribute('aria-label','Play the video');media.appendChild(pb)}pb.onclick=function(){play(true)};
   window.addEventListener('load',function(){setTimeout(function(){if(!started)play(false)},1200)});}
  /* add to calendar (.ics) */
  document.querySelectorAll('[data-ics]').forEach(function(b){b.onclick=function(){var d=b.getAttribute('data-ics');
@@ -110,12 +112,12 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('[data-bw-scroll]').forEach(function(a){a.addEventListener('click',function(e){go(e,false)})});
  var pv=$('#bw-private');if(pv)pv.addEventListener('click',function(e){go(e,true)});
  /* submit button label */
- (function(){var w=document.querySelector('.custom-form-widget');if(!w)return;[].forEach.call(w.querySelectorAll('button,input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){if(b.tagName==='INPUT')b.value='Save my spot';else b.textContent='Save my spot'}})})();
+ function label(){var w=document.querySelector('.custom-form-widget');if(!w)return;[].forEach.call(w.querySelectorAll('button,input[type=submit]'),function(b){var t=(b.value||b.textContent||'').trim();if(/^submit$/i.test(t)){if(b.tagName==='INPUT')b.value='Save my spot';else b.textContent='Save my spot'}})}
  /* after Sun Dec 13, 5 PM Toronto: switch to private showings */
  function after(){if(new Date()<OVER)return;var t=$('#bw-tag');if(t)t.textContent='Open house finished: book a private showing';
   var q=dayQ();if(!q)return;var l=q.querySelector('label');if(l)l.firstChild.nodeValue='When would you like a private showing?';
   var s=q.querySelector('select');if(s){for(var i=s.options.length-1;i>=0;i--){if(/Saturday|Sunday/.test(s.options[i].text))s.remove(i)}if(window.jQuery&&jQuery.fn.selectpicker)jQuery(s).selectpicker('refresh')}}
- after();
- window.addEventListener('load',after);
+ var tries=0;(function fx(){var w=form();if(w&&w.querySelector('select')){label();after()}else if(tries++<40)setTimeout(fx,250)})();
+ window.addEventListener('load',function(){label();after()});
 });
 </script>

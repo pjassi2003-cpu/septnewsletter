@@ -91,6 +91,17 @@ html:not(.cl-home) body .body-content .form-bg1 .form-group{padding-left:0 !impo
 html:not(.cl-home) body .body-content .text-widget div[style*="max-width:260px"],html:not(.cl-home) body .body-content .text-widget div[style*="max-width: 260px"]{max-width:100% !important;width:100% !important;flex:1 1 100% !important}
 }
 html body figure.cl-nb-hero.pos-low img{object-position:center 78%}
+/* tiles inside dark sections stay dark; About hero name and pills */
+html body .cl-k-dark .cl-k-tile{background:rgba(255,255,255,.06) !important;border:1px solid rgba(201,164,92,.35) !important;box-shadow:none !important}
+html body .cla h1.cla-h1,html body .cla h1.cla-h1 .am-w{color:#FBF8F3 !important}
+html body .cla .cla-pill{text-transform:none !important;letter-spacing:0 !important;font-size:13px !important;font-weight:600 !important}
+html body .cla .cla-pill.red{background:transparent !important;color:#C9A35B !important;border:0 !important;padding:0 !important;font-size:15px !important;font-weight:700 !important}
+html body .cla .cla-pill.gold{background:rgba(201,164,92,.16) !important;color:#E9CF94 !important;border:1px solid rgba(201,164,92,.55) !important}
+/* full-width custom-html pages get the same centred column; title-block text aligns and stays readable */
+html:not(.cl-home) body .body-content .custom-html-container .custom-html-widget>.content-container{max-width:1200px !important;margin-left:auto !important;margin-right:auto !important;padding-left:24px !important;padding-right:24px !important;float:none !important}
+html body .cl-k-title p{margin-left:0 !important;margin-right:auto !important}
+html body .cl-k-title strong,html body .cl-k-title b,html body .cl-k-title em,html body .cl-k-title [style*="color:#fff"],html body .cl-k-title [style*="color: #fff"],html body .cl-k-title [style*="255, 255, 255"]{color:#141414 !important}
+html body .cl-k-title a.cl-glow.cl-k-ghost,html body .cl-k-title a.cl-glow.cl-k-ghost *{background:#fff !important;color:#141414 !important;border-color:#fff !important;box-shadow:0 1px 2px rgba(20,20,20,.06) !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -100,12 +111,14 @@ html body figure.cl-nb-hero.pos-low img{object-position:center 78%}
  function isGold(c){var v=rgb(c);return v&&v[0]>150&&v[1]>110&&v[1]<190&&v[2]<130&&v[0]-v[2]>70}
  function isDark(c){var v=rgb(c);return v&&v[0]<45&&v[1]<45&&v[2]<45}
  function caps(t){return t.length>2&&t===t.toUpperCase()&&/[A-Z]/.test(t)}
- function sentence(t){t=t.toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1)}
+ function sentence(t){t=t.toLowerCase();t=t.charAt(0).toUpperCase()+t.slice(1);return t.replace(/\b(pardeep|jassi|mississauga|brampton|milton|oakville|burlington|georgetown|toronto|caledon|vaughan|etobicoke|century|google|realtor|heartland|streetsville|meadowvale|erin mills|lisgar|creditview|hurontario|churchill meadows|ontario)\b/g,function(m){return m.replace(/(^|\s)([a-z])/g,function(x,a,b){return a+b.toUpperCase()})}).replace(/\b(go|mls|gta|vip|faq|lrt)\b/g,function(m){return m.toUpperCase()})}
  function title(t){return t.toLowerCase().replace(/(^|[\s·\-\/(])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\bInc\b/g,'Inc').replace(/'S\b/g,"'s")}
  function run(){
   try{moveForm()}catch(e){}
   try{blog()}catch(e){}
   try{nbHero()}catch(e){}
+  try{eyebrows()}catch(e){}
+  try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content label'),function(l){if(/^\s*Working With Realtor\s*\?\s*$/i.test(l.textContent))l.textContent='Working with a Realtor?'})}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
   [].forEach.call(roots,function(root){
@@ -159,6 +172,14 @@ html body figure.cl-nb-hero.pos-low img{object-position:center 78%}
  function blog(){
   [].forEach.call(document.querySelectorAll('.new-basic-blog-overview-widget a.gotoBlogLink'),function(a){if(/continue reading/i.test(a.textContent))a.textContent='Read the article ›'});
 
+ }
+ // small spaced-out eyebrow labels: no wide tracking, no caps; pills in sentence/title case
+ function eyebrows(){
+  [].forEach.call(document.querySelectorAll('.body-content span,.body-content p,.body-content div,.body-content small'),function(e){
+   if(e.children.length||e.closest('[data-cl-header],.bw'))return;var t=e.textContent.trim();if(t.length<2||t.length>45)return;
+   var cs=getComputedStyle(e);if(parseFloat(cs.letterSpacing)>1&&parseFloat(cs.fontSize)<=14){e.style.setProperty('letter-spacing','0','important');e.style.setProperty('font-size','14px','important');e.style.setProperty('text-transform','none','important');if(caps(t))e.textContent=sentence(t)}
+  });
+  [].forEach.call(document.querySelectorAll('.cla .cla-pill'),function(p){var t=p.textContent;if(caps(t))p.textContent=title(t)});
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

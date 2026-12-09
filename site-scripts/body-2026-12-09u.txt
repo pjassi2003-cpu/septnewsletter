@@ -3613,7 +3613,7 @@ html body h1.cl-bo-h1{white-space:normal !important;overflow-wrap:anywhere;max-w
 @media(max-width:600px){html body .body-content img[data-cl-bn]{display:none !important}}
 /* home value block: split dark card with a real sold home */
 html body .find-home-worth-semi-2-widget.cl-hv{background:transparent !important;background-image:none !important;padding:24px 15px 8px !important;min-height:0 !important;height:auto !important}
-html body .find-home-worth-semi-2-widget.cl-hv::before,html body .find-home-worth-semi-2-widget.cl-hv::after,html body .cl-hv .find-home-worth-container::before,html body .cl-hv .find-home-worth-container::after,html body .cl-hv .find-home-worth-inputs::before,html body .cl-hv .find-home-worth-inputs::after{content:none !important;display:none !important}
+html body .find-home-worth-semi-2-widget.cl-hv::before,html body .find-home-worth-semi-2-widget.cl-hv::after,html body .cl-hv .find-home-worth-container::before,html body .cl-hv .find-home-worth-container::after,html body .cl-hv .find-home-worth-inputs::before,html body .cl-hv .find-home-worth-inputs::after,html body .cl-hv .find-home-worth-title::before,html body .cl-hv .find-home-worth-title::after,html body .cl-hv .find-home-worth-subtitle::before,html body .cl-hv .find-home-worth-subtitle::after{content:none !important;display:none !important}
 html body .cl-hv .find-home-worth-container{max-width:1170px !important;width:100% !important;margin:0 auto !important;display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto auto auto auto;background:#141414 !important;border-radius:28px !important;overflow:hidden;padding:0 !important;text-align:left !important;position:relative !important;top:auto !important;transform:none !important}
 html body .cl-hv .find-home-worth-container > *{grid-column:1;margin-left:48px !important;margin-right:40px !important;text-align:left !important}
 html body .cl-hv .cl-hv-k{margin:48px 48px 10px !important;color:#C9A35B;font-weight:700;font-size:15px}
@@ -3804,6 +3804,7 @@ html body .cl-bo .fine{margin:14px 0 0;font-size:13px;color:#6B6357}
  function homeValue(){
   [].forEach.call(document.querySelectorAll('.body-content .find-home-worth-semi-2-widget'),function(w){if(w.classList.contains('cl-hv'))return;var c=w.querySelector('.find-home-worth-container');if(!c)return;w.classList.add('cl-hv');
    var k=document.createElement('p');k.className='cl-hv-k';k.textContent='Free home evaluation';c.insertBefore(k,c.firstChild);
+   [].forEach.call(c.querySelectorAll('.find-home-worth-title .word'),function(w,i){if(i>0)w.textContent=w.textContent.toLowerCase()});
    var sub=c.querySelector('.find-home-worth-subtitle');if(sub)sub.textContent='Enter your address to see what your home could sell for today, based on recent sales near you.';
    var n=document.createElement('p');n.className='cl-hv-note';n.textContent='Free, no obligation, about 30 seconds.';c.appendChild(n);
    var f=document.createElement('div');f.className='cl-hv-ph';f.innerHTML='<img src="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@e538a9d/Pardeep_Oct2026_email_images/6318-camgreen.jpg" alt="6318 Camgreen Circle, Mississauga, sold by Pardeep Jassi" loading="lazy"><span>Sold by Pardeep: 6318 Camgreen Circle</span>';c.appendChild(f);

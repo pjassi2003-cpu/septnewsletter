@@ -82,6 +82,15 @@ html body .body-content .blog-share-container .st-btn .st-label{color:#141414 !i
 html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#fff !important;padding:7px 14px !important;border-radius:999px !important;font-size:13px !important}
 /* neighbourhood hero photos */
 html body figure.cl-nb-hero{margin:28px 0 48px;padding:0}html body figure.cl-nb-hero img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:22px;background:#F2ECE1}html body figure.cl-nb-hero figcaption{margin-top:10px;font-size:12px;line-height:18px;color:#6B6357;text-align:left}html body figure.cl-nb-hero figcaption a{color:#6B6357;text-decoration:underline}@media(max-width:991px){html body figure.cl-nb-hero img{aspect-ratio:4/3;border-radius:18px}html body figure.cl-nb-hero{margin:20px 0 36px}}
+/* phone fit: equal full-width buttons, roomier form cards, full-width cards */
+@media(max-width:767px){
+html:not(.cl-home) body .body-content .text-widget a.cl-glow{display:flex !important;width:100% !important;max-width:none !important;justify-content:center !important;align-items:center !important;text-align:center !important;box-sizing:border-box !important;margin:0 0 12px 0 !important;min-height:52px;white-space:normal}
+html:not(.cl-home) body .body-content .form-bg1{padding:24px 18px !important}
+html:not(.cl-home) body .body-content .form-bg1>.row{margin-left:0 !important;margin-right:0 !important}
+html:not(.cl-home) body .body-content .form-bg1 .form-group{padding-left:0 !important;padding-right:0 !important}
+html:not(.cl-home) body .body-content .text-widget div[style*="max-width:260px"],html:not(.cl-home) body .body-content .text-widget div[style*="max-width: 260px"]{max-width:100% !important;width:100% !important;flex:1 1 100% !important}
+}
+html body figure.cl-nb-hero.pos-low img{object-position:center 78%}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -97,6 +106,7 @@ html body figure.cl-nb-hero{margin:28px 0 48px;padding:0}html body figure.cl-nb-
   try{moveForm()}catch(e){}
   try{blog()}catch(e){}
   try{nbHero()}catch(e){}
+  try{[].forEach.call(document.querySelectorAll('.body-content label'),function(l){if(/^\s*Working With Realtor\s*\?\s*$/i.test(l.textContent))l.textContent='Working with a Realtor?'})}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
   [].forEach.call(roots,function(root){
    if(root.closest('[data-cl-header],.bw'))return;
@@ -157,7 +167,7 @@ html body figure.cl-nb-hero{margin:28px 0 48px;padding:0}html body figure.cl-nb-
   var h=[].filter.call(document.querySelectorAll('.body-content h1'),function(x){return /Homes for Sale/i.test(x.textContent)})[0];if(!h)return;
   var box=h.parentElement,B='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@13af5e8/neighbourhoods/'+s;
   var L=d[3]=='zero'?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+d[3]+'/';
-  var f=document.createElement('figure');f.className='cl-nb-hero';
+  var f=document.createElement('figure');f.className='cl-nb-hero'+(s=='meadowvale-village'?' pos-low':'');
   f.innerHTML='<img src="'+B+'-1920.jpg" srcset="'+B+'-1080.jpg 1080w, '+B+'-1920.jpg 1920w" sizes="(max-width: 991px) 100vw, 1170px" alt="'+d[0]+'"><figcaption>'+d[0]+'. Photo: '+d[1]+', <a href="'+L+'" target="_blank" rel="noopener">'+d[2]+'</a>, via Wikimedia Commons</figcaption>';
   box.parentNode.insertBefore(f,box.nextSibling);
  }

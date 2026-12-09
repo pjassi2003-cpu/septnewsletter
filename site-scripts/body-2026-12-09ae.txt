@@ -3711,7 +3711,7 @@ html body .cl-bo-steps.cl-bo-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){html body .cl-bo-steps.cl-bo-3{grid-template-columns:minmax(0,1fr)}}
 html body .cl-sm-how{max-width:1170px;margin:8px auto 56px !important;padding:0 15px}
 html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:underline}
-html body .body-content .cl-lite.cl-lite{height:auto !important;min-height:0 !important;overflow:visible !important;background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;color:#141414 !important;padding:8px 0 !important;margin-top:36px !important;margin-bottom:36px !important;border-radius:0 !important}
+html body .body-content .cl-lite.cl-lite{width:auto !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;height:auto !important;min-height:0 !important;overflow:visible !important;background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;color:#141414 !important;padding:8px 0 !important;margin-top:36px !important;margin-bottom:36px !important;border-radius:0 !important}
 html body .body-content .cl-lite.cl-lite *:not(a.cl-glow):not(a.cl-glow *):not(button):not(button *):not(.cl-k-label){color:#141414 !important;text-shadow:none !important}
 html body .body-content .cl-lite.cl-lite p:not(.cl-k-label),html body .body-content .cl-lite.cl-lite li,html body .body-content .cl-lite.cl-lite span:not(.cl-k-label){color:#4A443C !important}
 html body .body-content .cl-lite.cl-lite a:not(.cl-glow){color:#8A6420 !important}
@@ -3719,6 +3719,9 @@ html body .body-content .cl-lite.cl-lite .cl-lite-card{background:#fff !importan
 html body .body-content .cl-lite.cl-lite .cl-lite-card :is(h2,h3,h4,strong,b){color:#141414 !important}
 html body .body-content .cl-lite.cl-lite div:not(.cl-lite-card):not(.cl-lite){background-color:transparent !important;border-color:#ECE4D6 !important}
 html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
+html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 0 !important;max-width:none !important;width:auto !important;margin:0 !important}
+html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !important;justify-content:stretch !important}
+@media(max-width:760px){html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 100% !important}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;

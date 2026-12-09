@@ -3707,6 +3707,10 @@ html body .body-content .sidebar-widget.cl-nomap{display:none !important}
 html body .body-content .sidebar-widget:has(> .map-widget) iframe{border-radius:22px !important}
 html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !important}
 @media(min-width:1440px){html body .body-content .new-basic-search-results-widget:not(.map-view){max-width:1380px;margin-left:auto !important;margin-right:auto !important;float:none !important}}
+html body .cl-bo-steps.cl-bo-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){html body .cl-bo-steps.cl-bo-3{grid-template-columns:minmax(0,1fr)}}
+html body .cl-sm-how{max-width:1170px;margin:8px auto 56px !important;padding:0 15px}
+html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:underline}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -3954,6 +3958,11 @@ html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !i
  // StreetMatch first step: dark split card, plain wording, a real listing photo
  function streetMatch(){
   var st=document.querySelector('.body-content .nosy-neighbour-widget .nn-step-1');if(!st||st.classList.contains('cl-nn'))return;st.classList.add('cl-nn');
+  var host=st.closest('.nosy-neighbour-widget');while(host&&host.parentElement&&!host.parentElement.classList.contains('body-content'))host=host.parentElement;
+  if(host&&!document.querySelector('.cl-sm-how')){var d=document.createElement('div');d.innerHTML='<section class="cl-bo cl-sm-how"><p class="k">How it works</p><h2>Stay on top of your street</h2><div class="cl-bo-steps cl-bo-3">'+
+   '<div><b>1</b><strong>Enter your street</strong><span>Type your address or street name in the box above.</span></div>'+
+   '<div><b>2</b><strong>Get an email</strong><span>When a home near you lists or sells, you get the address, price and photos.</span></div>'+
+   '<div><b>3</b><strong>Know your value</strong><span>Want a closer look at what yours is worth? <a href="/sellers">Get a free home evaluation</a>.</span></div></div></section>';host.parentNode.insertBefore(d.firstChild,host.nextSibling)}
   var t=st.querySelector('.nn-title'),sub=st.querySelector('.nn-subtitle'),iw=st.querySelector('.nn-input-wrapper');
   var k=document.createElement('p');k.className='cl-hv-k';k.textContent='StreetMatch alerts';st.insertBefore(k,st.firstChild);
   if(t)t.textContent='Know when homes on your street list or sell';

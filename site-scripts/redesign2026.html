@@ -112,6 +112,40 @@ html body .cl-k-title .cl-k-keepdark.cl-k-keepdark,html body .cl-k-title .cl-k-k
 html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="C9A45C"],html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="c9a45c"],html body .cl-k-title .cl-k-keepdark.cl-k-keepdark [style*="C9A35B"]{color:#C9A35B !important}
 html body .cl-k-title .cl-k-gold{color:#8A6420 !important}
 html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important}
+/* buyers overview page */
+html body .cl-bo-top{max-width:1170px;margin:8px auto 0;padding:0 15px 8px;box-sizing:border-box}
+html body .cl-bo-top .k{margin:0 0 8px;color:#8A6420;font-weight:700;font-size:15px}
+html body h1.cl-bo-h1{position:static !important;width:auto !important;height:auto !important;clip:auto !important;overflow:visible !important;margin:0 0 14px !important;padding:0 !important;font-size:clamp(34px,4.4vw,56px) !important;line-height:1.05 !important;font-weight:900 !important;letter-spacing:-.035em !important;color:#141414 !important;text-transform:none !important;opacity:1 !important}
+html body .cl-bo-top p.lead{margin:0 0 22px;max-width:700px;font-size:18px;line-height:1.6;color:#4A443C}
+html body .cl-bo-btns{display:flex;gap:12px;flex-wrap:wrap}
+html body .cl-bo-btns a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none !important}
+html body .cl-bo-btns a.g{background:#C9A35B;color:#141414 !important}
+html body .cl-bo-btns a.k2{background:#141414;color:#FBF8F3 !important}
+html body .cl-bo-btns a.w{background:#fff;color:#141414 !important;border:1px solid #E2D8C6}
+html body .cl-bo{max-width:1170px;margin:0 auto;padding:72px 15px 8px;box-sizing:border-box}
+html body .cl-bo .k{margin:0 0 8px;color:#8A6420;font-weight:700;font-size:15px}
+html body .cl-bo h2{margin:0 0 28px !important;font-size:clamp(28px,3.2vw,42px) !important;font-weight:800 !important;letter-spacing:-.03em !important;line-height:1.1 !important;color:#141414 !important;text-align:left !important}
+html body .cl-bo-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+html body .cl-bo-steps div{background:#fff;border:1px solid #ECE4D6;border-radius:28px;padding:26px}
+html body .cl-bo-steps b{display:inline-flex;width:36px;height:36px;border-radius:50%;background:#141414;color:#C9A35B;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
+html body .cl-bo-steps strong{display:block;font-size:19px;margin-bottom:8px;color:#141414}
+html body .cl-bo-steps span{display:block;color:#4A443C;line-height:1.55;font-size:15px}
+html body .cl-bo-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html body .cl-bo-tools a{display:block;background:#fff;border:1px solid #ECE4D6;border-radius:28px;padding:26px;color:#141414 !important;text-decoration:none !important;transition:transform .2s}
+html body .cl-bo-tools a:hover{transform:translateY(-3px)}
+html body .cl-bo-tools a.dk{background:#141414;border-color:#141414}
+html body .cl-bo-tools a.dk strong{color:#FBF8F3}
+html body .cl-bo-tools a.dk span{color:#D8D0C2}
+html body .cl-bo-tools strong{display:block;font-size:20px;margin-bottom:8px;color:#141414}
+html body .cl-bo-tools span{display:block;color:#4A443C;line-height:1.55;font-size:15px}
+html body .cl-bo-tools i{display:block;margin-top:14px;font-style:normal;font-weight:700;color:#8A6420}
+html body .cl-bo-tools a.dk i{color:#C9A35B}
+html body .cl-bo-faq{background:#fff;border:1px solid #ECE4D6;border-radius:28px;padding:30px;max-width:860px}
+html body .cl-bo-faq strong{display:block;font-size:20px;margin-bottom:8px;color:#141414}
+html body .cl-bo-faq p{margin:0 0 14px;color:#4A443C;line-height:1.6;font-size:16px}
+html body .cl-bo-faq a{font-weight:700;color:#141414 !important}
+@media(max-width:991px){html body .cl-bo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}html body .cl-bo-tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){html body .cl-bo-steps{grid-template-columns:minmax(0,1fr)}html body .cl-bo-btns a{width:100%;justify-content:center}html body .cl-bo{padding-top:56px}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -128,6 +162,7 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
   try{blog()}catch(e){}
   try{nbHero()}catch(e){}
   try{eyebrows()}catch(e){}
+  try{buyersPage()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content label'),function(l){if(/^\s*Working With Realtor\s*\?\s*$/i.test(l.textContent))l.textContent='Working with a Realtor?'})}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
@@ -197,6 +232,37 @@ html:not(.cl-home) body .body-content span.main-title-1{color:#8A6420 !important
   });
   [].forEach.call(document.querySelectorAll('.body-content a,.body-content button,.body-content span,.body-content strong'),function(e){if(e.closest('[data-cl-header],.bw,header'))return;var cs=getComputedStyle(e);var t=e.children.length?'':e.textContent.trim();if(cs.textTransform==='uppercase'&&e.textContent.trim().length<40){e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important');if(t&&caps(t))e.textContent=sentence(t)}else if(t&&t.length<40&&(t.match(/[A-Z]/g)||[]).length>=6&&caps(t)){e.textContent=sentence(t)}});
   [].forEach.call(document.querySelectorAll('.cla .cla-pill'),function(p){var t=p.textContent;if(caps(t))p.textContent=title(t)});
+ }
+ // /buyers: overview of how buying with Pardeep works, around the search and wish-list widgets
+ function buyersPage(){
+  if(!/^\/buyers\/?$/i.test(location.pathname)||document.querySelector('.cl-bo-top'))return;
+  var bc=document.querySelector('.body-content');if(!bc)return;
+  function mk(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+  var h1=bc.querySelector('h1');var crumbs=bc.querySelector('.cl-crumbs');
+  var top=mk('<div class="cl-bo-top"><p class="k">Buying a home</p><p class="lead">Search every MLS&#174; listing in Mississauga and the GTA below, or let Pardeep do the searching for you. From first homes to move-up detached, you get a clear budget, early access to new listings, and a plan for the offer.</p><div class="cl-bo-btns"><a class="g" href="#cl-bo-search">Search homes</a><a class="k2" href="/exclusive-lists">Join an exclusive list</a><a class="w" href="tel:4166293480">Call or text 416-629-3480</a></div></div>');
+  if(h1){h1.classList.add('cl-bo-h1');top.insertBefore(h1,top.querySelector('.lead'))}
+  bc.insertBefore(top,crumbs?crumbs.nextSibling:bc.firstChild);
+  var kids=[].slice.call(bc.children),search=null,wish=null;
+  kids.forEach(function(c){if(/Can.t find it/i.test(c.textContent))wish=c;else if(c!==top&&c!==crumbs&&c.querySelector('[id^="widget-"]')&&!search)search=c});
+  if(search){var an=document.createElement('span');an.id='cl-bo-search';an.style.cssText='display:block;position:relative;top:-90px';bc.insertBefore(an,search)}else top.querySelector('a.g').setAttribute('href','/listings');
+  var steps=mk('<section class="cl-bo"><p class="k">How it works</p><h2>How Pardeep helps you buy</h2><div class="cl-bo-steps">'+
+   '<div><b>1</b><strong>Set the budget</strong><span>Know what you can spend before you fall for a house. Pardeep can connect you with a mortgage professional for a pre-approval.</span></div>'+
+   '<div><b>2</b><strong>See homes early</strong><span>New matches sent the day they list, plus homes that are coming soon or selling quietly off the MLS&#174;.</span></div>'+
+   '<div><b>3</b><strong>Tour with a plan</strong><span>Private showings at times that suit you, with recent sold prices on the street so you know what each home is worth.</span></div>'+
+   '<div><b>4</b><strong>Win the offer</strong><span>Offer strategy and negotiation, then help with the lawyer, inspection and closing steps.</span></div>'+
+   '</div></section>');
+  var tools=mk('<section class="cl-bo"><p class="k">Buyer tools</p><h2>Everything you need in one place</h2><div class="cl-bo-tools">'+
+   '<a class="dk" href="/exclusive-lists"><strong>Exclusive lists</strong><span>Detached homes under $1M, $1.2M and $1.3M, and off-market homes, sent the day they come up.</span><i>Pick a list &#8594;</i></a>'+
+   '<a href="/buyer-guides"><strong>Free buyer guides and hotlists</strong><span>First-time buyer homes, fixer-uppers, affordable homes and the costs to plan for.</span><i>Get a guide &#8594;</i></a>'+
+   '<a href="/map-search"><strong>Map search</strong><span>Draw an area on the map and see every home for sale inside it.</span><i>Open the map &#8594;</i></a>'+
+   '<a href="/buyers/mortage-calculator"><strong>Mortgage calculator</strong><span>Work out a monthly payment before you book a showing.</span><i>Run the numbers &#8594;</i></a>'+
+   '<a href="/communities"><strong>Neighbourhood guides</strong><span>Mississauga areas Pardeep knows best, with homes for sale in each one.</span><i>Explore areas &#8594;</i></a>'+
+   '<a href="/market-watch"><strong>Mississauga Market Watch</strong><span>Prices, sales and days on market, updated every month from TRREB data.</span><i>See the numbers &#8594;</i></a>'+
+   '</div></section>');
+  var faq=mk('<section class="cl-bo" style="padding-bottom:56px"><p class="k">Common question</p><div class="cl-bo-faq"><strong>Do I pay anything to work with Pardeep as a buyer?</strong><p>Often the buyer agent&#8217;s commission is covered through the sale, but it depends on the property and on the buyer agreement you sign. Pardeep will explain exactly how it works, in writing, before you start.</p><a href="/faq">More buyer questions &#8594;</a></div></section>');
+  var after=search||top;
+  bc.insertBefore(steps,after.nextSibling);bc.insertBefore(tools,steps.nextSibling);
+  if(wish)bc.insertBefore(faq,wish.nextSibling);else bc.insertBefore(faq,tools.nextSibling);
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

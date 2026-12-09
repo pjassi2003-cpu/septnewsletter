@@ -17,7 +17,7 @@
 .bw-media img.h{display:none !important}
 .bw-media img.v{display:block !important}
 .bw-media img{margin:0 !important;max-width:none !important}
-.bw-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:2}
+.bw-play{padding:0 !important;border-radius:50% !important;min-height:0 !important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:2}
 .bw-play:before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--ink)}
 .bw-tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;line-height:1.3;padding:8px 14px;border-radius:999px;letter-spacing:.01em}
 .bw-h1{font-size:clamp(38px,9vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:14px 0 10px !important}
@@ -47,7 +47,8 @@
 .bw-addr span{display:block;color:#cfc6b6;font-size:14px}
 .bw-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .bw-gal button{padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--cream);aspect-ratio:3/2;display:block}
-.bw-gal button:first-child,.bw-gal button:last-child{grid-column:1/-1}
+.bw-gal button:first-of-type,.bw-gal button:last-of-type{grid-column:1/-1}
+.bw-gal br{display:none}
 .bw-gal img{width:100% !important;height:100% !important;object-fit:cover;display:block !important;margin:0 !important;max-width:none !important}
 .bw-feat{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .bw-feat li{background:var(--paper);border:1px solid #ECE4D6;border-radius:20px;padding:15px 18px 15px 46px;font-size:16px;line-height:1.45;position:relative}
@@ -65,8 +66,8 @@
  .bw-media img.v{display:none !important}.bw-media img.h{display:block !important}
  .bw-days{grid-template-columns:1fr 1fr}
  .bw-gal{grid-template-columns:repeat(4,1fr)}
- .bw-gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
- .bw-gal button:last-child{grid-column:1/-1;aspect-ratio:3/1}
+ .bw-gal button:first-of-type{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+ .bw-gal button:last-of-type{grid-column:1/-1;aspect-ratio:3/1}
  .bw-feat{grid-template-columns:1fr 1fr}
 }
 /* the form widget on this page */
@@ -76,7 +77,11 @@
 .custom-form-widget h1,.custom-form-widget h2,.custom-form-widget h3{text-transform:none !important;letter-spacing:-.02em !important;font-family:inherit !important;font-weight:800 !important}
 .custom-form-widget label{font-weight:600 !important;text-transform:none !important}
 .custom-form-widget input[type=text],.custom-form-widget input[type=email],.custom-form-widget input[type=tel],.custom-form-widget textarea,.custom-form-widget .btn.dropdown-toggle,.custom-form-widget select{border-radius:14px !important;min-height:50px;font-size:16px !important;border:1px solid #D8CFBF !important;background:#fff !important}
-.custom-form-widget button[type=submit],.custom-form-widget input[type=submit],.custom-form-widget .submit-button,.custom-form-widget .btn-submit{background:#C9A35B !important;color:#141414 !important;border:0 !important;border-radius:999px !important;min-height:54px;font-weight:700 !important;font-size:17px !important;text-transform:none !important;letter-spacing:0 !important;width:100%}
+.custom-form-widget .submit-button{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;min-height:0 !important;padding:0 !important;margin:8px 0 0 !important;width:auto !important}
+.custom-form-widget .title,.custom-form-widget .content-header .title{text-transform:none !important;letter-spacing:-.02em !important;font-family:"Schibsted Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif !important;font-weight:800 !important;font-size:clamp(26px,6vw,34px) !important;line-height:1.1 !important}
+.custom-form-widget .submit-button .btn,.custom-form-widget button[type=submit],.custom-form-widget input[type=submit]{background:#C9A35B !important;color:#141414 !important;border:0 !important;border-radius:999px !important;min-height:54px;font-weight:700 !important;font-size:17px !important;text-transform:none !important;letter-spacing:0 !important;width:100%}
+.bw-foot{font-size:13px;line-height:1.6;color:var(--stone);padding:4px 0 40px;text-align:center}
+.bw-foot p{margin:0 0 4px !important}
 </style>
 <script>/* cl-bw-oh */
 

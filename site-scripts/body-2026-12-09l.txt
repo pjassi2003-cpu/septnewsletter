@@ -3714,6 +3714,13 @@ html.cl-home body .body-content>section.cl-h26{display:block !important;width:au
 .cl-h26-guides small{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:#8A6420}
 .cl-h26-guides strong{display:block;margin-bottom:10px;font-size:21px;font-weight:800;line-height:1.25}
 .cl-h26-guides span{color:#4A443C;line-height:1.55}
+/* just sold badge, carousels on phones, equal review cards */
+html.cl-home .cl-js-badge{background:#141414 !important;color:#C9A35B !important;text-transform:none !important;letter-spacing:0 !important;font-weight:700 !important;border-radius:999px !important}
+html.cl-home #widget-aa7f1ea8-316e-45f1-8f2c-e04913a9d27d div:has(> .review-item){align-items:stretch !important;grid-auto-rows:1fr !important}
+html.cl-home #widget-aa7f1ea8-316e-45f1-8f2c-e04913a9d27d .review-item{align-self:stretch !important;height:auto !important;flex-direction:column}
+html.cl-home #widget-aa7f1ea8-316e-45f1-8f2c-e04913a9d27d .review-item > :last-child{margin-top:auto}
+@media(max-width:767px){html.cl-home .cl-js-grid{gap:14px !important;padding:0 0 10px !important;scroll-padding:0;scroll-snap-type:x mandatory !important}html.cl-home .cl-js-grid .cl-js-card{flex:0 0 100% !important;max-width:100% !important;scroll-snap-align:center;scroll-snap-stop:always}
+html.cl-home #widget-d2dbef5f-a587-4bed-af99-4c7c73428ae6 .wrapper{margin-left:0 !important;margin-right:0 !important;width:100% !important;max-width:100% !important;padding-left:0 !important;padding-right:0 !important}}
 /* hidden sections (widgets kept in the builder) */
 html.cl-home .cl-h26-hide{display:none !important}
 /* Mississauga area cards with photos */
@@ -3774,6 +3781,8 @@ html.cl-home .cl-hn-credit{margin:14px 0 0;font-size:12px;color:#6B6357}
   // area photos
   var P={'east-credit-heartland':1,'meadowvale-village':1,'meadowvale':1,'streetsville':1,'churchill-meadows':1,'central-erin-mills':1,'lisgar':1,'creditview':1,'hurontario':1};
   [].forEach.call(hn.querySelectorAll('a.cl-hn-c'),function(a){var s=(a.getAttribute('href')||'').replace(/^.*\//,'').toLowerCase();if(!P[s]||a.classList.contains('cl-ph'))return;var body=document.createElement('span');body.className='cl-hn-body';while(a.firstChild)body.appendChild(a.firstChild);var im=document.createElement('img');im.className='cl-hn-img';im.loading='lazy';im.alt=(a.querySelector('.cl-hn-n')||a).textContent.trim();im.src=CDN+s+'-1080.jpg';a.appendChild(im);a.appendChild(body);a.classList.add('cl-ph')});
+  [].forEach.call(document.querySelectorAll('.cl-js-badge'),function(b){if(/^sold$/i.test(b.textContent.trim()))b.textContent='Sold'});
+  setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},300);
   if(!hn.querySelector('.cl-hn-credit'))hn.appendChild(el('<p class="cl-hn-credit">Area photos via Wikimedia Commons (CC BY, CC BY-SA and CC0). Credits on each guide.</p>'));
   [].forEach.call(bc.querySelectorAll('span,label,p,div,strong,small,li'),function(e){if(e.closest('.tagline-top,.cl-h26,.cl-hn')||e.children.length>2)return;var t=e.textContent.trim();if(!t||t.length>140)return;var c=getComputedStyle(e);if(c.textTransform==='uppercase'){e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important')}[].forEach.call(e.childNodes,function(n){if(n.nodeType!==3)return;var x=n.textContent;var m=x.match(/^(\s*)([A-Z0-9][A-Z0-9 &\/'\-]{3,}[A-Z])(:?)/);if(m&&(m[2].match(/[A-Z]/g)||[]).length>=5){n.textContent=m[1]+m[2].charAt(0)+m[2].slice(1).toLowerCase().replace(/\bpardeep\b/g,'Pardeep').replace(/\bmississauga\b/g,'Mississauga')+m[3]+x.slice(m[0].length)}})});
   return true;

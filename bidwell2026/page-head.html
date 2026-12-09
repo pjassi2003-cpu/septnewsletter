@@ -107,6 +107,14 @@ html body .bw .bw-agent p.bw-agent-k{line-height:18px !important}
 html body .bw .bw-agent p.bw-agent-aw{line-height:1 !important}
 @media(max-width:767px){html body .row.custom-form-widget{margin-left:-14px !important;margin-right:-14px !important;padding:24px 4px 26px !important}
  html body .row.custom-form-widget .question{padding-left:12px !important;padding-right:12px !important}}
+@media(min-width:768px){
+ html body .bw .bw-agent{grid-template-columns:140px 1fr;padding:32px 40px}
+ html body .bw .bw-agent-tx{display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:center;width:100%}
+ html body .bw .bw-agent-tx > p{grid-column:1}
+ html body .bw .bw-agent-btns{grid-column:2;grid-row:1 / span 5;flex-direction:column;margin-top:0;align-self:center;min-width:230px}
+ html body .bw .bw-agent-btns .bw-btn{flex:0 0 auto;width:100%}
+ html body .bw{margin-left:auto !important;margin-right:auto !important}
+}
 </style>
 <script>/* cl-bw-oh */
 

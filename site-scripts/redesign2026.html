@@ -80,6 +80,8 @@ html body .body-content .blog-share-container .st-btn{background:#F2ECE1 !import
 html body .body-content .blog-share-container .st-btn img{filter:brightness(0) !important}
 html body .body-content .blog-share-container .st-btn .st-label{color:#141414 !important}
 html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#fff !important;padding:7px 14px !important;border-radius:999px !important;font-size:13px !important}
+/* neighbourhood hero photos */
+html body figure.cl-nb-hero{margin:28px 0 48px;padding:0}html body figure.cl-nb-hero img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:22px;background:#F2ECE1}html body figure.cl-nb-hero figcaption{margin-top:10px;font-size:12px;line-height:18px;color:#6B6357;text-align:left}html body figure.cl-nb-hero figcaption a{color:#6B6357;text-decoration:underline}@media(max-width:991px){html body figure.cl-nb-hero img{aspect-ratio:4/3;border-radius:18px}html body figure.cl-nb-hero{margin:20px 0 36px}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -94,6 +96,7 @@ html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#f
  function run(){
   try{moveForm()}catch(e){}
   try{blog()}catch(e){}
+  try{nbHero()}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
   [].forEach.call(roots,function(root){
    if(root.closest('[data-cl-header],.bw'))return;
@@ -146,6 +149,17 @@ html body .cl-k-label.on-photo{background:rgba(20,20,20,.72) !important;color:#f
  function blog(){
   [].forEach.call(document.querySelectorAll('.new-basic-blog-overview-widget a.gotoBlogLink'),function(a){if(/continue reading/i.test(a.textContent))a.textContent='Read the article ›'});
 
+ }
+ // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
+ function nbHero(){
+  var NB={'streetsville':['Queen Street in the Streetsville village core','Mikerussell','CC BY-SA 3.0','by-sa/3.0'],'meadowvale-village':['Meadowvale Village heritage district sign','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'meadowvale':['Lake Wabukayne in Meadowvale','Mustang Joe','CC0','zero'],'churchill-meadows':['Churchill Meadows Community Centre and Mattamy Sports Park','Canmenwalker','CC BY 4.0','by/4.0'],'central-erin-mills':['Erin Mills Town Centre from above','Canmenwalker','CC BY 4.0','by/4.0'],'lisgar':['Lisgar GO station','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'creditview':['Autumn in Riverwood along the Credit River','Ian Muttoo','CC BY-SA 2.0','by-sa/2.0'],'hurontario':['Hurontario Street with the LRT line being built','Milan Suvajac','CC BY-SA 4.0','by-sa/4.0'],'east-credit-heartland':['Heartland Town Centre','Canmenwalker','CC BY 4.0','by/4.0']};
+  var s=location.pathname.replace(/^\/|\/$/g,'').toLowerCase(),d=NB[s];if(!d||document.querySelector('.cl-nb-hero'))return;
+  var h=[].filter.call(document.querySelectorAll('.body-content h1'),function(x){return /Homes for Sale/i.test(x.textContent)})[0];if(!h)return;
+  var box=h.parentElement,B='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@13af5e8/neighbourhoods/'+s;
+  var L=d[3]=='zero'?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+d[3]+'/';
+  var f=document.createElement('figure');f.className='cl-nb-hero';
+  f.innerHTML='<img src="'+B+'-1920.jpg" srcset="'+B+'-1080.jpg 1080w, '+B+'-1920.jpg 1920w" sizes="(max-width: 991px) 100vw, 1170px" alt="'+d[0]+'"><figcaption>'+d[0]+'. Photo: '+d[1]+', <a href="'+L+'" target="_blank" rel="noopener">'+d[2]+'</a>, via Wikimedia Commons</figcaption>';
+  box.parentNode.insertBefore(f,box.nextSibling);
  }
  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
  window.addEventListener('load',function(){setTimeout(run,600)});

@@ -166,6 +166,7 @@ html body .body-content .sidebar-contact-form-widget button[type=submit],html bo
   try{eyebrows()}catch(e){}
   try{buyersPage()}catch(e){}
   try{banners()}catch(e){}
+  try{copyfix()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.cl-k-title a.cl-glow'),function(a){var c=getComputedStyle(a).backgroundColor,v=c.match(/[\d.]+/g)||[];if(c==='rgba(0, 0, 0, 0)'||(v[3]!==undefined&&+v[3]<.2))a.classList.add('cl-k-ghost')})}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.body-content label'),function(l){if(/^\s*Working With Realtor\s*\?\s*$/i.test(l.textContent))l.textContent='Working with a Realtor?'})}catch(e){}
   var roots=document.querySelectorAll('.body-content .text-widget .content-container,.body-content .custom-html-widget');
@@ -271,6 +272,18 @@ html body .body-content .sidebar-contact-form-widget button[type=submit],html bo
  function banners(){
   var M={'1dfde100':['fixer-upper','Fixer-upper homes hotlist'],'ff7f0be4':['affordable','Affordable homes hotlist'],'7d0c56e4':['first-time','First-time buyer homes hotlist'],'a674e0cc':['stop-rent','Stop paying rent and own your home, free report'],'4d05a2f4':['buyer-traps','9 buyer traps and how to avoid them, free report'],'2c0162f2':['financing','Best financing: a 3-point plan, free report'],'f8974c82':['distress','Distress sales and power of sale homes hotlist'],'a1644947':['pools','Homes with swimming pools hotlist']};
   [].forEach.call(document.querySelectorAll('.body-content img'),function(i){var src=i.getAttribute('src')||'';if(!/chatgpt-image/i.test(src)||i.dataset.clBn)return;for(var k in M){if(src.indexOf(k)>-1){i.dataset.clBn=1;i.removeAttribute('srcset');i.src='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@2f3250e/hotlists/'+M[k][0]+'.jpg';i.alt=M[k][1]+' | Pardeep Jassi';i.style.setProperty('border-radius','22px','important');i.style.setProperty('height','auto','important');break}}});
+ }
+ // wording: em dashes and stock phrases that read as AI-written (client review quotes are left as written)
+ function copyfix(){
+  var bc=document.querySelector('.body-content');if(!bc)return;
+  var R=[[/Find your dream home now/g,'Find your next home'],[/Finding your dream home is a click away!/g,'Search every home for sale in a few clicks.'],[/Use our interactive map to find your dream home/g,'Use the map to search homes for sale'],[/Find your dream home in one of these Communities/g,'Find homes for sale in these communities'],[/\bdream home\b/g,'next home'],[/\bDream home\b/g,'Next home'],
+   [/Peace of mind that your home WILL sell/g,'Certainty that your home will sell'],[/the peace of mind that/g,'the certainty that'],[/^Peace of mind$/,'Certainty'],[/\bpeace of mind\b/g,'certainty'],[/\bPeace of mind\b/g,'Certainty'],
+   [/To help you navigate this process,/g,'To help with this,'],[/\bnavigating\b/g,'working through'],[/\bnavigate\b/g,'work through'],[/\bNavigating\b/g,'Working through'],[/\bNavigate\b/g,'Work through'],
+   [/\b[Ii]n today[’']s market\b/g,function(m){return m.charAt(0)==='I'?'In this market':'in this market'}],[/\b[Ii]n today[’']s\b/g,function(m){return m.charAt(0)==='I'?'In the current':'in the current'}],
+   [/\bhassle-free\b/g,'simple'],[/\bHassle-free\b/g,'Simple'],[/\bjourney\b/g,'process'],[/\bvibrant\b/g,'lively'],[/\bseamless(ly)?\b/g,function(m,a){return a?'smoothly':'smooth'}],
+   [/\s+[—–]\s+/g,', '],[/(\w)—(\w)/g,'$1, $2'],[/,\s*,/g,',']];
+  var w=document.createTreeWalker(bc,NodeFilter.SHOW_TEXT,null);var n,list=[];while(n=w.nextNode())list.push(n);
+  list.forEach(function(t){var p=t.parentElement;if(!p||p.closest('script,style,textarea,[class*="review"],blockquote,.cl-js,.listing,[data-cl-header]'))return;var v=t.nodeValue,o=v;if(!/[—–]|dream home|peace of mind|navigat|today[’']s|hassle-free|journey|vibrant|seamless|Dream home|Peace of mind|Navigat|Hassle-free/.test(v))return;R.forEach(function(r){v=v.replace(r[0],r[1])});v=v.replace(/,\s*([.;:!?])/g,'$1');if(v!==o)t.nodeValue=v});
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)
  function nbHero(){

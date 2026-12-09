@@ -2,15 +2,16 @@
 <style id="cl-home-2026">
 html.cl-home body .tagline-top h1.tagline-top-title{font-size:clamp(44px,6.2vw,92px) !important;line-height:.98 !important;font-weight:900 !important;letter-spacing:-.04em !important;text-transform:none !important;margin-bottom:0 !important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 html.cl-home body .tagline-top h1 .cl-h2l{color:#C9A35B !important;display:inline-block;padding-bottom:.08em;border-bottom:.07em solid #C9A35B}
-html.cl-home body .cl-hsub{margin:22px auto 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E9E2D4;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+html.cl-home body .cl-hsub{text-transform:none !important;letter-spacing:0 !important;font-weight:400 !important;margin:22px auto 0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E9E2D4;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 html.cl-home body .cl-hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px auto 0}
-html.cl-home body .cl-hbtns a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none !important;transition:transform .2s}
+html.cl-home body .tagline-top .cl-hbtns a{width:auto !important;max-width:100%;flex:0 0 auto;text-transform:none !important;letter-spacing:0 !important;border:0 !important;box-shadow:none !important;display:inline-flex !important;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none !important;transition:transform .2s}
 html.cl-home body .cl-hbtns a:hover{transform:translateY(-2px)}
-html.cl-home body .cl-hbtns a.g{background:#C9A35B;color:#141414 !important}
-html.cl-home body .cl-hbtns a.w{background:#FBF8F3;color:#141414 !important}
+html.cl-home body .tagline-top .cl-hbtns a.g{background:#C9A35B !important;color:#141414 !important}
+html.cl-home body .tagline-top .cl-hbtns a.w{background:#FBF8F3 !important;color:#141414 !important}
 html.cl-home body .cl-hold-btns{display:none !important}
 .cl-h26{max-width:1240px;margin:0 auto;padding:88px 24px;box-sizing:border-box;font-family:inherit;color:#141414}
 .cl-h26 *{box-sizing:border-box}
+html.cl-home body .body-content>section.cl-h26{display:block !important;width:auto !important;max-width:1240px !important;margin-left:auto !important;margin-right:auto !important;padding-left:24px !important;padding-right:24px !important;float:none !important}
 .cl-h26 .k{margin:0 0 8px;color:#8A6420;font-weight:700;font-size:15px}
 .cl-h26 h2{margin:0 0 32px;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:#141414}
 .cl-h26-proof{max-width:1240px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;box-sizing:border-box}
@@ -55,9 +56,11 @@ html.cl-home .cl-hn a.cl-hn-c.cl-ph img.cl-hn-img{display:block;width:100%;aspec
 html.cl-home .cl-hn a.cl-hn-c.cl-ph .cl-hn-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
 html.cl-home .cl-hn a.cl-hn-c.cl-ph *{color:#141414 !important}
 html.cl-home .cl-hn a.cl-hn-c.cl-ph .cl-hn-tag{color:#8A6420 !important;background:transparent !important;padding:0 !important;font-size:13px !important;letter-spacing:0 !important;text-transform:none !important}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph,html.cl-home .cl-hn a.cl-hn-c.cl-ph *{font-family:'Schibsted Grotesk',system-ui,sans-serif !important}
+html.cl-home .cl-hn a.cl-hn-c.cl-ph .cl-hn-n{font-size:21px !important;font-weight:800 !important;letter-spacing:-.01em}
 html.cl-home .cl-hn-credit{margin:14px 0 0;font-size:12px;color:#6B6357}
 @media(max-width:991px){.cl-h26-paths,.cl-h26-why,.cl-h26-guides{grid-template-columns:minmax(0,1fr)}.cl-h26-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-h26{padding:64px 20px}}
-@media(max-width:600px){.cl-h26-card{padding:28px 22px}.cl-h26-stats b{font-size:34px}.cl-h26-stats div{padding:22px}.cl-hbtns a{width:100%}html.cl-home body .tagline-top h1.tagline-top-title{font-size:44px !important}}
+@media(max-width:600px){.cl-h26-card{padding:28px 22px}.cl-h26-stats b{font-size:34px}.cl-h26-stats div{padding:22px}html.cl-home body .tagline-top .cl-hbtns a{width:100% !important}html.cl-home body .tagline-top h1.tagline-top-title{font-size:44px !important}}
 </style>
 <script>(function(){
  if(!document.documentElement.classList.contains('cl-home'))return;
@@ -105,6 +108,7 @@ html.cl-home .cl-hn-credit{margin:14px 0 0;font-size:12px;color:#6B6357}
   var P={'east-credit-heartland':1,'meadowvale-village':1,'meadowvale':1,'streetsville':1,'churchill-meadows':1,'central-erin-mills':1,'lisgar':1,'creditview':1,'hurontario':1};
   [].forEach.call(hn.querySelectorAll('a.cl-hn-c'),function(a){var s=(a.getAttribute('href')||'').replace(/^.*\//,'').toLowerCase();if(!P[s]||a.classList.contains('cl-ph'))return;var body=document.createElement('span');body.className='cl-hn-body';while(a.firstChild)body.appendChild(a.firstChild);var im=document.createElement('img');im.className='cl-hn-img';im.loading='lazy';im.alt=(a.querySelector('.cl-hn-n')||a).textContent.trim();im.src=CDN+s+'-1080.jpg';a.appendChild(im);a.appendChild(body);a.classList.add('cl-ph')});
   if(!hn.querySelector('.cl-hn-credit'))hn.appendChild(el('<p class="cl-hn-credit">Area photos via Wikimedia Commons (CC BY, CC BY-SA and CC0). Credits on each guide.</p>'));
+  [].forEach.call(bc.querySelectorAll('span,label,p,div,strong,small,li'),function(e){if(e.closest('.tagline-top,.cl-h26,.cl-hn')||e.children.length>2)return;var t=e.textContent.trim();if(!t||t.length>140)return;var c=getComputedStyle(e);if(c.textTransform==='uppercase'){e.style.setProperty('text-transform','none','important');e.style.setProperty('letter-spacing','0','important')}[].forEach.call(e.childNodes,function(n){if(n.nodeType!==3)return;var x=n.textContent;var m=x.match(/^(\s*)([A-Z0-9][A-Z0-9 &\/'\-]{3,}[A-Z])(:?)/);if(m&&(m[2].match(/[A-Z]/g)||[]).length>=5){n.textContent=m[1]+m[2].charAt(0)+m[2].slice(1).toLowerCase().replace(/\bpardeep\b/g,'Pardeep').replace(/\bmississauga\b/g,'Mississauga')+m[3]+x.slice(m[0].length)}})});
   return true;
  }
  function go(){try{hero()}catch(e){}var n=0;(function t(){var ok=false;try{ok=build()}catch(e){ok=true}if(!ok&&n++<40)setTimeout(t,250)})()}

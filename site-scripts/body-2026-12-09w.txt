@@ -3680,6 +3680,7 @@ html body .cl-k-title .cl-k-cardrow.cl-k-cardrow{background:transparent !importa
 html body .cl-k-cardrow a.cl-k-lc2,html body .cl-k-cardrow a.cl-k-lc2 span{color:#141414 !important}
 html body .cl-k-cardrow a.cl-k-lc2{border:1px solid #ECE4D6 !important}
 html body .cl-k-cardrow a.cl-k-lc2 span:first-child{color:#8A6420 !important}
+html body .cl-k-dark.cl-k-dark p.cl-k-byline,html body .cl-k-title .cl-k-dark.cl-k-dark p.cl-k-byline{color:#C9A35B !important;font-weight:700 !important}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;

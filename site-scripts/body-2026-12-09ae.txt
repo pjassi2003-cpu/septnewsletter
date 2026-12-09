@@ -3993,8 +3993,8 @@ html body .body-content .sidebar-widget:has(> .map-widget){margin-bottom:16px !i
   var L=function(c){return c.map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)})};
   var lum=function(c){var v=L(c);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
   var bc=document.querySelector('.body-content');if(!bc)return;
-  var tw=document.createTreeWalker(bc,4,null),n,done=[];
-  while(n=tw.nextNode()){var t=n.nodeValue.trim();if(t.length<2)continue;var el=n.parentElement;if(!el||done.indexOf(el)>-1)continue;done.push(el);
+  var tw=document.createTreeWalker(bc,4,null),n,done=new Set();
+  while(n=tw.nextNode()){var t=n.nodeValue.trim();if(t.length<2)continue;var el=n.parentElement;if(!el||done.has(el))continue;done.add(el);
    if(el.closest('[data-cl-header],script,style,a.cl-glow,button,.cl-redpill,.cl-k-label,.property-card,.listing-item,iframe,select,input'))continue;
    var cs=getComputedStyle(el);if(parseFloat(cs.fontSize)>=24)continue;var fg=rgb(cs.color);if(!fg)continue;
    var bg=null,e=el,photo=false;while(e&&e!==document.documentElement){var c2=getComputedStyle(e);if(/url\(/.test(c2.backgroundImage)){photo=true;break}var b=(c2.backgroundColor||'').match(/[\d.]+/g);if(b&&(b.length<4||+b[3]>.6)){bg=[+b[0],+b[1],+b[2]];break}if(e.querySelector&&e!==el&&[].some.call(e.children,function(k){return k.tagName==='IMG'||k.tagName==='PICTURE'}))break;e=e.parentElement}

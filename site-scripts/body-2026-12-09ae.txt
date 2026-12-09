@@ -3711,7 +3711,7 @@ html body .cl-bo-steps.cl-bo-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:860px){html body .cl-bo-steps.cl-bo-3{grid-template-columns:minmax(0,1fr)}}
 html body .cl-sm-how{max-width:1170px;margin:8px auto 56px !important;padding:0 15px}
 html body .cl-sm-how a{color:#8A6420 !important;font-weight:600;text-decoration:underline}
-html body .body-content .cl-lite.cl-lite{background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;color:#141414 !important;padding:8px 0 !important;margin-top:36px !important;margin-bottom:36px !important;border-radius:0 !important}
+html body .body-content .cl-lite.cl-lite{height:auto !important;min-height:0 !important;overflow:visible !important;background:transparent !important;background-image:none !important;border:0 !important;box-shadow:none !important;color:#141414 !important;padding:8px 0 !important;margin-top:36px !important;margin-bottom:36px !important;border-radius:0 !important}
 html body .body-content .cl-lite.cl-lite *:not(a.cl-glow):not(a.cl-glow *):not(button):not(button *):not(.cl-k-label){color:#141414 !important;text-shadow:none !important}
 html body .body-content .cl-lite.cl-lite p:not(.cl-k-label),html body .body-content .cl-lite.cl-lite li,html body .body-content .cl-lite.cl-lite span:not(.cl-k-label){color:#4A443C !important}
 html body .body-content .cl-lite.cl-lite a:not(.cl-glow){color:#8A6420 !important}
@@ -4042,7 +4042,7 @@ html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
   var dk=function(el){var v=rgb(getComputedStyle(el).backgroundColor);var a=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[])[3];return v&&v[0]<60&&v[1]<60&&v[2]<60&&(a===undefined||+a>.6)};
   var cands=[].filter.call(bc.querySelectorAll('div,section'),function(d){
    if(d.closest('[data-cl-header],.cl-bo,.cl-hv,.cl-nn,figure,.property-card,.cl-lite,.sidebar-widget,.about-agent-widget,.cl-g-head')||d.classList.contains('cl-k-title'))return false;
-   if(!dk(d))return false;var r=d.getBoundingClientRect();if(r.height<140||r.width<500)return false;
+   if(!dk(d))return false;var r=d.getBoundingClientRect();if(r.width<500||r.height<(d.querySelector('h2,h3')?70:140))return false;
    if(d.querySelector('img,iframe,form,input,video,picture,h1'))return false;
    var t=d.textContent.replace(/\s+/g,' ').trim();if(!d.querySelector('h2,h3,h4')&&t.length<260)return false;
    return true});
@@ -4051,6 +4051,7 @@ html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
   cands.forEach(function(d){d.classList.add('cl-lite');d.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
    [].forEach.call(d.querySelectorAll('*'),function(k){var was=k.classList.contains('cl-k-dark')||k.classList.contains('cl-k-tile')||k.classList.contains('cl-k-keepdark');k.classList.remove('cl-k-dark','cl-k-pad','cl-k-keepdark');
     if(k.tagName==='DIV'&&(dk(k)||(was&&k.getBoundingClientRect().height>60&&parseFloat(getComputedStyle(k).borderTopWidth)>0)))k.classList.add('cl-lite-card')});
+   var h=d.querySelector('h2,h3');if(h&&getComputedStyle(h).textAlign==='center')[].forEach.call(d.querySelectorAll('p'),function(p){if(p.closest('.cl-lite-card')||p.textContent.trim().length>320)return;p.style.setProperty('text-align','center','important');p.style.setProperty('margin-left','auto','important');p.style.setProperty('margin-right','auto','important');p.style.setProperty('max-width','720px','important')});
   });
  }
  // neighbourhood guides: wide area photo under the title block (Wikimedia Commons, credited)

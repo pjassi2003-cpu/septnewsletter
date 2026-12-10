@@ -1,3 +1,9 @@
+# Dec 10 2026, 11:00 - homepage About Pardeep card (live, commit 58f0f54)
+- New description (search friendly): Mississauga real estate agent with Century 21 People's Choice Realty; sellers and buyers; areas East Credit, Heartland, Meadowvale, Streetsville, Churchill Meadows. Replaces the 'helps families' wording.
+- Added the line 'Your Home Sold Guaranteed or We'll Buy It*' with '*Conditions apply. Ask Pardeep for details.'
+- Awards shown as a clean list (one per line on phones): Top 1% of Century 21 agents; Double Centurion Award 2023, 2024 and 2025; Platinum Elite 2024; Top Producer, Mississauga 2024.
+- Rollback: previous body in repo commit e42b00a (site-scripts/body-2026-12-10-live.txt) and CMS localStorage key cl_body_backup_20261210b.
+
 # Dec 10 2026 morning - redesign LIVE
 - Body Custom Script replaced with site-scripts/body-2026-12-10-live.txt (repo commit e42b00a). Previous live version (af, Dec 9) is the rollback: repo commit fb6e324, plus a copy in the CMS tab's localStorage key cl_body_backup_20261210a.
 - Before saving, the live code outside the two redesign blocks was checked to be identical to the candidate.

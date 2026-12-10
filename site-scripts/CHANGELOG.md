@@ -117,3 +117,10 @@ Built and checked offline against a full capture of the live site (105 pages, de
 - Checks: no sideways scrolling on any captured page at 390, 768, 1024 or 1440.
 - Still to do with Deepak watching: sign-in pop-up live check, back up, paste, verify.
 - Winsold listing photos (no watermark) stored in repo listings-photos/ (commit 82c0f61).
+
+## Dec 10: Market Watch page updated to November 2026 (page 482845)
+- Why: the "Website Market Watch monthly update" scheduled task is no longer in the task list, so the page stayed on October after TRREB released November data on Dec 3.
+- What: text-only edit of the Market Watch text widget (Page Builder 482845). October figures and wording swapped for November 2026 (TRREB Market Watch, released Dec 3, 2026). Layout, form, page settings and Body Custom Script untouched. Price bars re-scaled to the new averages (detached 100, semi 66, freehold town 67, condo town 57, condo apt 40).
+- Mississauga: 408 sales, avg $932,521, median $855,000, 889 new listings, 2,067 active, SNLR trend 36.7%, 37 days, 96% SP/LP; HPI composite $853,300 (-4.4%), detached $1,230,500 (-4.7%), attached $855,700 (-4.6%), townhouse $670,100 (-7.3%), apartment $473,900 (-9.0%). GTA: 4,471 sales (-9.9%), avg $991,853 (-4.6%), 10,207 new listings (-8.4%), 35 days.
+- Sources: TRREB release text and the Dec 5 Market Watch email draft (checked against the PDF); per-type days and HPI from a copy of the TRREB tables (viewhomes.ca), matching every overlapping figure. The PDF itself could not be opened from this session.
+- Backup of the October widget HTML: builder localStorage cl_bak_marketwatch_20261210.

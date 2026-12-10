@@ -577,7 +577,9 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
    var cs=getComputedStyle(el);if(parseFloat(cs.fontSize)>=24)continue;var fg=rgb(cs.color);if(!fg)continue;
    var bg=null,e=el,photo=false;while(e&&e!==document.documentElement){var c2=getComputedStyle(e);if(/url\(/.test(c2.backgroundImage)){photo=true;break}var b=(c2.backgroundColor||'').match(/[\d.]+/g);if(b&&(b.length<4||+b[3]>.6)){bg=[+b[0],+b[1],+b[2]];break}if(e.querySelector&&e!==el&&[].some.call(e.children,function(k){return k.tagName==='IMG'||k.tagName==='PICTURE'}))break;e=e.parentElement}
    if(photo)continue;if(!bg)bg=[251,248,243];
-   var lb=lum(bg);if(lb<.5)continue; // only fix text on light backgrounds
+   var lb=lum(bg);
+   if(lb<.08){var r0=(lum(fg)+.05)/(lb+.05);if(r0<4.4&&fg[0]-fg[2]>40&&fg[0]>100)el.style.setProperty('color','#C9A35B','important');continue}
+   if(lb<.5)continue; // otherwise only fix text on light backgrounds
    var ratio=(lb+.05)/(lum(fg)+.05);var need=(parseFloat(cs.fontSize)>=18.5&&+cs.fontWeight>=600)?3.2:4.4;if(ratio>=need)continue;
    if(fg[0]>200&&fg[1]>200&&fg[2]>200)continue; // white text: probably over an image we could not detect
    var gold=fg[0]-fg[2]>50&&fg[0]>120;el.style.setProperty('color',gold?'#8A6420':'#5E574D','important');

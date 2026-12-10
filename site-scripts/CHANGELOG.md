@@ -1,0 +1,119 @@
+# Dec 10 2026 morning - redesign LIVE
+- Body Custom Script replaced with site-scripts/body-2026-12-10-live.txt (repo commit e42b00a). Previous live version (af, Dec 9) is the rollback: repo commit fb6e324, plus a copy in the CMS tab's localStorage key cl_body_backup_20261210a.
+- Before saving, the live code outside the two redesign blocks was checked to be identical to the candidate.
+- Includes everything in the Dec 9 night candidate, plus: bottom-of-page forms left as they were (Deepak OK'd), photo and step rows fill the width, sign-in pop-up "Forgot password?" in brand gold.
+- Checked live in Chrome, one page at a time: /buyers, /, /home-sold-guarantee, /about (+ sign-in pop-up, nothing submitted), /streetsville, /mississauga-free-hold-detached-homes-under-1000000, /contact. No security check triggered, no sideways scrolling.
+
+# pardeepjassi.com changes, Dec 9, 2026
+
+## 1. Scroll fade-ins no longer hide sections
+- Where: Website Settings > Custom script settings > Body Custom Script, block `cl-motion`.
+- Change: `.cl-rv{opacity:0;transform:translateY(26px)}` became `.cl-rv{opacity:1;transform:none}`. Nothing else in the script changed (537,412 to 537,400 characters).
+- Backup first: builder localStorage key `cl_body_backup_20261209a` (full Body script before the change).
+- Checked: homepage, 7 of 7 `.cl-rv` sections visible without scrolling.
+- Undo: change the rule back, or restore `cl_body_backup_20261209a`.
+
+## 2. Homepage videos: broken video removed, new testimonials added
+- Where: Page Builder > Home (page 149630) > "Featured Videos" carousel widget settings.
+- Before: Uky1d9T9aEk (5943 Mersey), SO5L7pUM_9k (home value promo), OYxJ2Cuqboo (BROKEN: YouTube refuses to play or embed it), TQ46mKwoD6A (5621 Sidmouth), H-m5UurlpRQ (6837 Round Leaf Court).
+- After, in order: kUfR96j2er4 (NEW: Sold in 5 days, 6318 Camgreen Circle), d0C9kIwm5hg (NEW: 1480 Britannia Rd W, Unit 125), Uky1d9T9aEk (Mersey), H-m5UurlpRQ (Round Leaf Court), TQ46mKwoD6A (Sidmouth).
+- Checked: all 5 live videos answer from YouTube (200 OK); Camgreen shows first.
+- Undo: put the "Before" links back in the widget settings (format https://www.youtube.com/embed/ID) and press UPDATE.
+
+## 3. Start-up pop-up waits before opening
+- Where: Body Custom Script, block `cl-hv-popup`.
+- Change: it now opens after 20 seconds (was 3.5 seconds), or on a computer when the mouse leaves through the top of the window. Still homepage only, once per visitor every 7 days, and never while someone is typing in a form.
+- Backup first: builder localStorage key `cl_body_backup_20261209b`. Copy of the full script before this change: body-script-2026-12-09.txt in the Mac mini's Downloads folder.
+- Checked: live homepage, closed at 8 seconds, open at about 22 seconds. All 69 scripts parse.
+- Undo: set DELAY back to 3500 and restore the old init lines, or paste `cl_body_backup_20261209b` back.
+
+## Correction
+The "Talk to Pardeep" box does NOT sit open over forms. It stays closed until clicked. It only looked open in my audit screenshots because of a test rule I added in my own browser tab to reveal faded content. No change was needed or made.
+
+## Not changed yet (waiting on the plan in the mockups)
+Font, colours, buttons, header, footer, homepage sections, About, neighbourhood pages, guide pages, and the Talk to Pardeep button restyle.
+
+## Dec 9, ~11:30 AM: site-wide font and normal-case headings (live)
+- Body Custom Script: Oswald replaced by Schibsted Grotesk everywhere (0 Oswald left); headings, menu, buttons no longer forced to capitals; header label now "Real Estate Team"; small script tidies "Pardeep Has the Buyers" and "Search".
+- Follow-up rule: hero buttons (Book an Appointment / Buyer / Home Estimate / Seller), "View all communities", "Featured Videos" now normal case.
+- Backups: localStorage cl_body_backup_20261209c (before font change) and cl_body_backup_20261209d; file Downloads/pj_body_script_20261209c.txt.
+- Bidwell ad page (484663): new host card, full-width phone layout, clean house photo as video cover on desktop, headline sized to fit.
+
+## Dec 9, ~12:45 PM: shared redesign layer (live)
+- Body Custom Script: new block cl-redesign-2026 at the end. Applies to every page except the homepage and the Bidwell ad page.
+- Guide/report pages: light title block, red/gold badges become plain gold labels, capital bylines become normal text, gold-bordered boxes become white tiles, long centred text left aligned, sidebar form without gold edge, button "Send me the report", form moves under the title on phones.
+- Blog: light page title, cards without boxes, "Read the article ›" links, no gold bars by headings, 18 px text, neutral share buttons.
+- Open house sign-in and all forms: sentence-case titles, 52-56 px fields, bright yellow switched to brand gold, photo badges get a dark backing.
+- Red accent lines under headings become gold.
+- Backup: cl_body_backup_20261209e (before this block).
+
+## Afternoon, Dec 9 (shared layer updates, Body Custom Script)
+- Neighbourhood guides (9 Mississauga pages): wide area photo under the title, from Wikimedia Commons with photographer and licence credit (photos in repo neighbourhoods/, credits in neighbourhoods/CREDITS.md).
+- Phone fit: equal full-width buttons, roomier form cards, full-width sold-home cards, label "Working with a Realtor?".
+- About: hero name readable again, pills in normal case; step cards inside dark sections no longer white-on-white.
+- Small letter-spaced labels: normal tracking, no caps (names stay capitalised).
+- Full-width custom pages (e.g. Client Reviews) now sit in the same centred column; white text or ghost buttons inside light title blocks turned dark.
+- Listing search: calmer saved-search tip and results count.
+- Backups: builder localStorage cl_body_backup_20261209i / j; every version also in repo site-scripts/body-2026-12-09g..j.txt.
+- Shot-list email sent to Pardeep for future area photos and video.
+
+## Homepage rebuild (approved mockup), Dec 9 afternoon
+- New block cl-home-2026 in Body Custom Script (repo site-scripts/home2026.html, body-2026-12-09l.txt).
+- Hero headline "Find the right home. / Sell for top dollar." (gold, underlined), new sub-line, two buttons (selling / buying). Old 4 hero buttons hidden.
+- New: proof strip, "What brings you in today?", "Why sellers pick Pardeep", "Plain answers" guides.
+- Reordered: listings + just sold, why, areas (9 Mississauga cards now with photos), reviews, about, guides, contact.
+- Hidden (widgets kept in builder): Featured Services, city grid (Featured Neighbourhoods), Pardeep Has the Buyers, video carousel.
+- Audit fixes: dark sidebar forms -> white cards; dark chips in title blocks; caps text; gold contrast.
+- Backups: builder localStorage cl_body_backup_20261209k / l; repo copies.
+
+## Afternoon/evening, Dec 9 (while Deepak on break)
+- /buyers: buyer overview (visible title + intro + buttons, how it works in 4 steps, buyer tools, common question).
+- Hotlist/guide banners: 8 ChatGPT images replaced by brand banners (repo hotlists/*.jpg), swapped by the shared layer; hidden on phones.
+- Gold submit buttons on all page forms.
+- Wording polish layer (copyfix): em dashes -> commas; dream home/peace of mind/navigate/in today's/hassle-free/journey/vibrant/seamless; hotlist "SUBMIT button"/"Time and Money"/"ALL homes"; caps bylines -> title case. Review quotes untouched. Display-level only (CMS text unchanged).
+- Dark bands inside light title blocks keep dark background (e.g. "Want a personal search instead?").
+- Pale gold text on light backgrounds -> deep gold.
+- /communities: real city photos for 9 cities (repo cities/, credits listed under grid), readable labels, sentence-case "Explore homes in".
+- City pages /communities/<city>: visible title + intro + wish list / call buttons.
+- Full re-audit (105 pages, phone + desktop): no overflow, no broken images, no AI images; remaining flags fixed.
+- Backups: builder localStorage cl_body_backup_20261209s / t; repo site-scripts/body-2026-12-09m..t.txt.
+
+## Evening batch (live: body-2026-12-09x)
+- Sell page: home value card refreshed, real MLS photo of 6318 Camgreen Circle; new seller sections (how it works, results, programs, cost FAQ).
+- StreetMatch: dark split card, clearer wording, 27 Matlock Avenue photo; phone layout fixed.
+- Titles added to listings, map search, all-area listings, power search, calculators, mortgage calculator and portfolio pages.
+- Contact: quick routes under the form (call/text, home value, book a time); phone padding.
+- Red label pills now gold; shouted words (NOT, WILL, FREE, NOW...) set in normal case.
+- Exclusive lists: white list cards no longer sit in a black band; unreadable text and the blank gold button fixed.
+- Hotlist and report pages: Pexels photos (hotlists/photos, see CREDITS.md) with a "What you get" panel, replacing the text banners; shown on phones too; form cards padded.
+- Seller stats sized for phones; trailing "|" removed from listing cards.
+- Bidwell pages: "condo fees" -> "maintenance fees" (landing hero, offer box, SEO/OG description; sign-in chip); landing video now bd2j2x8F6YM (desktop) / fWEj9MMurUM Short (phone); guarantee bar hidden on the landing page only (page head content, style#cl-oh-nostrip).
+- Label pills sitting on photos now solid black with gold text (body-2026-12-09y).
+- Dark text boxes with no inner padding get padding (body-2026-12-09z, live).
+- Blog tables: only the header row is dark (first body row was also styled as a header). Live: body-2026-12-09z2.
+- Phone audit of all 104 sitemap pages (390px): no page overflow, no broken images, no red labels left. Flags checked by hand were sliders, animated headings or a scrolling table (all intended).
+- Guarantee page: centred "A defined backup plan" head, six benefit cards in an even 3 x 2 grid, repeated "Certainty" card retitled "No more what-ifs"; sign-up form no longer sits in a second white card; small red text links (e.g. the phone number) now gold. Brand hero and header untouched.
+- Desktop: Pardeep's contact card stays in view while scrolling About and blog posts. Live: body-2026-12-09ab.
+- Search results gallery (city pages, /listings) capped at 1380px wide and centred on very wide screens; map view unchanged. Live: body-2026-12-09ac.
+- Desktop review, no change needed: Buyers, About, Book an appointment, Find my home, neighbourhood guides.
+- Site-wide clean-up (live: body-2026-12-09ae):
+  - Older pages that stacked several black bands now use light sections with white cards, like the new pages (dark kept only for single-stat features and photo blocks).
+  - Faint small text (pale gold, light grey) on light backgrounds darkened to readable deep gold / stone.
+  - Short intros under centred headings are centred; stray centred lines inside article text are left-aligned.
+  - Pardeep's contact card: no longer overlaps the map, map only on /contact, card stays in view only when it fits.
+  - StreetMatch: "How it works" steps under the sign-up card.
+  - Blog posts: no purple text, empty lines collapsed.
+
+## Dec 9 night: sandbox candidate (NOT live yet) - repo commit df95cbe, site-scripts/body-2026-12-10-candidate.txt
+Built and checked offline against a full capture of the live site (105 pages, desktop + phone, every page loaded slowly once).
+- Homepage: removed eyebrow kickers, plain section titles, stats as plain rows, one left edge on desktop/tablet/phone, reviews left-aligned, award chips as one text line, contact block fixes, hero photo is now 1200 Windbrook Grove (Winsold).
+- All pages: kicker labels above headings hidden, numbered circles become "Step 1", centred headings in light sections left-aligned, narrow centred columns moved to the page's left edge, decorative gold bars removed, Title Case buttons to sentence case.
+- About: stat tiles, awards, services list, facts and CTA restyled as plain rows.
+- Buy/Sell: stat tiles plain, black feature card now white, Buy page gets 27 Matlock living-room photo; Sell page uses Winsold 6318 Camgreen photo; StreetMatch uses Winsold 27 Matlock photo.
+- Exclusive list pages: dark circle switcher replaced by plain tabs.
+- Neighbourhood pages: "More Mississauga Neighbourhoods" dark tiles replaced by photo cards (same as homepage).
+- Header: "NO GIMMICKS!" red caps -> "No gimmicks." gold; phone strip one line; MENU button hidden on wide desktop. Menu panel reordered (Buy ... Contact), account box below the links. Footer: gold bars removed, columns renamed Areas / Buy and sell / Pardeep, aligned to the page grid, legal text left-aligned.
+- Spacing: one gutter everywhere - 30px phone, 40px tablet, 150px content edge at 1440.
+- Checks: no sideways scrolling on any captured page at 390, 768, 1024 or 1440.
+- Still to do with Deepak watching: sign-in pop-up live check, back up, paste, verify.
+- Winsold listing photos (no watermark) stored in repo listings-photos/ (commit 82c0f61).

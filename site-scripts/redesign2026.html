@@ -1,5 +1,5 @@
 
-<!-- cl-redesign-2026: shared style-kit layer for every page except the homepage (Dec 9 2026). Undo: remove this block. -->
+<!-- cl-redesign-2026: shared style-kit layer (content styles skip the homepage; header, menu and footer styles apply to every page) (Dec 9 2026). Undo: remove this block. -->
 <style id="cl-redesign-2026">
 html:not(.cl-home) body .body-content .text-widget .content-container p,
 html:not(.cl-home) body .body-content .text-widget .content-container li{font-size:17px;line-height:1.6}
@@ -272,6 +272,114 @@ html body .body-content .cl-lite.cl-lite :is(h2,h3){letter-spacing:-.02em}
 html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 240px !important;max-width:none !important;width:auto !important;margin:0 !important}
 html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !important}
 @media(max-width:760px){html body .body-content .cl-lite.cl-lite .cl-lite-card{flex:1 1 100% !important}}
+html:not(.cl-home) body .body-content .cl-nokick{display:none !important}
+html:not(.cl-home) body .body-content .cl-num.cl-num{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;width:auto !important;height:auto !important;min-width:0 !important;min-height:0 !important;padding:0 !important;color:#8A6420 !important;font-size:14px !important;font-weight:700 !important;line-height:1.2 !important;display:block !important;margin:0 0 8px !important;text-align:left !important;font-style:normal !important;letter-spacing:0 !important;position:static !important;transform:none !important}
+html:not(.cl-home) body .body-content .cl-num.cl-num:before{content:"Step "}
+html:not(.cl-home) body .body-content .cl-dark .cl-num.cl-num,html:not(.cl-home) body .body-content .cl-k-dark .cl-num.cl-num{color:#C9A35B !important}
+html body .body-content .cla .cla-h2,html body .body-content .cla .cla-p.center,html body .body-content .cla .cla-p{text-align:left !important;margin-left:0 !important;margin-right:0 !important;max-width:720px !important}
+html body .body-content .cla .cla-stats.cla-stats{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:0 28px !important;background:none !important;padding:0 !important;margin-top:28px !important}
+html body .body-content .cla .cla-stat.cla-stat,html body .body-content .cla .cla-award.cla-award,html body .body-content .cla .cla-fact.cla-fact{background:none !important;border:0 !important;border-top:1px solid #DCD3C3 !important;border-radius:0 !important;box-shadow:none !important;padding:16px 0 18px !important;text-align:left !important;grid-column:auto !important;min-height:0 !important}
+html body .body-content .cla .cla-stat strong{display:block;font-size:30px !important;line-height:1.1 !important;color:#141414 !important;text-align:left !important}
+html body .body-content .cla .cla-stat span{display:block;color:#5E574D !important;font-size:14px !important;text-align:left !important;margin-top:4px}
+html body .body-content .cla .cla-awards.cla-awards{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:0 28px !important;background:none !important;padding:0 !important}
+html body .body-content .cla .cla-award.cla-award{display:flex !important;align-items:baseline !important;gap:14px !important;padding:12px 0 !important}
+html body .body-content .cla .cla-award em{font-style:normal !important;color:#8A6420 !important;font-weight:700 !important;font-size:15px !important;min-width:44px}
+html body .body-content .cla .cla-award strong{color:#141414 !important;font-size:15px !important;font-weight:600 !important;text-align:left !important}
+html body .body-content .cla .cla-award.cla-award:before,html body .body-content .cla .cla-award.cla-award:after{display:none !important}
+html body .body-content .cla ul.cla-list{display:grid !important;grid-template-columns:repeat(2,1fr) !important;gap:0 28px !important}
+html body .body-content .cla ul.cla-list li{background:none !important;border:0 !important;border-top:1px solid #ECE4D6 !important;border-radius:0 !important;box-shadow:none !important;padding:12px 0 12px 26px !important;margin:0 !important}
+html body .body-content .cla .cla-facts.cla-facts{background:none !important;padding:0 !important;gap:0 28px !important}
+html body .body-content .cla .cla-fact span{color:#8A6420 !important}
+html body .body-content .cla .cla-fact p{color:#4A443C !important}
+html body .body-content .cla .cla-cta.cla-cta{background:none !important;border:0 !important;border-top:1px solid #DCD3C3 !important;border-radius:0 !important;box-shadow:none !important;padding:32px 0 8px !important;text-align:left !important}
+html body .body-content .cla .cla-cta h2,html body .body-content .cla .cla-cta p{text-align:left !important;margin-left:0 !important;margin-right:0 !important}
+html body .body-content .cla .cla-cta .cla-btns{justify-content:flex-start !important}
+html body .body-content .cla .cla-pills .cla-pill{background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;color:#C9A35B !important;font-size:14px !important;font-weight:600 !important;box-shadow:none !important}
+html body .body-content .cla .cla-pills .cla-pill+.cla-pill:before{content:"\00B7";margin:0 8px;color:#8A7F6E}
+@media(max-width:767px){html body .body-content .cla .cla-stats.cla-stats{grid-template-columns:1fr 1fr !important;gap:0 18px !important}html body .body-content .cla .cla-stat strong{font-size:24px !important}html body .body-content .cla .cla-awards.cla-awards,html body .body-content .cla ul.cla-list{grid-template-columns:1fr !important}}
+html body .body-content .cla ul.cla-list li{position:relative !important}
+html body .body-content .cla ul.cla-list li:before{position:absolute !important;left:0 !important;top:12px !important;margin:0 !important}
+html body .body-content .cla .cla-dark p,html body .body-content .cla p.cla-quote,html body .body-content .cla .cla-dark em{text-align:left !important}
+@media(max-width:767px){html body .body-content .cla .cla-pills{text-align:left !important}html body .body-content .cla .cla-pills .cla-pill{display:block !important;margin:0 0 4px !important}html body .body-content .cla .cla-pills .cla-pill+.cla-pill:before{display:none !important}}
+html body .cl-bo .cl-bo-stats div{background:none !important;border:0 !important;border-top:1px solid #DCD3C3 !important;border-radius:0 !important;padding:16px 0 4px !important;box-shadow:none !important}
+html body .cl-bo .cl-bo-stats{gap:0 28px !important}
+html body .cl-bo .cl-bo-stats b{font-size:32px !important}
+html body .cl-bo .cl-bo-tools a.dk{background:#fff !important;border-color:#ECE4D6 !important}
+html body .cl-bo .cl-bo-tools a.dk strong{color:#141414 !important}
+html body .cl-bo .cl-bo-tools a.dk span{color:#4A443C !important}
+html body .cl-bo .cl-bo-tools a.dk i{color:#8A6420 !important}
+html body .cl-bo p.k{display:none !important}
+html body .body-content .cl-leftcol.cl-leftcol{padding-left:0 !important}
+html body .body-content .cl-g-head.cl-g-head{padding-left:0 !important}
+html body .body-content .cl-g-grid>*{border-left-width:1px !important;border-left-color:#ECE4D6 !important}
+html body .body-content .cl-xsw-h{font-size:13px !important;color:#5E574D !important;margin:28px 0 6px !important;text-align:left !important}
+html body .body-content .cl-xsw{display:flex !important;flex-wrap:wrap !important;gap:0 !important;background:none !important;border:0 !important;border-bottom:1px solid #DCD3C3 !important;border-radius:0 !important;padding:0 !important;margin:0 0 28px !important;box-shadow:none !important}
+html body .body-content .cl-xsw a{display:flex !important;flex-direction:column !important;align-items:flex-start !important;background:none !important;border:0 !important;border-bottom:2px solid transparent !important;border-radius:0 !important;padding:10px 18px 12px 0 !important;margin:0 18px -1px 0 !important;color:#5E574D !important;text-decoration:none !important;box-shadow:none !important;width:auto !important;height:auto !important}
+html body .body-content .cl-xsw a.on{border-bottom-color:#141414 !important;color:#141414 !important}
+html body .body-content .cl-xsw a:hover{color:#141414 !important}
+html body .body-content .cl-xsw a span{display:block !important;color:inherit !important;text-align:left !important;font-size:16px !important;font-weight:700 !important;line-height:1.25 !important}
+html body .body-content .cl-xsw a span:first-child{display:none !important}
+html body .body-content .cl-xsw a span:last-child{font-size:12px !important;font-weight:500 !important;color:#6B6357 !important}
+html body .body-content .cl-xsw a span br{display:none !important}
+@media(max-width:767px){
+html:not(.cl-home) body .body-content .cl-bo-top.cl-bo-top,html:not(.cl-home) body .body-content section.cl-bo.cl-bo{padding-left:30px !important;padding-right:30px !important}
+html:not(.cl-home) body .body-content .new-basic-blog-overview-widget{padding-left:15px !important;padding-right:15px !important}
+html:not(.cl-home) body .body-content .new-basic-search-results-widget{padding-left:15px !important;padding-right:15px !important}
+}
+html:not(.cl-home) body .body-content span.main-title-1{display:none !important}
+html:not(.cl-home) body .body-content h2.main-title{text-align:left !important}
+html:not(.cl-home) body .body-content h2.main-title .main-title-2{color:#141414 !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph{background:#fff !important;color:#141414 !important;padding:0 !important;min-height:0 !important;border:1px solid #ECE4D6 !important;overflow:hidden;border-radius:22px !important;display:flex !important;flex-direction:column !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph:after,html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph:before{display:none !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph img.cl-hn-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0;margin:0;order:-1}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph .cl-hn-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph *{color:#141414 !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph .cl-hn-t{color:#4A443C !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph .cl-hn-go{color:#8A6420 !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph .cl-hn-tag{color:#8A6420 !important;background:transparent !important;padding:0 !important;font-size:13px !important;letter-spacing:0 !important;text-transform:none !important;border:0 !important}
+html:not(.cl-home) .cl-hn a.cl-hn-c.cl-ph .cl-hn-n{font-size:19px !important;font-weight:800 !important}
+/* header, menu, footer refresh (all pages) */
+html body .cl-strip p{color:#D8D0C2 !important;font-weight:500 !important;letter-spacing:0 !important}
+html body .cl-strip p .r{color:#C9A35B !important;font-weight:700 !important}
+html body .cl-strip p .g{color:#FBF8F3 !important;font-weight:600 !important}
+html body .cl-strip p .x{color:#B9B0A1 !important}
+html body .cl-strip p a{color:#C9A35B !important;font-weight:700 !important}
+@media(max-width:600px){html body .cl-strip p .r{display:none !important}html body .cl-strip p{font-size:12.5px !important;line-height:1.35 !important}html body .cl-strip{padding:7px 12px !important}}
+@media(min-width:1280px){html body [data-cl-header] .cl-burger.cl-burger{display:none !important}}
+#cl-panel.open{display:flex !important;flex-direction:column !important}
+#cl-panel>.cl-p-head{order:0}#cl-panel>ul{order:1}#cl-panel>.cl-call{order:2}#cl-panel>.cl-p-box.cl-p-box{order:3;margin-top:18px !important}
+#cl-panel>ul>li.cl-p-home{display:none !important}
+footer .cl-foot h4:after,footer .cl-foot h4:before{display:none !important}
+footer .cl-foot h4{margin-bottom:14px !important;font-size:16px !important;letter-spacing:0 !important}
+footer .cl-foot .in.in{max-width:1170px !important;padding-left:15px !important;padding-right:15px !important;box-sizing:border-box !important;margin-left:auto !important;margin-right:auto !important}
+footer .copyright-footer-widget.copyright-footer-widget{max-width:1170px !important;margin:0 auto !important;padding:22px 15px 0 !important;border-top:1px solid #2A2724 !important;float:none !important;box-sizing:border-box !important}
+footer .copyright-footer-widget .message-container{text-align:left !important;padding-left:0 !important;width:auto !important;float:none !important;color:#9C9385 !important;font-size:12px !important;line-height:1.6 !important;max-width:880px}
+footer .copyright-footer-widget .logo-container{text-align:left !important;float:none !important;padding-left:0 !important}
+footer ul.copyright-links{text-align:left !important;max-width:1170px !important;margin:14px auto 0 !important;padding:0 15px !important;box-sizing:border-box}
+footer ul.copyright-links li{color:#9C9385 !important}
+@media(max-width:767px){footer .cl-foot .in.in,footer .copyright-footer-widget.copyright-footer-widget,footer ul.copyright-links{padding-left:30px !important;padding-right:30px !important}}
+@media(max-width:767px){
+html:not(.cl-home) body .body-content .single-step-content-wrapper .main-container.container{padding-left:30px !important;padding-right:30px !important}
+html:not(.cl-home) body .body-content .featured-listings-semi-v2-widget .col-xs-12:has(>h1.title){padding-left:0 !important}
+}
+@media(min-width:992px){html body .cl-bo-top.cl-bo-hasph{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:48px;align-items:start}
+html body .cl-bo-top.cl-bo-hasph>*{grid-column:1}
+html body .cl-bo-top.cl-bo-hasph>figure.cl-bo-ph{grid-column:2;grid-row:1 / span 6;align-self:center}}
+html body figure.cl-bo-ph{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid #ECE4D6}
+html body figure.cl-bo-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+html body figure.cl-bo-ph figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,20,20,.78);color:#FBF8F3;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px}
+@media(max-width:991px){html body figure.cl-bo-ph{display:none}}
+@media(min-width:768px){html:not(.cl-home) body .body-content .container.cl-crumbs>section.cl-hn.cl-hn{padding-left:0 !important;padding-right:0 !important}}
+html:not(.cl-home) body .body-content .featured-listings-semi-v2-widget .col-xs-12:has(>h1.title){padding-left:0 !important}
+@media(min-width:768px) and (max-width:1199px){
+html:not(.cl-home) body .body-content>.container,html:not(.cl-home) body .body-content>div>.container.cl-crumbs{width:100% !important;max-width:none !important;padding-left:40px !important;padding-right:40px !important;box-sizing:border-box !important}
+html:not(.cl-home) body .body-content .cl-bo-top.cl-bo-top,html:not(.cl-home) body .body-content section.cl-bo.cl-bo{padding-left:40px !important;padding-right:40px !important;max-width:none !important}
+}
+@media(min-width:992px) and (max-width:1199px){
+html:not(.cl-home) body .body-content>.container,html:not(.cl-home) body .body-content>div>.container.cl-crumbs{padding-left:25px !important;padding-right:25px !important}
+html:not(.cl-home) body .body-content .cl-bo-top.cl-bo-top,html:not(.cl-home) body .body-content section.cl-bo.cl-bo{padding-left:25px !important;padding-right:25px !important}
+}
+@media(min-width:768px) and (max-width:1199px){footer .cl-foot .in.in,footer .copyright-footer-widget.copyright-footer-widget,footer ul.copyright-links{padding-left:40px !important;padding-right:40px !important;max-width:none !important}}
 </style>
 <script>(function(){
  if(document.documentElement.classList.contains('cl-home'))return;
@@ -362,10 +470,52 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   try{readable()}catch(e){}
   try{alignPairs()}catch(e){}
   try{alignMixed()}catch(e){}
+  try{deAI()}catch(e){}
   try{[].forEach.call(document.querySelectorAll('.blog-content-container *'),function(e){if(e.closest('a.cl-glow,button'))return;var v=rgb(getComputedStyle(e).color);if(v&&v[2]>v[0]+40&&v[2]>v[1]+25)e.style.setProperty('color',e.tagName==='A'?'#8A6420':'#4A443C','important');
     if(e.tagName==='P'&&!e.textContent.replace(/\u00a0/g,'').trim()&&!e.querySelector('img,iframe,video,br+br'))e.style.setProperty('display','none','important');
     if(e.tagName==='BR'&&e.previousSibling&&e.previousSibling.nodeName==='BR')e.style.setProperty('display','none','important')})}catch(e){}
   try{if(location.pathname.replace(/\/+$/,'').toLowerCase()==='/home-sold-guarantee'){var seenT={};[].forEach.call(document.querySelectorAll('.body-content h3,.body-content h4'),function(t){var k=t.textContent.trim();if(k==='Certainty'&&seenT[k])t.textContent='No more what-ifs';seenT[k]=1})}}catch(e){}
+ }
+
+ function deAI(){
+  var B=document.querySelector('.body-content');if(!B||document.documentElement.classList.contains('cl-home'))return;
+  var small=function(e){return parseFloat(getComputedStyle(e).fontSize)};
+  [].forEach.call(B.querySelectorAll('h1,h2'),function(h){
+   if(h.closest('[data-cl-header],footer,.cl-strip'))return;var hs=small(h);
+   var k=h.previousElementSibling;
+   if(k&&/^(P|SPAN|DIV|SMALL|STRONG|B|H6|H5)$/.test(k.tagName)&&!k.querySelector('a,img,input,button,svg,iframe')){var t=k.textContent.trim();var kf=(k.children.length===1&&k.firstElementChild.textContent.trim()===t)?k.firstElementChild:k;if(t.length>0&&t.length<=48&&small(kf)<=15&&hs>=small(kf)*1.6&&k.getBoundingClientRect().height<44)k.classList.add('cl-nokick')}
+   var f=h.firstElementChild;
+   if(f&&h.textContent.trim().length>f.textContent.trim().length+3&&h.textContent.trim().indexOf(f.textContent.trim())===0&&/^(SPAN|SMALL|B|STRONG|EM)$/.test(f.tagName)&&getComputedStyle(f).display==='block'&&small(f)<=15&&f.textContent.trim().length<=48)f.classList.add('cl-nokick');
+  });
+  // decorative gold bars under headings
+  [].forEach.call(B.querySelectorAll('p,div,span,hr'),function(e){if(e.children.length||e.textContent.replace(/\u00a0/g,'').trim())return;var r=e.getBoundingClientRect();if(r.width>0&&r.width<=90&&r.height>0&&r.height<=6){var p=e.previousElementSibling;if(p&&/^H[1-4]$/.test(p.tagName))e.classList.add('cl-nokick')}});
+  // section headings: one left edge, except heading blocks that introduce a form or sit inside dark/hero/card blocks
+  [].forEach.call(B.querySelectorAll('h2'),function(h){
+   if(getComputedStyle(h).textAlign!=='center'||h.closest('.cl-k-dark.cla-hero,.cla-hero,.cla-cta,.cl-strip,[data-cl-header]'))return;
+   for(var a=h.parentElement;a&&a!==B;a=a.parentElement){var c=getComputedStyle(a);var m=(c.backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(m.length>=3&&(m[3]===undefined||m[3]>.5)&&(m[0]+m[1]+m[2])<200)return;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'&&a.getBoundingClientRect().width<900)return}
+   var near=function(x){for(var n=x.nextElementSibling,i=0;n&&i<3;n=n.nextElementSibling,i++){if(n.matches('form,input')||n.querySelector('form,input[type=email],input[type=text]'))return true;if(/^H[12]$/.test(n.tagName))return false}return false};
+   if(near(h)||(h.parentElement.children.length<5&&near(h.parentElement))||(h.closest('.row')&&h.closest('.row').children.length<4&&h.closest('.row').parentElement.children.length<4&&near(h.closest('.row'))))return;
+   h.style.setProperty('text-align','left','important');h.classList.add('cl-lefth');var hp=h.parentElement,hpc=getComputedStyle(hp);if(parseFloat(hpc.paddingLeft)>0&&parseFloat(hpc.paddingLeft)<=12&&hpc.backgroundColor==='rgba(0, 0, 0, 0)')hp.style.setProperty('padding-left','0','important');
+   for(var n=h.nextElementSibling,i=0;n&&i<3&&!/^H[1-3]$/.test(n.tagName);n=n.nextElementSibling,i++){if(/^(P|DIV)$/.test(n.tagName)&&getComputedStyle(n).textAlign==='center'&&!n.querySelector('img,form,a.btn,button')){n.style.setProperty('text-align','left','important');n.style.setProperty('margin-left','0','important')}}
+  });
+  // inside a block whose heading is now left-aligned, centred body text follows it
+  [].forEach.call(B.querySelectorAll('h2.cl-lefth'),function(h){var w=h.closest('.cl-k-title')||h.closest('.content-container')||h.parentElement;var stop=h.closest('.row.text-widget')||w;[].forEach.call(stop.querySelectorAll('p,h3,h4,h5,strong,span,div,li'),function(e){if(e.closest('form,.form-bg1,.cla-hero,.cl-strip,button,a,.cl-k-dark.cl-hero'))return;var cs=getComputedStyle(e);if((cs.display==='flex'||cs.display==='grid')&&/center/.test(cs.justifyContent)&&!e.querySelector('form,input'))e.style.setProperty('justify-content','flex-start','important');if(e.tagName==='DIV'&&parseFloat(cs.maxWidth)>=400&&parseFloat(cs.maxWidth)<1000&&cs.marginLeft===cs.marginRight&&parseFloat(cs.marginLeft)>20&&!e.closest('form')){e.style.setProperty('margin-left','0','important')}if(e.querySelector('img,iframe,form,input'))return;if(cs.textAlign!=='center')return;var bg=getComputedStyle(e).backgroundColor;e.style.setProperty('text-align','left','important')})});
+  // exclusive-list switcher: plain tabs instead of dark circles
+  [].forEach.call(B.querySelectorAll('p'),function(p){if(p.textContent.trim()!=='All exclusive lists')return;var d=p.nextElementSibling;if(!d||d.querySelectorAll('a').length<3||d.classList.contains('cl-xsw'))return;d.removeAttribute('style');d.className='cl-xsw';p.className='cl-xsw-h';p.removeAttribute('style');[].forEach.call(d.querySelectorAll('br'),function(b){b.replaceWith(' ')});[].forEach.call(d.querySelectorAll('*'),function(e){e.removeAttribute('style');e.classList.remove('cl-k-keepdark','cl-k-dark')});[].forEach.call(d.querySelectorAll('a'),function(a){if(a.getAttribute('href').toLowerCase().replace(/\/+$/,'')===location.pathname.toLowerCase().replace(/\/+$/,''))a.classList.add('on')})});
+  // centred narrow paragraphs under a left heading: same left edge
+  [].forEach.call(B.querySelectorAll('p'),function(p){var c=getComputedStyle(p);if(c.textAlign==='center'||p.closest('form,.cla-hero,.cl-strip,.form-bg1'))return;var ml=parseFloat(c.marginLeft);if(!(ml>20&&Math.abs(ml-parseFloat(c.marginRight))<4))return;var q=p.previousElementSibling;if(!q||!/^H[1-4]$/.test(q.tagName)||getComputedStyle(q).textAlign==='center')return;p.style.setProperty('margin-left','0','important')});
+  // centred sub-headings between left-aligned paragraphs read as stray; align them with the text
+  [].forEach.call(B.querySelectorAll('h3,h4'),function(h){if(getComputedStyle(h).textAlign!=='center'||h.closest('form,.form-bg1,.cla-hero,.cla-cta,.cl-strip,.sidebar-widget'))return;var p=h.previousElementSibling,n=h.nextElementSibling;var L=function(e){return e&&e.tagName==='P'&&getComputedStyle(e).textAlign!=='center'&&e.textContent.trim().length>40};if(L(p)||L(n))h.style.setProperty('text-align','left','important')});
+  // neighbourhood cards on inner pages: same photo cards as the homepage
+  try{var NP={'east-credit-heartland':1,'meadowvale-village':1,'meadowvale':1,'streetsville':1,'churchill-meadows':1,'central-erin-mills':1,'lisgar':1,'creditview':1,'hurontario':1},NC='https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@13af5e8/neighbourhoods/';
+   [].forEach.call(B.querySelectorAll('section.cl-hn a.cl-hn-c'),function(a){var sl=(a.getAttribute('href')||'').replace(/^.*\//,'').toLowerCase();if(!NP[sl]||a.classList.contains('cl-ph'))return;var body=document.createElement('span');body.className='cl-hn-body';while(a.firstChild)body.appendChild(a.firstChild);var im=document.createElement('img');im.className='cl-hn-img';im.loading='lazy';im.alt=(a.querySelector('.cl-hn-n')||a).textContent.trim();im.src=NC+sl+'-1080.jpg';a.appendChild(im);a.appendChild(body);a.classList.add('cl-ph')});}catch(e){}
+  // centred narrow text columns sit on the page's left edge instead
+  [].forEach.call(B.querySelectorAll('.content-container.col-xs-12'),function(c){var cs=getComputedStyle(c);if(window.innerWidth<768&&parseFloat(cs.maxWidth)===1200&&c.getBoundingClientRect().left<20){c.style.setProperty('padding-left',(30-c.getBoundingClientRect().left)+'px','important');c.style.setProperty('padding-right',(30-c.getBoundingClientRect().left)+'px','important')}
+   if(window.innerWidth>=1200&&parseFloat(cs.maxWidth)===1200&&Math.round(parseFloat(cs.paddingLeft))===24){c.style.setProperty('max-width','1170px','important');c.style.setProperty('padding-left','15px','important');c.style.setProperty('padding-right','15px','important')}});
+  [].forEach.call(B.querySelectorAll('.text-widget div,.custom-html-widget div,.form-bg1'),function(d){if(d.closest('.cla-hero,.cl-strip,.cl-bo,.sidebar-widget,[data-cl-header]'))return;var c=getComputedStyle(d),mw=parseFloat(c.maxWidth);if(!(mw>=480&&mw<1160))return;if(c.backgroundColor!=='rgba(0, 0, 0, 0)'&&!d.classList.contains('form-bg1'))return;var p=d.parentElement.getBoundingClientRect(),r=d.getBoundingClientRect();if(p.width<r.width+24)return;var L=r.left-p.left,R=p.right-r.right;if(L<12||Math.abs(L-R)>24)return;d.style.setProperty('margin-left','0','important');d.style.setProperty('margin-right','auto','important');if(parseFloat(c.paddingLeft)<=12&&!d.classList.contains('form-bg1'))d.style.setProperty('padding-left','0','important');d.classList.add('cl-leftcol')});
+  var TX={'what is my home worth?':'What’s my home worth?','get my pricing strategy':'Get my pricing strategy','thinking of selling?':'Thinking of selling?','how pardeep sells your home':'How Pardeep sells your home','12 services, one listing plan':'12 services, one listing plan','awards & achievements':'Awards and achievements','get the guarantee details':'Get the guarantee details','free home evaluation':'Free home evaluation','book an appointment':'Book an appointment','contact pardeep':'Contact Pardeep','send pardeep my wish list':'Send Pardeep my wish list'};
+  [].forEach.call(B.querySelectorAll('a,button,h1,h2,h3,h4,span,strong'),function(e){if(e.children.length&&!(e.children.length===1&&e.firstElementChild.classList.contains('cl-nokick')))return;[].forEach.call(e.childNodes,function(n){if(n.nodeType===3){var k=n.nodeValue.trim().toLowerCase();if(TX[k])n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),TX[k])}})});
+  [].forEach.call(B.querySelectorAll('b,em,span,i,div,strong,p'),function(e){if(e.children.length||e.classList.contains('cl-num'))return;var t=e.textContent.trim();if(!/^0?\d{1,2}\.?$/.test(t))return;var r=e.getBoundingClientRect();if(r.width<20||r.width>64||Math.abs(r.width-r.height)>8)return;var c=getComputedStyle(e);if(parseFloat(c.borderTopLeftRadius)<r.width/2-2&&c.borderRadius.indexOf('%')<0)return;e.classList.add('cl-num');e.textContent=t.replace(/^0/,'').replace(/\.$/,'')});
  }
  // guide pages on phones: bring the report form up under the title and photo
  function moveForm(){
@@ -399,6 +549,7 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   var h1=bc.querySelector('h1');var crumbs=bc.querySelector('.cl-crumbs');
   var top=mk('<div class="cl-bo-top"><p class="k">Buying a home</p><p class="lead">Search every MLS&#174; listing in Mississauga and the GTA below, or let Pardeep do the searching for you. From first homes to move-up detached, you get a clear budget, early access to new listings, and a plan for the offer.</p><div class="cl-bo-btns"><a class="g" href="#cl-bo-search">Search homes</a><a class="k2" href="/exclusive-lists">Join an exclusive list</a><a class="w" href="tel:4166293480">Call or text 416-629-3480</a></div></div>');
   if(h1){h1.classList.add('cl-bo-h1');top.insertBefore(h1,top.querySelector('.lead'))}
+  if(top.querySelector('.lead')&&/Search every MLS/.test(top.textContent)){var fg=document.createElement('figure');fg.className='cl-bo-ph';fg.innerHTML='<img src="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@82c0f61/listings-photos/matlock-living-1600.jpg" srcset="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@82c0f61/listings-photos/matlock-living-800.jpg 800w, https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@82c0f61/listings-photos/matlock-living-1600.jpg 1600w" sizes="(max-width: 991px) 100vw, 520px" alt="Living room at 27 Matlock Avenue, Mississauga" loading="eager"><figcaption>Listed by Pardeep: 27 Matlock Avenue</figcaption>';top.classList.add('cl-bo-hasph');top.appendChild(fg)}
   bc.insertBefore(top,crumbs?crumbs.nextSibling:bc.firstChild);
   var kids=[].slice.call(bc.children),search=null,wish=null;
   kids.forEach(function(c){if(/Can.t find it/i.test(c.textContent))wish=c;else if(c!==top&&c!==crumbs&&c.querySelector('[id^="widget-"]')&&!search)search=c});
@@ -479,7 +630,7 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
    [].forEach.call(c.querySelectorAll('.find-home-worth-title .word'),function(w,i){if(i>0)w.textContent=w.textContent.toLowerCase()});
    var sub=c.querySelector('.find-home-worth-subtitle');if(sub)sub.textContent='Enter your address to see what your home could sell for today, based on recent sales near you.';
    var n=document.createElement('p');n.className='cl-hv-note';n.textContent='Free, no obligation, about 30 seconds.';c.appendChild(n);
-   var f=document.createElement('div');f.className='cl-hv-ph';f.innerHTML='<img src="https://photos.alphotoscdn.com/file/al-photos-s3/TREB_RESO/W14097114/840657f4-1d0b-4138-a708-f0812d003835.webp" alt="6318 Camgreen Circle, Mississauga, sold by Pardeep Jassi" loading="lazy"><span>Sold by Pardeep: 6318 Camgreen Circle</span>';c.appendChild(f);
+   var f=document.createElement('div');f.className='cl-hv-ph';f.innerHTML='<img src="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@82c0f61/listings-photos/camgreen-ext-1600.jpg" alt="6318 Camgreen Circle, Mississauga, sold by Pardeep Jassi" loading="lazy"><span>Sold by Pardeep: 6318 Camgreen Circle</span>';c.appendChild(f);
   });
  }
  // /sellers: overview of how selling with Pardeep works, under the home value block
@@ -535,7 +686,7 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
   var k=document.createElement('p');k.className='cl-hv-k';k.textContent='StreetMatch alerts';st.insertBefore(k,st.firstChild);
   if(t)t.textContent='Know when homes on your street list or sell';
   if(sub){sub.textContent='Enter your street or address. When a home nearby lists or sells, you get an email with the price.';if(iw)st.insertBefore(sub,iw)}
-  var f=document.createElement('div');f.className='cl-hv-ph';f.innerHTML='<img src="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@e538a9d/Pardeep_Oct2026_email_images/27-matlock-front.jpg" alt="27 Matlock Avenue, Mississauga, listed by Pardeep Jassi" loading="lazy"><span>Listed by Pardeep: 27 Matlock Avenue</span>';st.appendChild(f);
+  var f=document.createElement('div');f.className='cl-hv-ph';f.innerHTML='<img src="https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@82c0f61/listings-photos/matlock-ext-1600.jpg" alt="27 Matlock Avenue, Mississauga, listed by Pardeep Jassi" loading="lazy"><span>Listed by Pardeep: 27 Matlock Avenue</span>';st.appendChild(f);
  }
  // red label pills on custom pages: brand gold instead
  function redPills(){ [].forEach.call(document.querySelectorAll('.body-content span,.body-content div,.body-content p,.body-content a'),function(e){
@@ -637,5 +788,19 @@ html body .body-content .cl-lite.cl-lite :has(> .cl-lite-card){gap:16px !importa
  }
  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
  window.addEventListener('load',function(){setTimeout(run,600)});
+})();</script>
+<script>(function(){
+ function chrome26(){
+  try{var r=document.querySelector('.cl-strip .r');if(r&&/NO GIMMICKS/.test(r.textContent))r.textContent='No gimmicks.';
+}catch(e){}
+  try{var P=document.getElementById('cl-panel');if(P&&!P.dataset.cl26){var ul=P.querySelector(':scope>ul');if(ul){P.dataset.cl26=1;var want=['buy','sell','listings','exclusive lists','communities','blog','about','contact'];var items=[].slice.call(ul.children);var key=function(li){var a=li.querySelector('a,button,span');return (a?a.textContent:li.textContent).replace(/[+▾⌄]/g,'').trim().toLowerCase().split('\n')[0].trim()};
+    items.forEach(function(li){if(key(li)==='home')li.classList.add('cl-p-home')});
+    want.forEach(function(w){items.forEach(function(li){if(key(li)===w)ul.appendChild(li)})});
+}}}catch(e){}
+  try{var T={'communities':'Areas','useful links':'Buy and sell','information':'Pardeep'};[].forEach.call(document.querySelectorAll('footer .cl-foot h4'),function(h){var k=h.textContent.trim().toLowerCase();if(T[k])h.textContent=T[k]});
+   [].forEach.call(document.querySelectorAll('footer .cl-foot a'),function(a){if(a.textContent.trim()==='Contact Us')a.textContent='Contact';if(a.textContent.trim()==='Real Estate Blog')a.textContent='Blog'});}catch(e){}
+ }
+ if(document.readyState!=='loading')chrome26();else document.addEventListener('DOMContentLoaded',chrome26);
+ window.addEventListener('load',function(){chrome26();setTimeout(chrome26,1200)});
 })();</script>
 <!-- /cl-redesign-2026 -->

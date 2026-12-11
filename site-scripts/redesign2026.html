@@ -804,4 +804,45 @@ html body #custom-modal .forgot-password span{color:#8A6420 !important;font-weig
  if(document.readyState!=='loading')chrome26();else document.addEventListener('DOMContentLoaded',chrome26);
  window.addEventListener('load',function(){chrome26();setTimeout(chrome26,1200)});
 })();</script>
+<!-- cl-mailhint: email typo suggestion on every form (Dec 11 2026). Undo: remove from here to /cl-mailhint. -->
+<style id="cl-mailhint-style">
+html body .cl-mailhint{display:block;width:100%;margin:6px 0 2px;font-size:14px;line-height:1.4;color:#5E574D;text-align:left;font-weight:500}
+html body .cl-mailhint button{all:unset;cursor:pointer;color:#8A6420;font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+html body .cl-mailhint button:focus-visible{outline:2px solid #8A6420;outline-offset:2px;border-radius:4px}
+html body .cl-mailhint[hidden]{display:none}
+</style>
+<script>(function(){
+ /* cl-mailhint (Dec 11 2026): on any email field, suggests a fix for common typos ("Did you mean name@gmail.com?").
+    Only a suggestion: never blocks or submits the form, never changes the field unless the visitor taps the suggestion. */
+ var DOM=['gmail.com','hotmail.com','hotmail.ca','yahoo.com','yahoo.ca','outlook.com','icloud.com','live.com','live.ca','msn.com','me.com','aol.com','rogers.com','bell.net','sympatico.ca','shaw.ca','telus.net','protonmail.com','proton.me','cogeco.ca','videotron.ca','mail.com','ymail.com','email.com','mac.com','gmx.com','gmx.ca','zoho.com','fastmail.com','hey.com','inbox.com','outlook.ca','yandex.com'];
+ var FIX={'gmail.ca':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmail.comm':'gmail.com','gmail.cmo':'gmail.com','gmailcom':'gmail.com','gamil.com':'gmail.com','gmial.com':'gmail.com','gmal.com':'gmail.com','gmaill.com':'gmail.com','gnail.com':'gmail.com','gmaul.com':'gmail.com','glmail.com':'gmail.com','jgmail.com':'gmail.com','gmil.com':'gmail.com','gmai.com':'gmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.con':'hotmail.com','hotmil.com':'hotmail.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yhoo.com':'yahoo.com','yahoo.co':'yahoo.com','yahoo.con':'yahoo.com','outlok.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','iclod.com':'icloud.com','iclud.com':'icloud.com','icloud.co':'icloud.com','icoud.com':'icloud.com'};
+ function lev(a,b){var m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;var p=[],i,j;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var c=[i];for(j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+ function suggest(v){
+  var raw=v,t=v.trim().replace(/^[^a-z0-9]+/i,'').replace(/\s+/g,'').replace(/,/g,'.').replace(/\.+$/,'');
+  var at=t.split('@');if(at.length!==2||!at[0]||!at[1])return null;
+  var name=at[0],d=at[1].toLowerCase();
+  if(DOM.indexOf(d)>-1)return t!==raw.trim()?name+'@'+d:null;
+  if(FIX[d])return name+'@'+FIX[d];
+  var dot=d.lastIndexOf('.'),sld=dot>0?d.slice(0,dot):d,tld=dot>0?d.slice(dot+1):'',BAD=['co','con','cm','om','cmo','comm','vom','xom','coom','cim','cpm'];
+  var same=DOM.filter(function(x){return x.slice(0,x.lastIndexOf('.'))===sld});
+  if(same.length){if(BAD.indexOf(tld)>-1)return name+'@'+same[0];if(/^[a-z]{2,6}$/.test(tld))return t!==raw.trim()?name+'@'+d:null}
+  var best=null,bd=9;DOM.forEach(function(x){var k=lev(d,x);if(k<bd){bd=k;best=x}});
+  if(best&&(bd===1&&d.length>=6||bd===2&&d.length>=8))return name+'@'+best;
+  if(t!==raw.trim()&&/\.[a-z]{2,}$/i.test(d))return name+'@'+d;
+  return null;
+ }
+ function isMail(el){if(!el||el.tagName!=='INPUT')return false;var ty=(el.type||'').toLowerCase();if(ty==='email')return true;if(ty!=='text'&&ty!=='')return false;return /e-?mail/i.test((el.name||'')+' '+(el.id||'')+' '+(el.placeholder||'')+' '+(el.getAttribute('aria-label')||''))}
+ function hintFor(el){var h=el.nextElementSibling;if(h&&h.classList.contains('cl-mailhint'))return h;h=document.createElement('div');h.className='cl-mailhint';h.setAttribute('aria-live','polite');h.hidden=true;el.insertAdjacentElement('afterend',h);return h}
+ function check(el){
+  var s=suggest(el.value||''),h=el.nextElementSibling&&el.nextElementSibling.classList.contains('cl-mailhint')?el.nextElementSibling:null;
+  if(!s){if(h){h.hidden=true;h.textContent=''}return}
+  h=hintFor(el);h.textContent='Did you mean ';var b=document.createElement('button');b.type='button';b.textContent=s;
+  b.addEventListener('click',function(){var set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(el,s);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));h.hidden=true;h.textContent='';el.focus()});
+  h.appendChild(b);h.appendChild(document.createTextNode('?'));h.hidden=false;
+ }
+ document.addEventListener('focusout',function(e){try{if(isMail(e.target))check(e.target)}catch(x){}},true);
+ document.addEventListener('input',function(e){try{var el=e.target;if(isMail(el)){var h=el.nextElementSibling;if(h&&h.classList.contains('cl-mailhint')&&!h.hidden)check(el)}}catch(x){}},true);
+ window.clMailSuggest=suggest;
+})();</script>
+<!-- /cl-mailhint -->
 <!-- /cl-redesign-2026 -->

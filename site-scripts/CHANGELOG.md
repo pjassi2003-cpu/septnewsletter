@@ -135,3 +135,10 @@ Built and checked offline against a full capture of the live site (105 pages, de
 - Bug (spotted by Pardeep): on /listings the pagination showed "Step 1 ... Step 5" and 364 looked different. The shared layer's numbered-circle script (turns round 1-2 digit badges into "Step N") was also catching the round pagination buttons.
 - Fix: that script now skips anything inside a pagination container or nav (`e.closest('[class*="paginat"],nav')`). One-line change in redesign2026.html; nothing else in the body changed.
 - New live body: site-scripts/body-2026-12-11-live.txt (body-2026-12-10-live.txt kept as the previous version / backup).
+
+## Dec 11: email typo suggestion on every form ("Did you mean name@gmail.com?")
+- Why (Pardeep): bounced emails from small typos (glmail, gmaul, gmail.ca, a stray "?") were found weeks later in the CRM. Catch them while the visitor is still on the form.
+- What: new `cl-mailhint` block inside the shared layer (redesign2026.html, just before `/cl-redesign-2026`; source also in site-scripts/cl-mailhint.html). When an email field loses focus, it checks the domain against common providers and a typo list and shows one line under the field: "Did you mean name@gmail.com?". Tapping it fixes the field. It never blocks, submits or changes the form on its own. Works on every page and pop-up (event delegation), including Sell With Certainty, sign-up, contact and open house sign-in forms.
+- Tested offline on 50 addresses: real CRM bounces fixed (glmail, gmaul, jgmail, gmail.ca, leading ?), and no false alarms on real domains (hotmail.fr, yahoo.co.uk, dal.ca, gegroup.ca, email.com, mac.com, telus.net).
+- Style: 14px stone text, deep gold underlined suggestion (passes contrast), left-aligned under the field.
+- New live body: site-scripts/body-2026-12-11b-live.txt (body-2026-12-11-live.txt is the backup). Undo: remove the cl-mailhint block.

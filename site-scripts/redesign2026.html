@@ -833,12 +833,15 @@ html body .cl-mailhint[hidden]{display:none}
  }
  function isMail(el){if(!el||el.tagName!=='INPUT')return false;var ty=(el.type||'').toLowerCase();if(ty==='email')return true;if(ty!=='text'&&ty!=='')return false;return /e-?mail/i.test((el.name||'')+' '+(el.id||'')+' '+(el.placeholder||'')+' '+(el.getAttribute('aria-label')||''))}
  function hintFor(el){var h=el.nextElementSibling;if(h&&h.classList.contains('cl-mailhint'))return h;h=document.createElement('div');h.className='cl-mailhint';h.setAttribute('aria-live','polite');h.hidden=true;el.insertAdjacentElement('afterend',h);return h}
+ function bg(e){for(;e&&e!==document.documentElement;e=e.parentElement){var m=getComputedStyle(e).backgroundColor.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>0.5))return m}return [251,248,243]}
+ function tone(h,b){var c=bg(h.parentElement),dark=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255<0.45;
+  h.style.setProperty('color',dark?'#FBF8F3':'#5E574D','important');b.style.setProperty('color',dark?'#C9A35B':'#8A6420','important')}
  function check(el){
   var s=suggest(el.value||''),h=el.nextElementSibling&&el.nextElementSibling.classList.contains('cl-mailhint')?el.nextElementSibling:null;
   if(!s){if(h){h.hidden=true;h.textContent=''}return}
   h=hintFor(el);h.textContent='Did you mean ';var b=document.createElement('button');b.type='button';b.textContent=s;
   b.addEventListener('click',function(){var set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(el,s);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));h.hidden=true;h.textContent='';el.focus()});
-  h.appendChild(b);h.appendChild(document.createTextNode('?'));h.hidden=false;
+  h.appendChild(b);h.appendChild(document.createTextNode('?'));h.hidden=false;tone(h,b);
  }
  document.addEventListener('focusout',function(e){try{if(isMail(e.target))check(e.target)}catch(x){}},true);
  document.addEventListener('input',function(e){try{var el=e.target;if(isMail(el)){var h=el.nextElementSibling;if(h&&h.classList.contains('cl-mailhint')&&!h.hidden)check(el)}}catch(x){}},true);

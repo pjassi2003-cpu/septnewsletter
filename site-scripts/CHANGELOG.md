@@ -130,3 +130,8 @@ Built and checked offline against a full capture of the live site (105 pages, de
 - Mississauga: 408 sales, avg $932,521, median $855,000, 889 new listings, 2,067 active, SNLR trend 36.7%, 37 days, 96% SP/LP; HPI composite $853,300 (-4.4%), detached $1,230,500 (-4.7%), attached $855,700 (-4.6%), townhouse $670,100 (-7.3%), apartment $473,900 (-9.0%). GTA: 4,471 sales (-9.9%), avg $991,853 (-4.6%), 10,207 new listings (-8.4%), 35 days.
 - Sources: TRREB release text and the Dec 5 Market Watch email draft (checked against the PDF); per-type days and HPI from a copy of the TRREB tables (viewhomes.ca), matching every overlapping figure. The PDF itself could not be opened from this session.
 - Backup of the October widget HTML: builder localStorage cl_bak_marketwatch_20261210.
+
+## Dec 11: listing page numbers no longer turned into "Step 1, Step 2"
+- Bug (spotted by Pardeep): on /listings the pagination showed "Step 1 ... Step 5" and 364 looked different. The shared layer's numbered-circle script (turns round 1-2 digit badges into "Step N") was also catching the round pagination buttons.
+- Fix: that script now skips anything inside a pagination container or nav (`e.closest('[class*="paginat"],nav')`). One-line change in redesign2026.html; nothing else in the body changed.
+- New live body: site-scripts/body-2026-12-11-live.txt (body-2026-12-10-live.txt kept as the previous version / backup).

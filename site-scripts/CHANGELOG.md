@@ -1,3 +1,10 @@
+# Dec 11 2026, evening - open house sign-in pages: form lined up with the listing banner
+- Problem: on desktop and small laptops (992px and up) the listing banner sat on the page's left edge while the sign-in form was centred, so the two did not line up. On phones and tablets the banner was 12px narrower than the form.
+- Fix: per-page Head Content (Page Builder > page settings > Advanced Settings), new `<style id="cl-oh-align">` appended after the existing kiosk reset script (script untouched). Form column set to the banner's left edge and width (778px column = 748px card); below 992px the banner's 12px right padding removed; form dropdowns given the same 12px radius, border colour and 16px text as the text fields.
+- Pages: 484214 /open-house-6050-bidwell, 483559 /open-house-27-matlock, 483548 /open-house-1125-ivandale. Body Custom Script not changed. No form Source, Lead Type or Tags touched; nothing submitted.
+- Backups: builder localStorage keys cl_oh_head_backup_<pageId>_20261211 (Head Content before the change). Undo: delete the cl-oh-align style block.
+- Checked live: banner and form edges match at 390, 768, 1024 and desktop; no sideways scroll; dropdown opens fine; sign-in pop-up looks right (nothing typed).
+
 # Dec 10 2026, 11:00 - homepage About Pardeep card (live, commit 58f0f54)
 - New description (search friendly): Mississauga real estate agent with Century 21 People's Choice Realty; sellers and buyers; areas East Credit, Heartland, Meadowvale, Streetsville, Churchill Meadows. Replaces the 'helps families' wording.
 - Added the line 'Your Home Sold Guaranteed or We'll Buy It*' with '*Conditions apply. Ask Pardeep for details.'

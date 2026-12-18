@@ -396,8 +396,10 @@ html body .cl-fab .cl-fab-btn{width:48px !important;height:48px !important;min-w
 html body .cl-fab.cl-fab-away{opacity:0 !important;transform:translateY(24px) !important;pointer-events:none !important}
 html body .filters-container.filters-container{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
 html body .filters-container .filter-wrapper:not(.common-filter-wrapper):not(.more-filters-container),html body .filters-container .filter-wrapper .filter-button{width:100% !important;max-width:none !important}
-html body .copyright-footer-widget{padding-left:0 !important;padding-right:0 !important}
-html body .copyright-footer-widget .message-container{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;width:100% !important;text-align:left !important}
+html body footer .copyright-footer-widget.copyright-footer-widget.copyright-footer-widget{margin-left:0 !important;margin-right:0 !important;max-width:none !important;width:100% !important}
+html body footer ul.copyright-links.copyright-links > li{padding-bottom:0 !important;margin-bottom:0 !important}
+html body footer ul.copyright-links.copyright-links{padding-bottom:24px !important}
+html body footer .copyright-footer-widget .message-container.message-container{padding-left:0 !important;padding-right:0 !important;margin-left:0 !important;width:100% !important;text-align:left !important}
 html body ul.copyright-links{justify-content:flex-start !important;gap:0 20px !important;padding-left:0 !important;margin-left:0 !important}
 html body ul.copyright-links > li:not(:first-child):nth-child(odd){display:none !important}
 html body ul.copyright-links > li.copyright-co{flex:0 0 100%;text-align:left !important;padding-left:0 !important}
@@ -871,6 +873,7 @@ html.cl-home body .body-content{padding-bottom:72px !important}
   if(path==='/listings/our-portfolio'){[].forEach.call(document.querySelectorAll('.featured-listings-v2-widget .main-title'),function(h){var a=h.querySelector('.main-title-1'),b=h.querySelector('.main-title-2');if(b&&b.textContent.trim()==='Listings'){b.textContent='Pardeep\u2019s listings';if(a)a.style.setProperty('display','none','important')}})}
   // listing carousels: no repeated cards when there are fewer listings than fit; re-measure after the layout settles
   try{if(window.jQuery)jQuery('.featured-listings-v2-widget .listings-carousel').each(function(){var c=jQuery(this),o=c.data('owl.carousel');if(!o||this.dataset.cl18)return;this.dataset.cl18=1;var real=c.find('.owl-item:not(.cloned)').length,per=(o.settings&&o.settings.items)||o.options.items||1;if(real<=per){o.options.loop=false;if(o.options.responsive)Object.keys(o.options.responsive).forEach(function(k){o.options.responsive[k].loop=false})}c.trigger('refresh.owl.carousel')})}catch(e){}
+  [].forEach.call(document.querySelectorAll('footer li.copyright-co'),function(li){var n=li.lastChild;while(n&&n.nodeType===3&&!n.nodeValue.trim())n=n.previousSibling;if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/\s*\|\s*$/,'');else if(n&&n.nodeType===1&&/\|\s*$/.test(n.textContent)&&!n.children.length)n.textContent=n.textContent.replace(/\s*\|\s*$/,'')});
   // recently sold strip: arrows instead of a scrollbar
   [].forEach.call(document.querySelectorAll('.cl-js-grid'),function(g){var nv=g.nextElementSibling;if(!nv||!nv.classList.contains('cl-js-nav')){nv=document.createElement('div');nv.className='cl-js-nav';nv.innerHTML='<button type="button" class="cl-jsb" aria-label="Previous homes">&#8249;</button><button type="button" class="cl-jsb" aria-label="Next homes">&#8250;</button>';g.parentNode.insertBefore(nv,g.nextSibling);var bs=nv.querySelectorAll('button');bs[0].addEventListener('click',function(){g.scrollBy({left:-g.clientWidth*.9,behavior:'smooth'})});bs[1].addEventListener('click',function(){g.scrollBy({left:g.clientWidth*.9,behavior:'smooth'})});g.addEventListener('scroll',function(){upd()},{passive:true});}
    function upd(){var b=nv.querySelectorAll('button');var over=g.scrollWidth>g.clientWidth+4;nv.classList.toggle('cl-hide',!over);b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}upd()});

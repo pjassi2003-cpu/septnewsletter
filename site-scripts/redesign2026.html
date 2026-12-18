@@ -804,6 +804,8 @@ html body #custom-modal .forgot-password span{color:#8A6420 !important;font-weig
  }
  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
  window.addEventListener('load',function(){setTimeout(run,600)});
+ // the neighbourhood band is added later by cl-hoodnav: style it the moment it appears, before it is painted (Dec 18)
+ try{if(window.MutationObserver){var hnMo=new MutationObserver(function(){if(document.querySelector('.body-content section.cl-hn:not(.cl-hn-ready)')){try{run()}catch(e){}}});hnMo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){hnMo.disconnect()},15000)}}catch(e){}
 })();</script>
 <script>(function(){
  function chrome26(){

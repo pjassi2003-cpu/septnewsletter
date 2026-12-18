@@ -410,7 +410,7 @@ html body .filters-container .filter-wrapper .filter-button{text-overflow:clip !
 @media(min-width:1200px){html body .body-content .new-basic-search-results-widget{max-width:1140px !important;margin-left:auto !important;margin-right:auto !important}html body .body-content .new-basic-search-results-widget .col-lg-3.col-md-4{width:33.3333% !important}}
 @media(min-width:768px) and (max-width:1199px){
 html.cl-home body .container:has(> .row > [id^=widget-] > .featured-listings-v2-widget){width:100% !important;max-width:100% !important;padding-left:40px !important;padding-right:40px !important;box-sizing:border-box}
-html.cl-home .banner-search .search-item.col-xs-6{flex:0 0 50% !important;max-width:50% !important;width:50% !important}
+html.cl-home body .banner-search .custom-middle > .row > .search-item.col-xs-6[class*="col-"]{flex:0 0 50% !important;max-width:50% !important;width:50% !important}
 }
 html.cl-home .cl-top a.cl-id{justify-content:flex-start !important;flex:0 1 auto !important}
 html body .cl-js-grid{scrollbar-width:none !important}
@@ -420,8 +420,8 @@ html body .cl-js-nav.cl-hide{display:none}
 html body .cl-js-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:999px;background:#141414;color:#C9A35B;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 html body .cl-js-nav button[disabled]{opacity:.35;cursor:default}
 html.cl-home body .cl-h26-proof.cl-h26-proof{max-width:1170px !important;padding:28px 15px !important}
-@media(max-width:1199px){html.cl-home body .cl-h26-proof.cl-h26-proof{padding:28px 40px !important}}
-@media(max-width:767px){html.cl-home body .cl-h26-proof.cl-h26-proof{padding:24px 30px !important}}
+@media(max-width:1199px){html.cl-home body .cl-h26-proof.cl-h26-proof{padding:28px 25px !important}}
+@media(max-width:767px){html.cl-home body .cl-h26-proof.cl-h26-proof{padding:24px 15px !important}}
 @media(min-width:992px){html body .cl-crumbs > .col-xs-12{padding-left:0 !important}html body .cl-crumbs .container.visible-md,html body .cl-crumbs .container.visible-lg{padding-left:0 !important;padding-right:0 !important;width:auto !important}}
 html body .featured-listings-carousel-semi-4-v2-widget .img-cont{overflow:hidden !important}
 html body .featured-listings-carousel-semi-4-v2-widget .img-cont img{transform:scale(1.06)}
@@ -473,6 +473,7 @@ html.cl-home body .body-content{padding-bottom:72px !important}
    function upd(){var b=nv.querySelectorAll('button');var over=g.scrollWidth>g.clientWidth+4;nv.classList.toggle('cl-hide',!over);b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}upd()});
  }
  function once18(){if(window.__cl18)return;window.__cl18=1;
+  setTimeout(function(){try{audit18()}catch(e){}},2500);setTimeout(function(){try{audit18()}catch(e){}},6000);
   // listing popup: show the city after the address
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.modalLoad');if(!a)return;var card=a.closest('.listing');var ps=card?card.querySelectorAll('.listing-info > p'):[];var city=ps[1]?ps[1].textContent.trim():'';if(!city)return;var k=0,iv=setInterval(function(){var ad=document.querySelector('#custom-modal .address');if(ad&&ad.textContent.trim()&&ad.textContent.toLowerCase().indexOf(city.toLowerCase())<0){ad.textContent=ad.textContent.trim()+', '+city;clearInterval(iv)}if(++k>20)clearInterval(iv)},250)},true);
   // results line and new cards re-render when filters change

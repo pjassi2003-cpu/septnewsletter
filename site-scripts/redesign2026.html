@@ -450,41 +450,8 @@ html.cl-home body .body-content{padding-bottom:72px !important}
  }
  // card links whose call to action is a filled span ("Join this list"): keep it a real button (Dec 18)
  function ctaSpans(){[].forEach.call(document.querySelectorAll('.body-content a span'),function(e){if(e.children.length||e.classList.contains('cl-cta'))return;var t=e.textContent.trim();if(t.length>28||!/^(join|sign up|get|book|see|start|view|request)\b/i.test(t))return;var st=e.getAttribute('style')||'';if(!/background/i.test(st))return;e.classList.add('cl-cta')})}
- // Dec 18b: rest of Deepak's Dec 16 audit (wording, listings, popup, recently sold arrows, chat button on phones)
- function audit18(){
-  var path=location.pathname.replace(/\/+$/,'').toLowerCase();
-  // listing cards: "0 hours" -> "Listed today"; hide 0 beds / 0 baths; drop an empty "sqft"
-  [].forEach.call(document.querySelectorAll('.listing *, .single-listing-search-result-wrapper *, .property-card *'),function(e){if(e.children.length)return;var t=e.textContent.trim();if(/^(Listed )?0 hours?( ago)?$/i.test(t))e.textContent='Listed today'});
-  [].forEach.call(document.querySelectorAll('.bedrooms-label,.bathrooms-label'),function(e){var n=e.textContent.replace(/Beds?|bds|Baths?|ba/g,'').replace(/\s+/g,'');if(/^0(\+0)?$/.test(n))e.style.setProperty('display','none','important')});
-  [].forEach.call(document.querySelectorAll('.listing .bed-bath, .property-card .bed-bath'),function(p){var t=p.textContent.replace(/\s+/g,' ').trim();if(/(^|\D)0(\+0)? ?bed/i.test(t)&&/(^|\D)0 ?bath/i.test(t)){p.style.setProperty('display','none','important');return}
-   if(/\|\s*sqft\s*$/i.test(t)){var ns=[].slice.call(p.childNodes);for(var i=ns.length-1;i>=0;i--){var n=ns[i];if(n.nodeType===3&&/sqft/i.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/\s*\|?\s*sqft\s*$/i,'');for(var j=i-1;j>=0;j--){var m=ns[j];if(m.nodeType===1&&!m.textContent.trim()){m.remove();continue}if(m.nodeType===3){m.nodeValue=m.nodeValue.replace(/\s*\|\s*$/,'');if(m.nodeValue.trim())break;continue}break}break}}}});
-  // All area listings results line
-  [].forEach.call(document.querySelectorAll('.homesForSaleMessage'),function(sp){var f=sp.firstChild;if(!f||f.nodeType!==3)return;var m=f.nodeValue.match(/([\d,]+)(\+?)\s*properties for sale\s*\.\s*To view additional\s*([\d,]+)\s*properties,\s*please/i);if(!m)return;var c=function(x){return (+x.replace(/,/g,'')).toLocaleString('en-CA')};f.nodeValue=c(m[1])+m[2]+' homes for sale. To see '+c(m[3])+' more, ';var lg=sp.querySelector('.login');if(lg&&/^login$/i.test(lg.textContent.trim()))lg.textContent='sign in';var last=sp.lastChild;if(last&&last.nodeType===3&&!last.nodeValue.trim())last.nodeValue='.';else if(!/\.\s*$/.test(sp.textContent))sp.appendChild(document.createTextNode('.'))});
-  // home value page: sentence case title, clear button, a Mississauga home Pardeep sold
-  if(path==='/sellers/homeworth'){[].forEach.call(document.querySelectorAll('.body-content span.am-w'),function(w){if(w.textContent==='Worth?')w.textContent='worth?'});
-   [].forEach.call(document.querySelectorAll('.body-content button.btn-submit'),function(b){if(/^Learn now!?$/i.test(b.textContent.trim()))b.textContent='Get my value'});
-   var hw=document.querySelector('.home-worth-landing-page-widget-wrapper');if(hw&&!hw.dataset.cl18){hw.dataset.cl18=1;hw.style.setProperty('background-image',"url('https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@6c7ebaf/listings-photos/ivandale-ext-1600.jpg')",'important');hw.style.setProperty('background-position','center 60%','important');hw.style.setProperty('background-size','cover','important')}}
-  // guarantee pages: replace the dated stock photo (medical mask) with a home Pardeep sold
-  [].forEach.call(document.querySelectorAll('.body-content [style*="pexels-photo-8482872"]'),function(e){e.setAttribute('style',e.getAttribute('style').replace(/https:\/\/images\.pexels\.com\/photos\/8482872\/pexels-photo-8482872\.jpeg[^)"']*/g,'https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@6c7ebaf/listings-photos/matlock-ext-1600.jpg'))});
-  // Our Portfolio: say whose listings these are
-  if(path==='/listings/our-portfolio'){[].forEach.call(document.querySelectorAll('.featured-listings-v2-widget .main-title'),function(h){var a=h.querySelector('.main-title-1'),b=h.querySelector('.main-title-2');if(b&&b.textContent.trim()==='Listings'){b.textContent='Pardeep\u2019s listings';if(a)a.style.setProperty('display','none','important')}})}
-  // recently sold strip: arrows instead of a scrollbar
-  [].forEach.call(document.querySelectorAll('.cl-js-grid'),function(g){var nv=g.nextElementSibling;if(!nv||!nv.classList.contains('cl-js-nav')){nv=document.createElement('div');nv.className='cl-js-nav';nv.innerHTML='<button type="button" aria-label="Previous homes">&#8249;</button><button type="button" aria-label="Next homes">&#8250;</button>';g.parentNode.insertBefore(nv,g.nextSibling);var bs=nv.querySelectorAll('button');bs[0].addEventListener('click',function(){g.scrollBy({left:-g.clientWidth*.9,behavior:'smooth'})});bs[1].addEventListener('click',function(){g.scrollBy({left:g.clientWidth*.9,behavior:'smooth'})});g.addEventListener('scroll',function(){upd()},{passive:true});}
-   function upd(){var b=nv.querySelectorAll('button');var over=g.scrollWidth>g.clientWidth+4;nv.classList.toggle('cl-hide',!over);b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}upd()});
- }
- function once18(){if(window.__cl18)return;window.__cl18=1;
-  setTimeout(function(){try{audit18()}catch(e){}},2500);setTimeout(function(){try{audit18()}catch(e){}},6000);
-  // listing popup: show the city after the address
-  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.modalLoad');if(!a)return;var card=a.closest('.listing');var ps=card?card.querySelectorAll('.listing-info > p'):[];var city=ps[1]?ps[1].textContent.trim():'';if(!city)return;var k=0,iv=setInterval(function(){var ad=document.querySelector('#custom-modal .address');if(ad&&ad.textContent.trim()&&ad.textContent.toLowerCase().indexOf(city.toLowerCase())<0){ad.textContent=ad.textContent.trim()+', '+city;clearInterval(iv)}if(++k>20)clearInterval(iv)},250)},true);
-  // results line and new cards re-render when filters change
-  if(document.querySelector('.homesForSaleMessage, .new-basic-search-results-widget'))setInterval(function(){try{audit18()}catch(e){}},1500);
-  // chat button on phones: out of the way while scrolling down, back on scroll up
-  var ly=scrollY;window.addEventListener('scroll',function(){if(innerWidth>767)return;var f=document.querySelector('.cl-fab');if(!f||f.classList.contains('open'))return;var y=scrollY;if(y>ly+8&&y>200)f.classList.add('cl-fab-away');else if(y<ly-8||y<200)f.classList.remove('cl-fab-away');ly=y},{passive:true});
- }
  function run(){
   try{hnCards()}catch(e){}
-  try{audit18()}catch(e){}
-  try{once18()}catch(e){}
   try{ctaSpans()}catch(e){}
   try{moveForm()}catch(e){}
   try{blog()}catch(e){}
@@ -882,6 +849,42 @@ html.cl-home body .body-content{padding-bottom:72px !important}
  window.addEventListener('load',function(){setTimeout(run,600)});
  // the neighbourhood band is added later by cl-hoodnav: style it the moment it appears, before it is painted (Dec 18)
  try{if(window.MutationObserver){var hnMo=new MutationObserver(function(){if(document.querySelector('.body-content section.cl-hn:not(.cl-hn-ready)')){try{run()}catch(e){}}});hnMo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){hnMo.disconnect()},15000)}}catch(e){}
+})();</script>
+<script>(function(){
+ // Dec 18b: rest of Deepak's Dec 16 audit (wording, listings, popup, recently sold arrows, chat button on phones)
+ function audit18(){
+  var path=location.pathname.replace(/\/+$/,'').toLowerCase();
+  // listing cards: "0 hours" -> "Listed today"; hide 0 beds / 0 baths; drop an empty "sqft"
+  [].forEach.call(document.querySelectorAll('.listing *, .single-listing-search-result-wrapper *, .property-card *'),function(e){if(e.children.length)return;var t=e.textContent.trim();if(/^(Listed )?0 hours?( ago)?$/i.test(t))e.textContent='Listed today'});
+  [].forEach.call(document.querySelectorAll('.bedrooms-label,.bathrooms-label'),function(e){var n=e.textContent.replace(/Beds?|bds|Baths?|ba/g,'').replace(/\s+/g,'');if(/^0(\+0)?$/.test(n))e.style.setProperty('display','none','important')});
+  [].forEach.call(document.querySelectorAll('.listing .bed-bath, .property-card .bed-bath'),function(p){var t=p.textContent.replace(/\s+/g,' ').trim();if(/(^|\D)0(\+0)? ?bed/i.test(t)&&/(^|\D)0 ?bath/i.test(t)){p.style.setProperty('display','none','important');return}
+   if(/\|\s*sqft\s*$/i.test(t)){var ns=[].slice.call(p.childNodes);for(var i=ns.length-1;i>=0;i--){var n=ns[i];if(n.nodeType===3&&/sqft/i.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/\s*\|?\s*sqft\s*$/i,'');for(var j=i-1;j>=0;j--){var m=ns[j];if(m.nodeType===1&&!m.textContent.trim()){m.remove();continue}if(m.nodeType===3){m.nodeValue=m.nodeValue.replace(/\s*\|\s*$/,'');if(m.nodeValue.trim())break;continue}break}break}}}});
+  // All area listings results line
+  [].forEach.call(document.querySelectorAll('.homesForSaleMessage'),function(sp){var f=sp.firstChild;if(!f||f.nodeType!==3)return;var m=f.nodeValue.match(/([\d,]+)(\+?)\s*properties for sale\s*\.\s*To view additional\s*([\d,]+)\s*properties,\s*please/i);if(!m)return;var c=function(x){return (+x.replace(/,/g,'')).toLocaleString('en-CA')};f.nodeValue=c(m[1])+m[2]+' homes for sale. To see '+c(m[3])+' more, ';var lg=sp.querySelector('.login');if(lg&&/^login$/i.test(lg.textContent.trim()))lg.textContent='sign in';var last=sp.lastChild;if(last&&last.nodeType===3&&!last.nodeValue.trim())last.nodeValue='.';else if(!/\.\s*$/.test(sp.textContent))sp.appendChild(document.createTextNode('.'))});
+  // home value page: sentence case title, clear button, a Mississauga home Pardeep sold
+  if(path==='/sellers/homeworth'){[].forEach.call(document.querySelectorAll('.body-content span.am-w'),function(w){if(w.textContent==='Worth?')w.textContent='worth?'});
+   [].forEach.call(document.querySelectorAll('.body-content button.btn-submit'),function(b){if(/^Learn now!?$/i.test(b.textContent.trim()))b.textContent='Get my value'});
+   var hw=document.querySelector('.home-worth-landing-page-widget-wrapper');if(hw&&!hw.dataset.cl18){hw.dataset.cl18=1;hw.style.setProperty('background-image',"url('https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@6c7ebaf/listings-photos/ivandale-ext-1600.jpg')",'important');hw.style.setProperty('background-position','center 60%','important');hw.style.setProperty('background-size','cover','important')}}
+  // guarantee pages: replace the dated stock photo (medical mask) with a home Pardeep sold
+  [].forEach.call(document.querySelectorAll('.body-content [style*="pexels-photo-8482872"]'),function(e){e.setAttribute('style',e.getAttribute('style').replace(/https:\/\/images\.pexels\.com\/photos\/8482872\/pexels-photo-8482872\.jpeg[^)"']*/g,'https://cdn.jsdelivr.net/gh/pjassi2003-cpu/septnewsletter@6c7ebaf/listings-photos/matlock-ext-1600.jpg'))});
+  // Our Portfolio: say whose listings these are
+  if(path==='/listings/our-portfolio'){[].forEach.call(document.querySelectorAll('.featured-listings-v2-widget .main-title'),function(h){var a=h.querySelector('.main-title-1'),b=h.querySelector('.main-title-2');if(b&&b.textContent.trim()==='Listings'){b.textContent='Pardeep\u2019s listings';if(a)a.style.setProperty('display','none','important')}})}
+  // recently sold strip: arrows instead of a scrollbar
+  [].forEach.call(document.querySelectorAll('.cl-js-grid'),function(g){var nv=g.nextElementSibling;if(!nv||!nv.classList.contains('cl-js-nav')){nv=document.createElement('div');nv.className='cl-js-nav';nv.innerHTML='<button type="button" aria-label="Previous homes">&#8249;</button><button type="button" aria-label="Next homes">&#8250;</button>';g.parentNode.insertBefore(nv,g.nextSibling);var bs=nv.querySelectorAll('button');bs[0].addEventListener('click',function(){g.scrollBy({left:-g.clientWidth*.9,behavior:'smooth'})});bs[1].addEventListener('click',function(){g.scrollBy({left:g.clientWidth*.9,behavior:'smooth'})});g.addEventListener('scroll',function(){upd()},{passive:true});}
+   function upd(){var b=nv.querySelectorAll('button');var over=g.scrollWidth>g.clientWidth+4;nv.classList.toggle('cl-hide',!over);b[0].disabled=g.scrollLeft<4;b[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}upd()});
+ }
+ function once18(){if(window.__cl18)return;window.__cl18=1;
+  setTimeout(function(){try{audit18()}catch(e){}},2500);setTimeout(function(){try{audit18()}catch(e){}},6000);
+  // listing popup: show the city after the address
+  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a.modalLoad');if(!a)return;var card=a.closest('.listing');var ps=card?card.querySelectorAll('.listing-info > p'):[];var city=ps[1]?ps[1].textContent.trim():'';if(!city)return;var k=0,iv=setInterval(function(){var ad=document.querySelector('#custom-modal .address');if(ad&&ad.textContent.trim()&&ad.textContent.toLowerCase().indexOf(city.toLowerCase())<0){ad.textContent=ad.textContent.trim()+', '+city;clearInterval(iv)}if(++k>20)clearInterval(iv)},250)},true);
+  // results line and new cards re-render when filters change
+  if(document.querySelector('.homesForSaleMessage, .new-basic-search-results-widget'))setInterval(function(){try{audit18()}catch(e){}},1500);
+  // chat button on phones: out of the way while scrolling down, back on scroll up
+  var ly=scrollY;window.addEventListener('scroll',function(){if(innerWidth>767)return;var f=document.querySelector('.cl-fab');if(!f||f.classList.contains('open'))return;var y=scrollY;if(y>ly+8&&y>200)f.classList.add('cl-fab-away');else if(y<ly-8||y<200)f.classList.remove('cl-fab-away');ly=y},{passive:true});
+ }
+ function go(){try{audit18()}catch(e){}try{once18()}catch(e){}}
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+ window.addEventListener('load',function(){setTimeout(go,600)});
 })();</script>
 <script>(function(){
  function chrome26(){
